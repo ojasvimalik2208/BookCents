@@ -1,0 +1,245 @@
+/* Vue Black Dashboard - Create Task Template Styles */
+
+/* Main Content Styling */
+.vue-black-main-content {
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* Form Elements */
+.vue-black-form-label {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.vue-black-select {
+    background: linear-gradient(135deg, #2a2a3e 0%, #3a3a4e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.vue-black-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    outline: none;
+    background: linear-gradient(135deg, #3a3a4e 0%, #4a4a5e 100%);
+}
+
+.vue-black-select option {
+    background: #2a2a3e;
+    color: #ffffff;
+}
+
+.vue-black-textarea {
+    background: linear-gradient(135deg, #2a2a3e 0%, #3a3a4e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.vue-black-textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    outline: none;
+    background: linear-gradient(135deg, #3a3a4e 0%, #4a4a5e 100%);
+}
+
+.vue-black-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.vue-black-form-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* Alert Styling */
+.vue-black-alert {
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+}
+
+.vue-black-alert-info {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-color: rgba(102, 126, 234, 0.3);
+    color: #ffffff;
+}
+
+.vue-black-alert ul {
+    margin-left: 1rem;
+}
+
+.vue-black-alert li {
+    margin-bottom: 0.5rem;
+}
+
+/* Button Styling */
+.vue-black-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn-vue-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-vue-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    color: #ffffff;
+}
+
+.btn-vue-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.btn-vue-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+    color: #ffffff;
+}
+
+/* Card Styling */
+.vue-black-card {
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.vue-black-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.vue-black-card-header {
+    background: linear-gradient(135deg, #2a2a3e 0%, #3a3a4e 100%);
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vue-black-card-body {
+    padding: 2rem;
+}
+
+.vue-black-card-title {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Service Information Cards */
+.vue-black-card h-100 {
+    height: 100%;
+}
+
+.vue-black-card .list-unstyled li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vue-black-card .list-unstyled li:last-child {
+    border-bottom: none;
+}
+
+/* Text Colors */
+.text-vue-primary {
+    color: #667eea !important;
+}
+
+.text-vue-success {
+    color: #28a745 !important;
+}
+
+.text-vue-warning {
+    color: #ffc107 !important;
+}
+
+.text-vue-info {
+    color: #17a2b8 !important;
+}
+
+.text-vue-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vue-black-main-content {
+        padding: 1rem 0;
+    }
+    
+    .vue-black-card-body {
+        padding: 1.5rem;
+    }
+    
+    .vue-black-card-header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .vue-black-btn {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation Effects */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vue-black-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.vue-black-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.vue-black-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.vue-black-card:nth-child(4) {
+    animation-delay: 0.3s;
+}

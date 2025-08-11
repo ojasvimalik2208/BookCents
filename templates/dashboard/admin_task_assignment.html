@@ -1,0 +1,1061 @@
+{% extends 'vue_black_base.html' %}
+{% load static %}
+
+{% block title %}Admin Task Assignment - BookCents{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-admin-task-assignment.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="vue-black-task-assignment-container">
+    <!-- Page Header -->
+    <div class="vue-black-task-header">
+        <div>
+            <h1 class="vue-black-task-title">
+                <i class="bi bi-clipboard-check"></i>Task Assignment Management
+            </h1>
+            <p class="vue-black-task-subtitle">Assign tasks to professionals and manage workload distribution</p>
+        </div>
+        <div class="vue-black-header-badges">
+            <div class="vue-black-header-badge vue-black-header-badge-warning">
+                <i class="bi bi-exclamation-triangle"></i>{{ unassigned_count }} Unassigned
+            </div>
+            <div class="vue-black-header-badge vue-black-header-badge-info">
+                <i class="bi bi-list-task"></i>{{ total_tasks }} Total Tasks
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div class="vue-black-stats-row">
+        <div class="vue-black-stats-col">
+            <div class="vue-black-stats-card vue-black-stats-card-warning">
+                <div class="vue-black-stats-card-body">
+                    <div class="vue-black-stats-content">
+                        <div class="vue-black-stats-info">
+                            <h6>Unassigned Tasks</h6>
+                            <div class="vue-black-stats-number">{{ unassigned_count }}</div>
+                            <div class="vue-black-stats-description">
+                                <i class="bi bi-clock"></i>Require assignment
+                            </div>
+                        </div>
+                        <div class="vue-black-stats-icon">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="vue-black-stats-col">
+            <div class="vue-black-stats-card vue-black-stats-card-primary">
+                <div class="vue-black-stats-card-body">
+                    <div class="vue-black-stats-content">
+                        <div class="vue-black-stats-info">
+                            <h6>Total Tasks</h6>
+                            <div class="vue-black-stats-number">{{ total_tasks }}</div>
+                            <div class="vue-black-stats-description">
+                                <i class="bi bi-list-task"></i>All time
+                            </div>
+                        </div>
+                        <div class="vue-black-stats-icon">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="vue-black-stats-col">
+            <div class="vue-black-stats-card vue-black-stats-card-success">
+                <div class="vue-black-stats-card-body">
+                    <div class="vue-black-stats-content">
+                        <div class="vue-black-stats-info">
+                            <h6>Available Professionals</h6>
+                            <div class="vue-black-stats-number">{{ professionals.count }}</div>
+                            <div class="vue-black-stats-description">
+                                <i class="bi bi-people"></i>Ready to work
+                            </div>
+                        </div>
+                        <div class="vue-black-stats-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Assignment Interface -->
+    <div class="vue-black-assignment-card">
+        <div class="vue-black-assignment-header">
+            <div class="vue-black-assignment-header-content">
+                <div>
+                    <h4 class="vue-black-assignment-title">
+                        <i class="bi bi-clipboard-check"></i>Task Assignment Interface
+                    </h4>
+                    <p class="vue-black-assignment-subtitle">Assign tasks to professionals or reassign existing assignments</p>
+                </div>
+                <div>
+                    <button class="vue-black-refresh-btn" onclick="window.location.reload()">
+                        <i class="bi bi-arrow-clockwise"></i>Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="vue-black-table-container">
+            {% if all_tasks %}
+            <table class="vue-black-assignment-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <i class="bi bi-hash"></i>Task ID
+                        </th>
+                        <th>
+                            <i class="bi bi-person"></i>Client
+                        </th>
+                        <th>
+                            <i class="bi bi-briefcase"></i>Service Type
+                        </th>
+                        <th>
+                            <i class="bi bi-people"></i>Assigned Professional
+                        </th>
+                        <th>
+                            <i class="bi bi-activity"></i>Status
+                        </th>
+                        <th>
+                            <i class="bi bi-calendar"></i>Created
+                        </th>
+                        <th>
+                            <i class="bi bi-gear"></i>Assignment Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in all_tasks %}
+                    <tr id="task-row-{{ task.task_id }}">
+                        <td>
+                            <div class="vue-black-task-id">
+                                <div class="vue-black-task-id-badge">
+                                    {{ task.task_id }}
+                                </div>
+                                <div class="vue-black-task-details">
+                                    <strong>{{ task.task_id }}</strong>
+                                    <small>
+                                        {% if task.created %}
+                                            Created {{ task.created|timesince }} ago
+                                        {% else %}
+                                            Recently created
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="vue-black-client-info">
+                                <div class="vue-black-client-avatar">
+                                    {{ task.client.code|slice:":2"|upper }}
+                                </div>
+                                <div class="vue-black-client-details">
+                                    <strong>{{ task.client.code }}</strong>
+                                    <small>
+                                        <i class="bi bi-telephone"></i>{{ task.client.phone_number }}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            {% if task.service_type == 'Legal Consulting' %}
+                                <span class="vue-black-service-badge vue-black-service-legal">
+                                    <i class="bi bi-briefcase"></i>{{ task.service_type }}
+                                </span>
+                            {% elif task.service_type == 'Tax Filing' %}
+                                <span class="vue-black-service-badge vue-black-service-tax">
+                                    <i class="bi bi-calculator"></i>{{ task.service_type }}
+                                </span>
+                            {% elif task.service_type == 'Property Services' %}
+                                <span class="vue-black-service-badge vue-black-service-property">
+                                    <i class="bi bi-house"></i>{{ task.service_type }}
+                                </span>
+                            {% elif task.service_type == 'Investment Advice' %}
+                                <span class="vue-black-service-badge vue-black-service-investment">
+                                    <i class="bi bi-graph-up"></i>{{ task.service_type }}
+                                </span>
+                            {% else %}
+                                <span class="vue-black-service-badge vue-black-service-other">
+                                    <i class="bi bi-gear"></i>{{ task.service_type|default:"Other" }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if task.professional %}
+                                <div class="vue-black-professional-info">
+                                    <div class="vue-black-professional-avatar">
+                                        {{ task.professional.code|slice:":2"|upper }}
+                                    </div>
+                                    <div class="vue-black-professional-details">
+                                        <strong>{{ task.professional.code }}</strong>
+                                        <small>
+                                            {% if task.professional.first_name %}
+                                                {{ task.professional.first_name }} {{ task.professional.last_name }}
+                                            {% else %}
+                                                {{ task.professional.username }}
+                                            {% endif %}
+                                        </small>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="vue-black-unassigned-info">
+                                    <div class="vue-black-unassigned-icon">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="vue-black-unassigned-details">
+                                        <div class="vue-black-unassigned-text">Unassigned</div>
+                                        <small>No professional assigned</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="vue-black-status-badge vue-black-status-{{ task.status|lower }}">
+                                {{ task.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="vue-black-date-info">
+                                <i class="bi bi-calendar3"></i>
+                                {{ task.created|date:"M d, Y" }}
+                                <small>{{ task.created|timesince }} ago</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="vue-black-action-buttons">
+                                <!-- Assign/Reassign Button -->
+                                <button type="button" class="vue-black-assign-btn" data-task-id="{{ task.task_id }}">
+                                    <i class="bi bi-person-plus"></i>
+                                    {% if task.professional %}Reassign{% else %}Assign{% endif %}
+                                </button>
+                                
+                                <!-- Unassign Button (only if assigned) -->
+                                {% if task.professional %}
+                                <button type="button" class="vue-black-unassign-btn" data-task-id="{{ task.task_id }}">
+                                    <i class="bi bi-person-dash"></i>Unassign
+                                </button>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <!-- Pagination -->
+            {% if all_tasks.has_other_pages %}
+            <div class="vue-black-pagination">
+                <div class="vue-black-pagination-controls">
+                    {% if all_tasks.has_previous %}
+                    <a class="vue-black-pagination-link" href="?page={{ all_tasks.previous_page_number }}">
+                        <i class="bi bi-chevron-left"></i>Previous
+                    </a>
+                    {% endif %}
+                    
+                    {% for num in all_tasks.paginator.page_range %}
+                        {% if num == all_tasks.number %}
+                        <span class="vue-black-pagination-current">{{ num }}</span>
+                        {% else %}
+                        <a class="vue-black-pagination-number" href="?page={{ num }}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if all_tasks.has_next %}
+                    <a class="vue-black-pagination-link" href="?page={{ all_tasks.next_page_number }}">
+                        Next<i class="bi bi-chevron-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% else %}
+            <div class="vue-black-empty-state">
+                <div class="vue-black-empty-icon">
+                    <i class="bi bi-clipboard-x"></i>
+                </div>
+                <h4>No Tasks Found</h4>
+                <p>There are currently no tasks in the system that require assignment.</p>
+                <a href="{% url 'admin_dashboard' %}" class="vue-black-back-btn">
+                    <i class="bi bi-arrow-left"></i>Back to Dashboard
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Assignment Modal -->
+<div class="vue-black-modal" id="assignmentModal" data-task-id="">
+    <div class="vue-black-modal-dialog">
+        <div class="vue-black-modal-content">
+            <div class="vue-black-modal-header">
+                <h5 class="vue-black-modal-title">
+                    <i class="bi bi-person-plus"></i>Assign Task
+                </h5>
+                <button type="button" class="vue-black-modal-close" data-dismiss="modal">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            <div class="vue-black-modal-body">
+                <!-- Professional Selection -->
+                <div class="vue-black-form-group">
+                    <label for="professionalSelect" class="vue-black-form-label">
+                        <i class="bi bi-person-gear"></i>Select Professional
+                    </label>
+                    <select id="professionalSelect" class="vue-black-form-select">
+                        <option value="">Choose a professional...</option>
+                        {% for professional in professionals %}
+                        <option value="{{ professional.id }}" 
+                                data-code="{{ professional.code }}"
+                                data-name="{% if professional.first_name %}{{ professional.first_name }} {{ professional.last_name }}{% else %}{{ professional.username }}{% endif %}"
+                                data-specialization="{{ professional.specialization|default:'General' }}"
+                                data-current-tasks="{{ professional.current_tasks_count|default:0 }}"
+                                data-max-tasks="{{ professional.max_tasks|default:'Unlimited' }}">
+                            {{ professional.code }} - {% if professional.first_name %}{{ professional.first_name }} {{ professional.last_name }}{% else %}{{ professional.username }}{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <div id="professionalSelectError" class="vue-black-form-error d-none"></div>
+                </div>
+
+                <!-- Professional Preview -->
+                <div id="professionalInfo" class="vue-black-form-group d-none">
+                    <div id="professionalDetails"></div>
+                </div>
+
+                <!-- Deadline Selection -->
+                <div class="vue-black-form-group">
+                    <label for="deadlineInput" class="vue-black-form-label">
+                        <i class="bi bi-calendar-event"></i>Set Deadline
+                    </label>
+                    <input type="date" id="deadlineInput" class="vue-black-form-input">
+                    <div id="deadlineInputError" class="vue-black-form-error d-none"></div>
+                </div>
+
+                <!-- Deadline Preview -->
+                <div id="deadlinePreview" class="vue-black-form-group d-none">
+                    <div id="deadlineDetails"></div>
+                </div>
+            </div>
+            <div class="vue-black-modal-footer">
+                <button type="button" class="vue-black-btn vue-black-btn-secondary" data-dismiss="modal">
+                    <i class="bi bi-x-circle"></i>Cancel
+                </button>
+                <button type="button" id="assignTaskBtn" class="vue-black-btn vue-black-btn-primary">
+                    <i class="bi bi-check-circle"></i>Assign Task
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Assignment Modal -->
+<div class="modal fade vue-black-modal" id="assignmentModal" tabindex="-1" aria-labelledby="assignmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered vue-black-modal-dialog">
+        <div class="modal-content vue-black-modal-content">
+            <div class="modal-header vue-black-modal-header">
+                <div class="vue-black-modal-header-content">
+                    <div class="vue-black-modal-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <div class="vue-black-modal-title-section">
+                        <h4 class="modal-title vue-black-modal-title" id="assignmentModalLabel">
+                            Assign Task to Professional
+                        </h4>
+                        <p class="vue-black-modal-subtitle">Set deadline and assign task to verified professional</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close vue-black-modal-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            <div class="modal-body vue-black-modal-body">
+                <form id="assignmentForm">
+                    {% csrf_token %}
+                    <input type="hidden" id="taskIdInput" name="task_id">
+                    
+                    <!-- Professional Selection Section -->
+                    <div class="vue-black-assignment-section">
+                        <div class="vue-black-assignment-section-header">
+                            <div class="vue-black-assignment-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="vue-black-assignment-info">
+                                <h6 class="vue-black-assignment-title">Professional Selection</h6>
+                                <p class="vue-black-assignment-subtitle">Choose a verified professional for this assignment</p>
+                            </div>
+                        </div>
+                        
+                        <div class="vue-black-form-group">
+                            <label for="professionalSelect" class="vue-black-form-label">
+                                <i class="bi bi-person-gear"></i>Select Professional
+                            </label>
+                            <select class="vue-black-form-select" id="professionalSelect" name="professional_id" required>
+                                    <option value="">Choose a professional...</option>
+                                {% for professional in professionals %}
+                                <option value="{{ professional.id }}" 
+                                        data-code="{{ professional.code }}"
+                                        data-name="{% if professional.first_name %}{{ professional.first_name }} {{ professional.last_name }}{% else %}{{ professional.username }}{% endif %}"
+                                        data-specialization="{{ professional.specialization|default:'General' }}">
+                                    {{ professional.code }} - 
+                                    {% if professional.first_name %}
+                                        {{ professional.first_name }} {{ professional.last_name }}
+                                    {% else %}
+                                        {{ professional.username }}
+                                    {% endif %}
+                                    ({{ professional.specialization|default:"General" }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div class="vue-black-form-help">
+                                <i class="bi bi-shield-check"></i>
+                                All professionals listed are verified and available for assignment.
+                            </div>
+                            <div id="professionalSelectError" class="vue-black-form-error d-none">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Please select a professional to assign this task to.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="professionalInfo" class="vue-black-info-card d-none">
+                        <div class="vue-black-info-header">
+                            <i class="bi bi-person-badge"></i>Professional Details
+                        </div>
+                        <div id="professionalDetails" class="vue-black-info-content"></div>
+                    </div>
+                    
+                    <!-- Deadline Setting Section -->
+                    <div class="vue-black-assignment-section">
+                        <div class="vue-black-assignment-section-header">
+                            <div class="vue-black-assignment-icon vue-black-assignment-icon-warning">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <div class="vue-black-assignment-info">
+                                <h6 class="vue-black-assignment-title">Task Deadline</h6>
+                                <p class="vue-black-assignment-subtitle">Set completion deadline and notify professional</p>
+                            </div>
+                        </div>
+                        
+                        <div class="vue-black-form-group">
+                            <label for="deadlineInput" class="vue-black-form-label">
+                                <i class="bi bi-calendar-event"></i>Set Deadline
+                                </label>
+                            <input type="date" class="vue-black-form-input" id="deadlineInput" name="deadline" required min="{{ today|date:'Y-m-d' }}">
+                            <div class="vue-black-form-help">
+                                <i class="bi bi-bell"></i>
+                                Professional will receive automatic notification with deadline details.
+                            </div>
+                            <div id="deadlineInputError" class="vue-black-form-error d-none">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <span id="deadlineErrorText">Please set a completion deadline for this task.</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Deadline Preview -->
+                        <div id="deadlinePreview" class="vue-black-deadline-preview d-none">
+                            <div class="vue-black-deadline-preview-header">
+                                <div class="vue-black-deadline-preview-icon">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                                <h6 class="vue-black-deadline-preview-title">Deadline Summary</h6>
+                            </div>
+                            <div id="deadlineDetails" class="vue-black-deadline-preview-content"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer vue-black-modal-footer">
+                <div class="vue-black-modal-footer-info">
+                    <i class="bi bi-info-circle"></i>
+                    Task will be assigned immediately upon confirmation
+                </div>
+                <div class="vue-black-modal-footer-actions">
+                    <button type="button" class="btn btn-secondary vue-black-btn vue-black-btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i>Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary vue-black-btn vue-black-btn-primary" id="assignTaskBtn" onclick="assignTask()">
+                        <i class="bi bi-check-circle"></i>Assign Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Modal and Form Styles -->
+<style>
+    /* Enhanced Modal Styling */
+    .modal-dialog {
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+    
+    .modal-content {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    
+    /* Form Enhancement */
+    .form-select-lg, .form-control-lg {
+        padding: 12px 16px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-select-lg:focus, .form-control-lg:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        transform: translateY(-1px);
+    }
+    
+    /* Card Enhancement */
+    .card {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    /* Button Enhancement */
+    .btn-lg {
+        padding: 12px 24px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-lg:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Icon Enhancement */
+    .rounded-circle {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover .rounded-circle {
+        transform: scale(1.1);
+    }
+    
+    /* Deadline Preview Enhancement */
+    #deadlinePreview {
+        border: 2px solid #ffc107 !important;
+        animation: fadeInUp 0.5s ease;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Professional Select Enhancement */
+    .form-select option {
+        padding: 10px;
+    }
+</style>
+
+<!-- Status Badge Styles -->
+<style>
+.status-badge-initiated { background-color: #6c757d; color: white; }
+.status-badge-docs_received { background-color: #0dcaf0; color: white; }
+.status-badge-in_progress { background-color: #fd7e14; color: white; }
+.status-badge-deliverables_ready { background-color: #20c997; color: white; }
+.status-badge-completed { background-color: #198754; color: white; }
+
+/* Centered popup notification animations */
+@keyframes progressShrink {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* Enhanced notification styling */
+#notification-container .alert {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Smooth hover effects for close button */
+#notification-container .btn-close:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+</style>
+
+<script>
+let currentTaskId = null;
+
+function showAssignmentModal(taskId, currentProfessionalId) {
+    currentTaskId = taskId;
+    document.getElementById('taskIdInput').value = taskId;
+    
+    // Reset form and clear any previous errors
+    document.getElementById('professionalSelect').value = currentProfessionalId || '';
+    document.getElementById('professionalInfo').classList.add('d-none');
+    document.getElementById('deadlinePreview').classList.add('d-none');
+    clearInlineErrors();
+    
+    // Set minimum deadline to current time, but leave value empty
+    document.getElementById('deadlineInput').min = formatDateTimeLocal(new Date());
+    document.getElementById('deadlineInput').value = ''; // Empty by default
+    
+    // Update modal title
+    const isReassignment = currentProfessionalId !== '';
+    document.getElementById('assignmentModalLabel').innerHTML = 
+        `<i class="bi bi-person-plus me-2"></i>${isReassignment ? 'Reassign' : 'Assign'} Task ${taskId}`;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('assignmentModal'));
+    modal.show();
+}
+
+function assignTask() {
+    const taskId = document.getElementById('taskIdInput').value;
+    const professionalId = document.getElementById('professionalSelect').value;
+    const deadline = document.getElementById('deadlineInput').value;
+    
+    // Clear any previous inline errors
+    clearInlineErrors();
+    
+    let hasErrors = false;
+    
+    if (!professionalId) {
+        showInlineError('professional', 'Please select a professional to assign this task to.');
+        hasErrors = true;
+    }
+    
+    if (!deadline) {
+        showInlineError('deadline', 'Please set a completion deadline for this task.');
+        hasErrors = true;
+    } else {
+        // Validate deadline is in the future
+        const deadlineDate = new Date(deadline);
+        const now = new Date();
+        if (deadlineDate <= now) {
+            showInlineError('deadline', 'Deadline must be set in the future.');
+            hasErrors = true;
+        }
+    }
+    
+    if (hasErrors) {
+        return;
+    }
+    
+    const submitBtn = document.querySelector('#assignmentModal .btn-primary');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Assigning...';
+    submitBtn.disabled = true;
+    
+    fetch(`/admin/assign-task/${taskId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            professional_id: professionalId,
+            deadline: deadline
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('assignmentModal'));
+            modal.hide();
+            
+            // Update the professional cell
+            updateProfessionalCell(taskId, data.professional_code, data.professional_name);
+            
+            // Show enhanced success message with deadline info
+            const daysFromNow = calculateDaysFromNow(deadline);
+            const selectedOption = document.getElementById('professionalSelect').options[document.getElementById('professionalSelect').selectedIndex];
+            const professionalName = selectedOption.dataset.name;
+            const formattedDeadline = formatDeadlineDisplay(deadline);
+            
+            let urgencyIcon = '✅'; // Green check
+            let timelineText = 'comfortable timeline';
+            if (daysFromNow <= 3) {
+                urgencyIcon = '⚡'; // Lightning bolt for urgent
+                timelineText = 'urgent timeline';
+            } else if (daysFromNow <= 7) {
+                urgencyIcon = '⏰'; // Clock for moderate
+                timelineText = 'moderate timeline';
+            }
+            
+            const successMessage = `
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2" style="font-size: 1.1rem;"></i>
+                    <strong>Task Successfully Assigned!</strong>
+                </div>
+                <div class="small text-muted mb-1">
+                    <i class="bi bi-person me-1"></i>
+                    <strong>Professional:</strong> ${professionalName} (${data.professional_code})
+                </div>
+                <div class="small text-muted mb-1">
+                    <i class="bi bi-calendar-event me-1"></i>
+                    <strong>Deadline:</strong> ${formattedDeadline}
+                </div>
+                <div class="small text-muted">
+                    ${urgencyIcon} <strong>Timeline:</strong> ${daysFromNow} day${daysFromNow !== 1 ? 's' : ''} (${timelineText})
+                </div>
+            `;
+            showSuccessMessage(successMessage);
+        } else {
+            showNotification('error', '❌ Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', '❌ An error occurred while assigning the task. Please try again.');
+    })
+    .finally(() => {
+        // Restore button state
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
+function unassignTask(taskId) {
+    if (!confirm(`Are you sure you want to unassign task ${taskId}?`)) {
+        return;
+    }
+    
+    fetch(`/admin/unassign-task/${taskId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update the professional cell to show unassigned
+            updateProfessionalCellUnassigned(taskId);
+            
+            // Show success message
+            showSuccessMessage(data.message);
+        } else {
+            showNotification('error', '❌ Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', '❌ An error occurred while unassigning the task. Please try again.');
+    });
+}
+
+function updateProfessionalCell(taskId, professionalCode, professionalName) {
+    const cell = document.getElementById(`professional-cell-${taskId}`);
+    cell.innerHTML = `
+        <div class="d-flex align-items-center">
+            <div class="bg-success rounded-circle p-2 me-3">
+                <i class="bi bi-person-check text-white"></i>
+            </div>
+            <div>
+                <div class="text-dark fw-semibold">${professionalCode}</div>
+                <small class="text-muted">${professionalName}</small>
+            </div>
+        </div>
+    `;
+}
+
+function updateProfessionalCellUnassigned(taskId) {
+    const cell = document.getElementById(`professional-cell-${taskId}`);
+    cell.innerHTML = `
+        <div class="d-flex align-items-center">
+            <div class="bg-warning rounded-circle p-2 me-3">
+                <i class="bi bi-exclamation-triangle text-dark"></i>
+            </div>
+            <div>
+                <div class="text-warning fw-semibold">Unassigned</div>
+                <small class="text-muted">No professional assigned</small>
+            </div>
+        </div>
+    `;
+}
+
+// Enhanced centered popup notification system for task assignment
+function showSuccessMessage(message) {
+    showNotification('success', message);
+}
+
+function showNotification(type, message) {
+    // Create notification container if it doesn't exist
+    let notificationContainer = document.getElementById('notification-container');
+    if (!notificationContainer) {
+        notificationContainer = document.createElement('div');
+        notificationContainer.id = 'notification-container';
+        notificationContainer.style.cssText = `
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            width: 90%;
+            max-width: 500px;
+            pointer-events: none;
+        `;
+        document.body.appendChild(notificationContainer);
+    }
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    const isSuccess = type === 'success';
+    const bgColor = isSuccess ? '#d1e7dd' : '#f8d7da';
+    const borderColor = isSuccess ? '#badbcc' : '#f5c2c7';
+    const textColor = isSuccess ? '#0f5132' : '#842029';
+    const iconClass = isSuccess ? 'check-circle-fill' : 'exclamation-triangle-fill';
+    
+    notification.className = 'alert alert-dismissible fade show mb-3';
+    notification.style.cssText = `
+        background-color: ${bgColor};
+        border: 1px solid ${borderColor};
+        color: ${textColor};
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        pointer-events: auto;
+        transform: translateY(-20px);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+        font-weight: 500;
+        padding: 16px 20px;
+        position: relative;
+        overflow: hidden;
+    `;
+    
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="bi bi-${iconClass} me-3" style="font-size: 1.2rem;"></i>
+            <div class="flex-grow-1">${message}</div>
+            <button type="button" class="btn-close ms-3" onclick="closeNotification(this)" style="opacity: 0.8;"></button>
+        </div>
+        <div class="progress-bar" style="
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: ${isSuccess ? '#198754' : '#dc3545'};
+            width: 100%;
+            transform-origin: left;
+            animation: progressShrink 4s linear forwards;
+        "></div>
+    `;
+    
+    // Add to container
+    notificationContainer.appendChild(notification);
+    
+    // Trigger animation
+    requestAnimationFrame(() => {
+        notification.style.transform = 'translateY(0)';
+        notification.style.opacity = '1';
+    });
+    
+    // Auto-remove after 4 seconds
+    setTimeout(() => {
+        closeNotification(notification.querySelector('.btn-close'));
+    }, 4000);
+}
+
+// Close notification function
+function closeNotification(closeButton) {
+    const notification = closeButton.closest('.alert');
+    if (notification) {
+        notification.style.transform = 'translateY(-20px)';
+        notification.style.opacity = '0';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 300);
+    }
+}
+
+// Helper function to format date for datetime-local input
+function formatDateTimeLocal(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+// Helper function to calculate days between dates
+function calculateDaysFromNow(targetDate) {
+    const now = new Date();
+    const target = new Date(targetDate);
+    const diffTime = target - now;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+}
+
+// Helper function to format deadline display
+function formatDeadlineDisplay(dateString) {
+    const date = new Date(dateString);
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    };
+    return date.toLocaleDateString('en-US', options);
+}
+
+// Helper functions for inline error handling
+function showInlineError(fieldType, message) {
+    const errorElement = document.getElementById(fieldType + 'Error');
+    const fieldElement = document.getElementById(fieldType === 'professional' ? 'professionalSelect' : 'deadlineInput');
+    
+    if (errorElement && fieldElement) {
+        // Update error message if it has dynamic text
+        if (fieldType === 'deadline') {
+            document.getElementById('deadlineErrorText').textContent = message;
+        }
+        
+        // Show error and add invalid styling
+        errorElement.classList.remove('d-none');
+        fieldElement.classList.add('is-invalid');
+        
+        // Add red border to parent card for visual emphasis
+        const parentCard = fieldElement.closest('.card');
+        if (parentCard) {
+            parentCard.style.borderColor = '#dc3545';
+            parentCard.style.borderWidth = '2px';
+        }
+        
+        // Focus on the invalid field
+        fieldElement.focus();
+    }
+}
+
+function clearInlineErrors() {
+    // Clear professional field errors
+    const professionalError = document.getElementById('professionalError');
+    const professionalSelect = document.getElementById('professionalSelect');
+    
+    if (professionalError && professionalSelect) {
+        professionalError.classList.add('d-none');
+        professionalSelect.classList.remove('is-invalid');
+        
+        const parentCard = professionalSelect.closest('.card');
+        if (parentCard) {
+            parentCard.style.borderColor = '';
+            parentCard.style.borderWidth = '';
+        }
+    }
+    
+    // Clear deadline field errors
+    const deadlineError = document.getElementById('deadlineError');
+    const deadlineInput = document.getElementById('deadlineInput');
+    
+    if (deadlineError && deadlineInput) {
+        deadlineError.classList.add('d-none');
+        deadlineInput.classList.remove('is-invalid');
+        
+        const parentCard = deadlineInput.closest('.card');
+        if (parentCard) {
+            parentCard.style.borderColor = '';
+            parentCard.style.borderWidth = '';
+        }
+    }
+}
+
+// Show professional info when selected
+document.getElementById('professionalSelect').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const infoDiv = document.getElementById('professionalInfo');
+    const detailsDiv = document.getElementById('professionalDetails');
+    
+    if (selectedOption.value) {
+        const code = selectedOption.dataset.code;
+        const name = selectedOption.dataset.name;
+        const specialization = selectedOption.dataset.specialization;
+        
+        detailsDiv.innerHTML = `
+            <div><strong>Code:</strong> ${code}</div>
+            <div><strong>Name:</strong> ${name}</div>
+            <div><strong>Specialization:</strong> ${specialization}</div>
+        `;
+        
+        infoDiv.classList.remove('d-none');
+    } else {
+        infoDiv.classList.add('d-none');
+    }
+});
+
+// Show deadline preview when deadline is selected
+document.getElementById('deadlineInput').addEventListener('change', function() {
+    const deadlineValue = this.value;
+    const previewDiv = document.getElementById('deadlinePreview');
+    const detailsDiv = document.getElementById('deadlineDetails');
+    
+    if (deadlineValue) {
+        const daysFromNow = calculateDaysFromNow(deadlineValue);
+        const formattedDate = formatDeadlineDisplay(deadlineValue);
+        
+        let urgencyClass = 'text-success';
+        let urgencyText = 'Comfortable timeline';
+        let urgencyIcon = 'bi-check-circle';
+        
+        if (daysFromNow <= 3) {
+            urgencyClass = 'text-danger';
+            urgencyText = 'Urgent deadline';
+            urgencyIcon = 'bi-exclamation-triangle';
+        } else if (daysFromNow <= 7) {
+            urgencyClass = 'text-warning';
+            urgencyText = 'Moderate timeline';
+            urgencyIcon = 'bi-clock';
+        }
+        
+        detailsDiv.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div><strong>Deadline:</strong> ${formattedDate}</div>
+                    <div><strong>Time remaining:</strong> ${daysFromNow} day${daysFromNow !== 1 ? 's' : ''}</div>
+                </div>
+                <div class="${urgencyClass}">
+                    <i class="${urgencyIcon} fs-4"></i>
+                    <div class="small fw-semibold">${urgencyText}</div>
+                </div>
+            </div>
+        `;
+        
+        previewDiv.classList.remove('d-none');
+    } else {
+        previewDiv.classList.add('d-none');
+    }
+});
+</script>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vue-black-admin-task-assignment.js' %}"></script>
+{% endblock %}

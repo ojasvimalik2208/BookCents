@@ -1,0 +1,444 @@
+{% extends 'base.html' %}
+
+{% block title %}BookCents Professional Registration{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% load static %}{% static 'css/vue-black-register-professional.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="vue-black-main-content">
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <div class="vue-black-card">
+                    <div class="vue-black-card-header text-center">
+                        <div class="vue-black-icon-wrapper mb-3">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <h3 class="text-vue-text mb-2">Professional Registration</h3>
+                        <p class="text-vue-muted mb-0">Join BookCents as a verified professional</p>
+                    </div>
+                    <div class="vue-black-card-body">
+                        <!-- Error Messages Display -->
+                        <div id="error-container" class="vue-black-alert vue-black-alert-danger d-none" role="alert">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                <h6 class="mb-0 text-vue-text">Please fix the following errors:</h6>
+                            </div>
+                            <ul id="error-list" class="mb-0 text-vue-muted"></ul>
+                        </div>
+                
+                        <form method="post" id="registration-form" class="vue-black-form">
+                    {% csrf_token %}
+                    
+                            <!-- Name Fields -->
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <label for="first_name" class="vue-black-label">First Name *</label>
+                                    <input type="text" class="vue-black-input" id="first_name" name="first_name" required>
+                                    <div class="vue-black-invalid-feedback"></div>
+                                    <div class="vue-black-form-text">Your first name</div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label for="middle_name" class="vue-black-label">Middle Name</label>
+                                    <input type="text" class="vue-black-input" id="middle_name" name="middle_name">
+                                    <div class="vue-black-invalid-feedback"></div>
+                                    <div class="vue-black-form-text">Optional</div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label for="last_name" class="vue-black-label">Last Name *</label>
+                                    <input type="text" class="vue-black-input" id="last_name" name="last_name" required>
+                                    <div class="vue-black-invalid-feedback"></div>
+                                    <div class="vue-black-form-text">Your last name</div>
+                                </div>
+                            </div>
+                    
+                    <!-- Username and Email -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="vue-black-label">Username *</label>
+                            <input type="text" class="vue-black-input" id="username" name="username" required>
+                            <div class="vue-black-invalid-feedback"></div>
+                            <div class="vue-black-valid-feedback">Username is available!</div>
+                            <div class="vue-black-form-text">This will be your login username</div>
+                            <div id="username-checking" class="text-info d-none">
+                                <i class="bi bi-hourglass-split"></i> Checking availability...
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="vue-black-label">Email Address *</label>
+                            <input type="email" class="vue-black-input" id="email" name="email" required>
+                            <div class="vue-black-invalid-feedback"></div>
+                            <div class="vue-black-valid-feedback">Email format is valid!</div>
+                            <div class="vue-black-form-text">Your email address</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Password Fields -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="vue-black-label">Password *</label>
+                            <input type="password" class="vue-black-input" id="password" name="password" required minlength="8">
+                            <div class="vue-black-invalid-feedback"></div>
+                            <div class="vue-black-valid-feedback">Password strength is good!</div>
+                            <div class="vue-black-form-text">Minimum 8 characters</div>
+                            <div class="progress mt-1" style="height: 5px;">
+                                <div class="progress-bar" id="password-strength" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="confirm_password" class="vue-black-label">Confirm Password *</label>
+                            <input type="password" class="vue-black-input" id="confirm_password" name="confirm_password" required>
+                            <div class="vue-black-invalid-feedback"></div>
+                            <div class="vue-black-valid-feedback">Passwords match!</div>
+                            <div class="vue-black-form-text">Re-enter your password</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Number with Country Code -->
+                    <div class="mb-3">
+                        <label for="phone" class="vue-black-label">Phone Number *</label>
+                        <div class="vue-black-input-group">
+                            <select class="vue-black-select" id="country_code" style="max-width: 120px;">
+                                <option value="+91" selected>🇮🇳 +91</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+61">🇦🇺 +61</option>
+                                <option value="+86">🇨🇳 +86</option>
+                                <option value="+81">🇯🇵 +81</option>
+                                <option value="+49">🇩🇪 +49</option>
+                                <option value="+33">🇫🇷 +33</option>
+                            </select>
+                            <input type="tel" class="vue-black-input" id="phone_number" name="phone_number" required 
+                                   placeholder="Enter phone number" 
+                                   pattern="[0-9]{10,14}" 
+                                   title="Please enter a valid phone number (10-14 digits)">
+                        </div>
+                        <div class="vue-black-invalid-feedback"></div>
+                        <div class="vue-black-valid-feedback">Phone number format is valid!</div>
+                        <div class="vue-black-form-text">Enter your mobile number (10-14 digits)</div>
+                    </div>
+                    
+                    <!-- Professional Information -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="specialization" class="vue-black-label">Specialization *</label>
+                            <select class="vue-black-select" id="specialization" name="specialization" required>
+                                <option value="">Choose your specialization</option>
+                                <option value="property">Property Services</option>
+                                <option value="tax">Tax Filing & Advisory</option>
+                                <option value="legal">Legal Consulting</option>
+                                <option value="investment">Investment Advisory</option>
+                                <option value="all">All Services</option>
+                            </select>
+                            <div class="vue-black-invalid-feedback"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="experience_years" class="vue-black-label">Years of Experience *</label>
+                            <input type="number" class="vue-black-input" id="experience_years" name="experience_years" 
+                                   required min="0" max="50">
+                            <div class="vue-black-invalid-feedback"></div>
+                            <div class="vue-black-form-text">Your professional experience</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="qualification" class="vue-black-label">Qualification *</label>
+                        <input type="text" class="vue-black-input" id="qualification" name="qualification" required 
+                               placeholder="e.g., CA, CS, LLB, MBA Finance, etc.">
+                        <div class="vue-black-invalid-feedback"></div>
+                        <div class="vue-black-form-text">Your professional qualification/degree</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="license_number" class="vue-black-label">License/Registration Number</label>
+                        <input type="text" class="vue-black-input" id="license_number" name="license_number" 
+                               placeholder="Professional license or registration number (if applicable)">
+                        <div class="vue-black-invalid-feedback"></div>
+                        <div class="vue-black-form-text">Optional: Professional body registration number</div>
+                    </div>
+                    
+                    <div class="vue-black-alert vue-black-alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Important Information</h6>
+                        <ul class="mb-0">
+                            <li>Your registration will be reviewed by our admin team</li>
+                            <li>You'll receive access only after verification</li>
+                            <li>You'll be assigned a professional code upon approval</li>
+                            <li>You can handle up to 5 concurrent tasks initially</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                            <div class="d-flex gap-3 justify-content-center">
+                                <button type="submit" class="vue-black-btn vue-black-btn-primary">
+                                    <i class="bi bi-person-check me-2"></i>Register as Professional
+                                </button>
+                                <a href="{% url 'login' %}" class="vue-black-btn vue-black-btn-secondary">
+                                    <i class="bi bi-arrow-left me-2"></i>Back to Login
+                                </a>
+                            </div>
+                    </div>
+                </form>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-vue-muted">Looking to register as a client? 
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#registrationChoiceModal" class="text-vue-primary text-decoration-none fw-bold">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.form-select.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.progress-bar.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+.progress-bar.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+.progress-bar.bg-success {
+    background-color: #198754 !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registration-form');
+    const errorContainer = document.getElementById('error-container');
+    const errorList = document.getElementById('error-list');
+    
+    // Form fields
+    const firstName = document.getElementById('first_name');
+    const lastName = document.getElementById('last_name');
+    const username = document.getElementById('username');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const countryCode = document.getElementById('country_code');
+    const phoneNumber = document.getElementById('phone_number');
+    const phoneHidden = document.getElementById('phone');
+    
+    let usernameCheckTimeout;
+    let emailCheckTimeout;
+    let phoneCheckTimeout;
+    
+    // Utility functions
+    function showFieldError(field, message) {
+        field.classList.add('is-invalid');
+        field.classList.remove('is-valid');
+        const feedback = field.parentNode.querySelector('.invalid-feedback');
+        if (feedback) feedback.textContent = message;
+    }
+    
+    function showFieldSuccess(field, message = '') {
+        field.classList.add('is-valid');
+        field.classList.remove('is-invalid');
+        const feedback = field.parentNode.querySelector('.valid-feedback');
+        if (feedback && message) feedback.textContent = message;
+    }
+    
+    function clearFieldValidation(field) {
+        field.classList.remove('is-invalid', 'is-valid');
+    }
+    
+    function updatePhoneField() {
+        const fullPhone = countryCode.value + phoneNumber.value;
+        phoneHidden.value = fullPhone;
+    }
+    
+    // Real-time validation functions
+    function validateName(field, fieldName) {
+        const value = field.value.trim();
+        if (!value) {
+            showFieldError(field, `${fieldName} is required`);
+            return false;
+        } else if (value.length < 2) {
+            showFieldError(field, `${fieldName} must be at least 2 characters`);
+            return false;
+        } else {
+            showFieldSuccess(field);
+            return true;
+        }
+    }
+    
+    function validatePassword() {
+        const value = password.value;
+        const strengthBar = document.getElementById('password-strength');
+        
+        if (value.length === 0) {
+            clearFieldValidation(password);
+            strengthBar.style.width = '0%';
+            return false;
+        }
+        
+        let strength = 0;
+        if (value.length >= 8) strength += 25;
+        if (/[A-Z]/.test(value)) strength += 25;
+        if (/[a-z]/.test(value)) strength += 25;
+        if (/[0-9]/.test(value)) strength += 25;
+        
+        strengthBar.style.width = strength + '%';
+        
+        if (strength < 50) {
+            strengthBar.className = 'progress-bar bg-danger';
+            showFieldError(password, 'Password is too weak');
+            return false;
+        } else if (strength < 75) {
+            strengthBar.className = 'progress-bar bg-warning';
+            showFieldSuccess(password, 'Password strength is fair');
+            return true;
+        } else {
+            strengthBar.className = 'progress-bar bg-success';
+            showFieldSuccess(password, 'Password strength is good!');
+            return true;
+        }
+    }
+    
+    function validatePasswordMatch() {
+        if (confirmPassword.value === '') {
+            clearFieldValidation(confirmPassword);
+            return false;
+        }
+        
+        if (password.value !== confirmPassword.value) {
+            showFieldError(confirmPassword, "Passwords don't match");
+            return false;
+        } else {
+            showFieldSuccess(confirmPassword, 'Passwords match!');
+            return true;
+        }
+    }
+    
+    function validateEmail() {
+        const value = email.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!value) {
+            showFieldError(email, 'Email is required');
+            return false;
+        } else if (!emailRegex.test(value)) {
+            showFieldError(email, 'Please enter a valid email address');
+            return false;
+        } else {
+            showFieldSuccess(email, 'Email format is valid!');
+            return true;
+        }
+    }
+    
+    function validatePhone() {
+        const value = phoneNumber.value.trim();
+        const phoneRegex = /^[0-9]{10,14}$/;
+        
+        if (!value) {
+            showFieldError(phoneNumber, 'Phone number is required');
+            return false;
+        } else if (!phoneRegex.test(value)) {
+            showFieldError(phoneNumber, 'Please enter a valid phone number (10-14 digits)');
+            return false;
+        } else {
+            showFieldSuccess(phoneNumber, 'Phone number format is valid!');
+            updatePhoneField();
+            return true;
+        }
+    }
+    
+    // Username uniqueness check
+    function checkUsernameAvailability() {
+        const value = username.value.trim();
+        if (value.length < 3) {
+            showFieldError(username, 'Username must be at least 3 characters');
+            return;
+        }
+        
+        document.getElementById('username-checking').classList.remove('d-none');
+        
+        fetch('/api/check-username/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({username: value})
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('username-checking').classList.add('d-none');
+            if (data.available) {
+                showFieldSuccess(username, 'Username is available!');
+            } else {
+                showFieldError(username, 'This username is already taken');
+            }
+        })
+        .catch(error => {
+            document.getElementById('username-checking').classList.add('d-none');
+            console.error('Error checking username:', error);
+        });
+    }
+    
+    // Event listeners
+    firstName.addEventListener('blur', () => validateName(firstName, 'First name'));
+    lastName.addEventListener('blur', () => validateName(lastName, 'Last name'));
+    
+    username.addEventListener('input', function() {
+        clearTimeout(usernameCheckTimeout);
+        usernameCheckTimeout = setTimeout(checkUsernameAvailability, 500);
+    });
+    
+    email.addEventListener('blur', validateEmail);
+    password.addEventListener('input', validatePassword);
+    confirmPassword.addEventListener('input', validatePasswordMatch);
+    
+    countryCode.addEventListener('change', updatePhoneField);
+    phoneNumber.addEventListener('input', validatePhone);
+    
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate all fields
+        const validations = [
+            validateName(firstName, 'First name'),
+            validateName(lastName, 'Last name'),
+            validateEmail(),
+            validatePassword(),
+            validatePasswordMatch(),
+            validatePhone()
+        ];
+        
+        const isValid = validations.every(v => v);
+        
+        if (isValid) {
+            updatePhoneField();
+            form.submit();
+        } else {
+            errorContainer.classList.remove('d-none');
+            errorList.innerHTML = '<li>Please fix the highlighted errors above</li>';
+            window.scrollTo(0, 0);
+        }
+    });
+    
+    // Initialize phone field
+    updatePhoneField();
+});
+</script>
+{% endblock %}

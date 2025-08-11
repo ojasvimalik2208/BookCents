@@ -1,0 +1,302 @@
+/* Vue Black Dashboard Registration Styles */
+
+/* Registration Form Container */
+.registration-container {
+    background: var(--vue-black-background);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.registration-card {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    box-shadow: var(--vue-black-shadow);
+    overflow: hidden;
+}
+
+.registration-header {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    border: none;
+}
+
+.registration-header h4 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.registration-header p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.registration-body {
+    padding: 2.5rem;
+}
+
+/* Form Controls */
+.form-label {
+    color: var(--vue-black-text);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    background: var(--vue-black-background);
+    border: 2px solid var(--vue-black-border);
+    border-radius: 10px;
+    color: var(--vue-black-text);
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: var(--vue-black-background);
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    color: var(--vue-black-text);
+}
+
+.form-control::placeholder {
+    color: var(--vue-black-muted);
+}
+
+/* Form Select */
+.form-select {
+    background: var(--vue-black-background);
+    border: 2px solid var(--vue-black-border);
+    border-radius: 10px;
+    color: var(--vue-black-text);
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    background: var(--vue-black-background);
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    color: var(--vue-black-text);
+}
+
+/* Input Group */
+.input-group .form-select,
+.input-group .form-control {
+    border-radius: 0;
+}
+
+.input-group .form-select:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-right: none;
+}
+
+.input-group .form-control:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-left: none;
+}
+
+/* Validation States */
+.form-control.is-invalid {
+    border-color: var(--vue-black-danger);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid {
+    border-color: var(--vue-black-success);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.invalid-feedback {
+    color: var(--vue-black-danger);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+.valid-feedback {
+    color: var(--vue-black-success);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+.form-text {
+    color: var(--vue-black-muted);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--vue-black-border);
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+    border-radius: 3px;
+}
+
+.progress-bar.bg-danger {
+    background: linear-gradient(135deg, var(--vue-black-danger) 0%, #ff6b6b 100%) !important;
+}
+
+.progress-bar.bg-warning {
+    background: linear-gradient(135deg, var(--vue-black-warning) 0%, #ffd93d 100%) !important;
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%) !important;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--vue-black-danger);
+    border-left: 4px solid var(--vue-black-danger);
+}
+
+.alert-info {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--vue-black-info);
+    border-left: 4px solid var(--vue-black-info);
+}
+
+.alert h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, var(--vue-black-primary) 100%);
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 2px solid var(--vue-black-border);
+    border-radius: 10px;
+    color: var(--vue-black-text);
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--vue-black-border);
+    border-color: var(--vue-black-primary);
+    color: var(--vue-black-text);
+    transform: translateY(-2px);
+}
+
+/* Loading States */
+.text-info {
+    color: var(--vue-black-info) !important;
+}
+
+#username-checking {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Links */
+a {
+    color: var(--vue-black-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--vue-black-info);
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .registration-container {
+        padding: 1rem 0;
+    }
+    
+    .registration-body {
+        padding: 1.5rem;
+    }
+    
+    .registration-header {
+        padding: 1.5rem;
+    }
+    
+    .registration-header h4 {
+        font-size: 1.5rem;
+    }
+    
+    .form-control,
+    .form-select {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

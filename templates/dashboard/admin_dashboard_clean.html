@@ -1,0 +1,234 @@
+{% extends 'vue_black_base.html' %}
+
+{% block title %}Admin Dashboard - BookCents{% endblock %}
+
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<meta name="user-role" content="{{ user.role }}">
+<link rel="stylesheet" href="{% load static %}{% static 'css/vue-black-admin-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Admin Dashboard Header -->
+<div class="admin-dashboard-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>
+            <i class="bi bi-shield-check me-3"></i>
+            Admin Dashboard - System Overview
+        </h2>
+        <div>
+            <a href="{% url 'admin_task_assignment' %}" class="btn btn-vue-success me-2">
+                <i class="bi bi-person-gear me-2"></i>Task Assignment
+            </a>
+            <a href="/admin/" class="btn btn-vue-primary">
+                <i class="bi bi-tools me-2"></i>Django Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Stats Cards -->
+<div class="row mb-4">
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card info" data-target="clients-table">
+            <div class="text-center">
+                <i class="admin-stats-icon info bi bi-person-circle"></i>
+                <div class="admin-stats-number">{{ total_clients }}</div>
+                <div class="admin-stats-label">Clients</div>
+                <div class="admin-stats-subtitle">{{ verified_clients }} verified</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card info" data-target="professionals-table">
+            <div class="text-center">
+                <i class="admin-stats-icon info bi bi-briefcase"></i>
+                <div class="admin-stats-number">{{ total_professionals }}</div>
+                <div class="admin-stats-label">Professionals</div>
+                <div class="admin-stats-subtitle">{{ verified_professionals }} verified</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card warning">
+            <div class="text-center">
+                <i class="admin-stats-icon warning bi bi-list-task"></i>
+                <div class="admin-stats-number">{{ total_tasks }}</div>
+                <div class="admin-stats-label">Total Tasks</div>
+                <div class="admin-stats-subtitle">{{ in_progress_tasks }} In Progress</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card success">
+            <div class="text-center">
+                <i class="admin-stats-icon success bi bi-check-circle"></i>
+                <div class="admin-stats-number">{{ completed_tasks }}</div>
+                <div class="admin-stats-label">Completed</div>
+                <div class="admin-stats-subtitle">Tasks Done</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card primary">
+            <div class="text-center">
+                <i class="admin-stats-icon primary bi bi-person-check"></i>
+                <div class="admin-stats-number">{{ assigned_tasks }}</div>
+                <div class="admin-stats-label">Assigned</div>
+                <div class="admin-stats-subtitle">Tasks Active</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card danger">
+            <div class="text-center">
+                <i class="admin-stats-icon danger bi bi-exclamation-triangle"></i>
+                <div class="admin-stats-number">{{ unassigned_tasks }}</div>
+                <div class="admin-stats-label">Unassigned</div>
+                <div class="admin-stats-subtitle">Need Assignment</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clients Table -->
+<div id="clients-table" class="admin-table-container">
+    <div class="admin-table-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5>
+                <i class="bi bi-person-circle me-2"></i>Clients Management
+            </h5>
+            <div class="d-flex gap-2">
+                <button class="btn btn-vue-success btn-sm" onclick="adminDashboard.refreshTable('clients')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="admin-table-body">
+        <!-- Search Controls -->
+        <div class="admin-search-container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #888;">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control admin-search-input" data-table="clients" placeholder="Search clients by name, email, or code...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Clients Table -->
+        <div class="table-responsive">
+            <table class="admin-table table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Code</th>
+                        <th>Status</th>
+                        <th>Tasks</th>
+                        <th>Assignment</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clients-table-body">
+                    <!-- Data will be loaded via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Professionals Table -->
+<div id="professionals-table" class="admin-table-container">
+    <div class="admin-table-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5>
+                <i class="bi bi-briefcase me-2"></i>Professionals Management
+            </h5>
+            <div class="d-flex gap-2">
+                <button class="btn btn-vue-success btn-sm" onclick="adminDashboard.refreshTable('professionals')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="admin-table-body">
+        <!-- Search Controls -->
+        <div class="admin-search-container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #888;">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control admin-search-input" data-table="professionals" placeholder="Search professionals by name, email, or code...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Professionals Table -->
+        <div class="table-responsive">
+            <table class="admin-table table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Code</th>
+                        <th>Specialization</th>
+                        <th>Experience</th>
+                        <th>Status</th>
+                        <th>Active Tasks</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="professionals-table-body">
+                    <!-- Data will be loaded via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Notifications Section -->
+<div class="admin-table-container">
+    <div class="admin-table-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5>
+                <i class="bi bi-bell me-2"></i>Recent Updates
+                <span id="notification-badge" class="badge bg-danger ms-2" style="display: none;">0</span>
+            </h5>
+            <div class="d-flex gap-2">
+                <button class="btn btn-vue-info btn-sm" onclick="loadNotifications()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="admin-table-body">
+        <div id="notifications-container">
+            <div class="text-center py-4">
+                <div class="admin-loading">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="mt-2">Loading notifications...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% load static %}{% static 'js/vue-black-admin-dashboard.js' %}"></script>
+{% endblock %}

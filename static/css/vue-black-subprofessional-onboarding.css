@@ -1,0 +1,332 @@
+/* Vue Black Dashboard - Subprofessional Onboarding Page Styles */
+
+.vue-black-onboarding-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.vue-black-onboarding-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.vue-black-onboarding-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.vue-black-onboarding-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.vue-black-onboarding-header h2 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.vue-black-onboarding-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.vue-black-progress-indicator {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.vue-black-progress-indicator .step {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    color: white;
+    line-height: 30px;
+    font-weight: 600;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+.vue-black-progress-indicator .step-inactive {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.vue-black-progress-indicator .step-text {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.vue-black-progress-indicator .step-text-inactive {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.vue-black-progress-indicator .arrow {
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 10px;
+}
+
+.vue-black-onboarding-form .form-group {
+    margin-bottom: 20px;
+}
+
+.vue-black-onboarding-form .vue-black-label {
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 14px;
+}
+
+.vue-black-onboarding-form .required {
+    color: #f5365c;
+}
+
+.vue-black-onboarding-form .vue-black-input,
+.vue-black-onboarding-form .vue-black-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #ffffff;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.vue-black-onboarding-form .vue-black-input::placeholder,
+.vue-black-onboarding-form .vue-black-select option {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.vue-black-onboarding-form .vue-black-input:focus,
+.vue-black-onboarding-form .vue-black-select:focus {
+    border-color: #5e72e4;
+    box-shadow: 0 0 0 0.2rem rgba(94, 114, 228, 0.25);
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.vue-black-onboarding-form .vue-black-input.is-invalid,
+.vue-black-onboarding-form .vue-black-select.is-invalid {
+    border-color: #f5365c;
+    background: rgba(245, 54, 92, 0.1);
+}
+
+.vue-black-onboarding-form .vue-black-input.is-valid,
+.vue-black-onboarding-form .vue-black-select.is-valid {
+    border-color: #2dce89;
+    background: rgba(45, 206, 137, 0.1);
+}
+
+.vue-black-invalid-feedback {
+    display: block;
+    color: #f5365c;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.vue-black-valid-feedback {
+    display: block;
+    color: #2dce89;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.vue-black-phone-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.vue-black-country-code {
+    flex: 0 0 100px;
+}
+
+.vue-black-phone-number {
+    flex: 1;
+}
+
+.vue-black-btn-primary {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    width: 100%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.vue-black-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.vue-black-btn-primary:hover::before {
+    left: 100%;
+}
+
+.vue-black-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(94, 114, 228, 0.4);
+}
+
+.vue-black-btn-primary:disabled {
+    background: rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.vue-black-loading-spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: vue-black-spin 1s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.vue-black-loading-spinner.show {
+    display: inline-block;
+}
+
+@keyframes vue-black-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.vue-black-validation-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+}
+
+.vue-black-validation-icon.valid {
+    color: #2dce89;
+}
+
+.vue-black-validation-icon.invalid {
+    color: #f5365c;
+}
+
+.vue-black-input-wrapper {
+    position: relative;
+}
+
+.vue-black-input-wrapper .vue-black-input {
+    padding-right: 40px;
+}
+
+/* Enhanced form sections */
+.vue-black-form-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vue-black-form-section-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vue-black-onboarding-card {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .vue-black-onboarding-header h2 {
+        font-size: 1.75rem;
+    }
+    
+    .vue-black-btn-primary {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+    
+    .vue-black-phone-input-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .vue-black-country-code {
+        flex: none;
+    }
+    
+    .vue-black-progress-indicator .step {
+        width: 25px;
+        height: 25px;
+        line-height: 25px;
+        font-size: 12px;
+        margin: 0 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .vue-black-onboarding-container {
+        padding: 15px;
+    }
+    
+    .vue-black-onboarding-card {
+        padding: 25px 15px;
+    }
+    
+    .vue-black-onboarding-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .vue-black-form-section {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,128 @@
+{% extends 'vue_black_base.html' %}
+{% load static %}
+
+{% block title %}Create New Task - BookCents{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-create-task.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="vue-black-main-content">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="vue-black-card">
+                    <div class="vue-black-card-header">
+                        <h4 class="text-white mb-0"><i class="bi bi-plus-circle me-2"></i>Create New Task</h4>
+                    </div>
+                    <div class="vue-black-card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-4">
+                                <label for="task_type" class="vue-black-form-label">Service Type *</label>
+                                <select class="vue-black-select" id="task_type" name="task_type" required>
+                                    <option value="">Select a service type</option>
+                                    <option value="property">Property Assistance</option>
+                                    <option value="tax">Tax Filing</option>
+                                    <option value="legal">Legal Consulting</option>
+                                    <option value="investment">Investment Advisory</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="description" class="vue-black-form-label">Task Description</label>
+                                <textarea class="vue-black-textarea" id="description" name="description" rows="4" 
+                                        placeholder="Please describe your requirements in detail..."></textarea>
+                                <div class="vue-black-form-text">
+                                    Provide as much detail as possible to help our professionals understand your needs.
+                                </div>
+                            </div>
+                    
+                            <div class="vue-black-alert vue-black-alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong class="text-white">What happens next?</strong>
+                                <ul class="mb-0 mt-2 text-vue-muted">
+                                    <li>Your task will be automatically assigned to a verified professional</li>
+                                    <li>You'll receive updates through your dashboard</li>
+                                    <li>Professional identity remains private for security</li>
+                                    <li>You can track progress and communicate through comments</li>
+                                </ul>
+                            </div>
+                    
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <a href="{% url 'dashboard' %}" class="vue-black-btn btn-vue-secondary">
+                                    <i class="bi bi-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="vue-black-btn btn-vue-primary">
+                                    <i class="bi bi-check-circle me-2"></i>Create Task
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Service Information Cards -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="vue-black-card h-100">
+                            <div class="vue-black-card-body">
+                                <h6 class="vue-black-card-title"><i class="bi bi-house-door text-vue-primary me-2"></i>Property Services</h6>
+                                <ul class="list-unstyled small text-vue-muted">
+                                    <li>• Property brochures and documentation</li>
+                                    <li>• Legal document verification</li>
+                                    <li>• Sale/purchase assistance</li>
+                                    <li>• Property investment advice</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="vue-black-card h-100">
+                            <div class="vue-black-card-body">
+                                <h6 class="vue-black-card-title"><i class="bi bi-calculator text-vue-success me-2"></i>Tax Filing</h6>
+                                <ul class="list-unstyled small text-vue-muted">
+                                    <li>• ITR filing by certified CAs</li>
+                                    <li>• Capital gains calculation</li>
+                                    <li>• Tax planning and optimization</li>
+                                    <li>• Document preparation assistance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="vue-black-card h-100">
+                            <div class="vue-black-card-body">
+                                <h6 class="vue-black-card-title"><i class="bi bi-shield-check text-vue-warning me-2"></i>Legal Consulting</h6>
+                                <ul class="list-unstyled small text-vue-muted">
+                                    <li>• Contract drafting and review</li>
+                                    <li>• Legal document verification</li>
+                                    <li>• Dispute resolution guidance</li>
+                                    <li>• Compliance consulting</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="vue-black-card h-100">
+                            <div class="vue-black-card-body">
+                                <h6 class="vue-black-card-title"><i class="bi bi-graph-up text-vue-info me-2"></i>Investment Advisory</h6>
+                                <ul class="list-unstyled small text-vue-muted">
+                                    <li>• Tax-saving investment options</li>
+                                    <li>• Portfolio planning and review</li>
+                                    <li>• Mutual fund recommendations</li>
+                                    <li>• Financial goal planning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

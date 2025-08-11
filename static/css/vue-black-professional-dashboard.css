@@ -1,0 +1,687 @@
+/* Vue Black Dashboard Professional Dashboard Styles */
+
+/* Dashboard Container */
+.professional-dashboard-container {
+    background: var(--vue-black-background);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dashboard-title {
+    color: var(--vue-black-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dashboard-subtitle {
+    color: var(--vue-black-muted);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.header-badges {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.professional-code-badge {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.availability-badge {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Stats Section */
+.stats-section {
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transition: transform 0.3s ease;
+    transform: scaleX(0);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card-primary::before {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+}
+
+.stat-card-warning::before {
+    background: linear-gradient(135deg, var(--vue-black-warning) 0%, #ffd93d 100%);
+}
+
+.stat-card-info::before {
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, #74c0fc 100%);
+}
+
+.stat-card-success::before {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%);
+}
+
+.stat-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    color: var(--vue-black-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    color: var(--vue-black-text);
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.stat-meta {
+    color: var(--vue-black-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    opacity: 0.9;
+}
+
+.stat-card-primary .stat-icon {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+}
+
+.stat-card-warning .stat-icon {
+    background: linear-gradient(135deg, var(--vue-black-warning) 0%, #ffd93d 100%);
+}
+
+.stat-card-info .stat-icon {
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, #74c0fc 100%);
+}
+
+.stat-card-success .stat-icon {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%);
+}
+
+/* Tasks Section */
+.tasks-section {
+    margin-bottom: 3rem;
+}
+
+.tasks-card {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    box-shadow: var(--vue-black-shadow);
+    overflow: hidden;
+}
+
+.tasks-header {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    padding: 2rem;
+}
+
+.tasks-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tasks-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.tasks-subtitle {
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.btn-refresh {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-refresh:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.tasks-body {
+    padding: 0;
+}
+
+/* Tasks Table */
+.tasks-table {
+    margin-bottom: 0;
+}
+
+.tasks-table-header {
+    background: var(--vue-black-primary);
+    color: white;
+}
+
+.tasks-table-header th {
+    background: var(--vue-black-primary) !important;
+    color: white !important;
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.task-row {
+    border-bottom: 1px solid var(--vue-black-border);
+    transition: all 0.3s ease;
+}
+
+.task-row:hover {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.task-row td {
+    padding: 1rem;
+    vertical-align: middle;
+    border: none;
+}
+
+.task-id-badge {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.client-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.client-name {
+    color: var(--vue-black-text);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.client-code {
+    color: var(--vue-black-muted);
+    font-size: 0.85rem;
+}
+
+.service-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.service-property {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--vue-black-primary);
+}
+
+.service-tax {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--vue-black-warning);
+}
+
+.service-legal {
+    background: rgba(13, 202, 240, 0.1);
+    color: var(--vue-black-info);
+}
+
+.service-investment {
+    background: rgba(25, 135, 84, 0.1);
+    color: var(--vue-black-success);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-sm {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--vue-black-border);
+    flex: 1;
+}
+
+.progress-bar {
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-assigned {
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, #74c0fc 100%);
+}
+
+.progress-in_progress {
+    background: linear-gradient(135deg, var(--vue-black-warning) 0%, #ffd93d 100%);
+}
+
+.progress-completed {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%);
+}
+
+.progress-text {
+    color: var(--vue-black-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 35px;
+}
+
+.priority-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.priority-high {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--vue-black-danger);
+}
+
+.priority-medium {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--vue-black-warning);
+}
+
+.priority-low {
+    background: rgba(25, 135, 84, 0.1);
+    color: var(--vue-black-success);
+}
+
+.deadline-info,
+.created-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.deadline-date,
+.created-date {
+    color: var(--vue-black-text);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.deadline-time,
+.created-time {
+    color: var(--vue-black-muted);
+    font-size: 0.85rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-action {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-view {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--vue-black-primary);
+}
+
+.btn-view:hover {
+    background: var(--vue-black-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-update {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--vue-black-warning);
+}
+
+.btn-update:hover {
+    background: var(--vue-black-warning);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--vue-black-muted);
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+}
+
+.empty-state-title {
+    color: var(--vue-black-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.empty-state-text {
+    color: var(--vue-black-muted);
+    font-size: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Team Section */
+.team-section {
+    margin-bottom: 3rem;
+}
+
+.team-card {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    box-shadow: var(--vue-black-shadow);
+    overflow: hidden;
+}
+
+.team-header {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, #51cf66 100%);
+    color: white;
+    padding: 2rem;
+}
+
+.team-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.team-subtitle {
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.team-body {
+    padding: 2rem;
+}
+
+.add-member-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--vue-black-border);
+}
+
+/* Form Controls */
+.form-control {
+    background: var(--vue-black-background);
+    border: 2px solid var(--vue-black-border);
+    border-radius: 10px;
+    color: var(--vue-black-text);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: var(--vue-black-background);
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    color: var(--vue-black-text);
+}
+
+.form-label {
+    color: var(--vue-black-text);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, var(--vue-black-primary) 100%);
+}
+
+/* Modal Styles */
+.modal-content {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.form-select {
+    background: var(--vue-black-background);
+    border: 2px solid var(--vue-black-border);
+    border-radius: 10px;
+    color: var(--vue-black-text);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    background: var(--vue-black-background);
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    color: var(--vue-black-text);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--vue-black-border);
+    color: var(--vue-black-text);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--vue-black-border);
+    border-color: var(--vue-black-primary);
+    color: var(--vue-black-text);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .professional-dashboard-container {
+        padding: 1rem 0;
+    }
+    
+    .dashboard-title {
+        font-size: 2rem;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-badges {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .tasks-header,
+    .team-header {
+        padding: 1.5rem;
+    }
+    
+    .tasks-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+    
+    .tasks-table th,
+    .tasks-table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

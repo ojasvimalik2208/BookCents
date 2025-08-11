@@ -1,0 +1,899 @@
+/* Vue Black Dashboard - Admin Task Assignment Page Styles */
+
+/* Container and Layout */
+.vue-black-task-assignment-container {
+    padding: 2rem;
+    background: linear-gradient(87deg, #172b4d 0%, #1a174d 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Page Header */
+.vue-black-task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vue-black-task-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.vue-black-task-title i {
+    color: #5e72e4;
+}
+
+.vue-black-task-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    margin: 0.5rem 0 0 0;
+}
+
+/* Header Badges */
+.vue-black-header-badges {
+    display: flex;
+    gap: 1rem;
+}
+
+.vue-black-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.vue-black-header-badge-warning {
+    background: linear-gradient(87deg, #fb6340 0%, #fbb140 100%);
+    color: #ffffff;
+}
+
+.vue-black-header-badge-info {
+    background: linear-gradient(87deg, #11cdef 0%, #1171ef 100%);
+    color: #ffffff;
+}
+
+/* Stats Cards */
+.vue-black-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.vue-black-stats-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.vue-black-stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.vue-black-stats-card-body {
+    padding: 2rem;
+}
+
+.vue-black-stats-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vue-black-stats-info h6 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+}
+
+.vue-black-stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.vue-black-stats-description {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vue-black-stats-icon {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vue-black-stats-icon i {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+/* Main Assignment Interface */
+.vue-black-assignment-card {
+    background: linear-gradient(87deg, #1e1e2e 0%, #232741 100%);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.vue-black-assignment-header {
+    background: linear-gradient(87deg, #5e72e4 0%, #825ee4 100%);
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vue-black-assignment-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vue-black-assignment-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.vue-black-assignment-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.vue-black-refresh-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.vue-black-refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(255, 255, 255, 0.2);
+}
+
+.vue-black-unassign-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.vue-black-unassign-btn:hover {
+    background: #f5365c;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 54, 92, 0.3);
+}
+
+/* Table Styles */
+.vue-black-table-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.vue-black-assignment-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    margin: 0;
+}
+
+.vue-black-assignment-table thead th {
+    background: linear-gradient(87deg, #5e72e4 0%, #825ee4 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1.25rem 1rem;
+    border: none;
+    text-align: left;
+}
+
+.vue-black-assignment-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.vue-black-assignment-table tbody tr:hover {
+    background: rgba(94, 114, 228, 0.1);
+    transform: translateY(-1px);
+}
+
+.vue-black-assignment-table tbody td {
+    padding: 1.25rem 1rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    border: none;
+    vertical-align: middle;
+}
+
+/* Task ID Column */
+.vue-black-task-id {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.vue-black-task-id-badge {
+    background: linear-gradient(87deg, #5e72e4 0%, #825ee4 100%);
+    color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.vue-black-task-details strong {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.vue-black-task-details small {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+}
+
+/* Client Info */
+.vue-black-client-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.vue-black-client-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(87deg, #2dce89 0%, #2dcecc 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.vue-black-client-details strong {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.vue-black-client-details small {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Service Type Badge */
+.vue-black-service-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.vue-black-service-legal {
+    background: linear-gradient(87deg, #11cdef 0%, #1171ef 100%);
+    color: #ffffff;
+}
+
+.vue-black-service-tax {
+    background: linear-gradient(87deg, #2dce89 0%, #2dcecc 100%);
+    color: #ffffff;
+}
+
+.vue-black-service-property {
+    background: linear-gradient(87deg, #fb6340 0%, #fbb140 100%);
+    color: #ffffff;
+}
+
+.vue-black-service-investment {
+    background: linear-gradient(87deg, #f5365c 0%, #f56036 100%);
+    color: #ffffff;
+}
+
+/* Assignment Status */
+.vue-black-assignment-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vue-black-status-unassigned {
+    color: #fb6340;
+    font-weight: 600;
+}
+
+.vue-black-status-assigned {
+    color: #2dce89;
+    font-weight: 600;
+}
+
+.vue-black-professional-link {
+    color: #5e72e4;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.vue-black-professional-link:hover {
+    color: #324cdd;
+    text-decoration: underline;
+}
+
+/* Task Status Badge */
+.vue-black-task-status {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.vue-black-status-initiated {
+    background: linear-gradient(87deg, #6c757d 0%, #868e96 100%);
+    color: #ffffff;
+}
+
+.vue-black-status-in-progress {
+    background: linear-gradient(87deg, #11cdef 0%, #1171ef 100%);
+    color: #ffffff;
+}
+
+.vue-black-status-completed {
+    background: linear-gradient(87deg, #2dce89 0%, #2dcecc 100%);
+    color: #ffffff;
+}
+
+/* Created Date */
+.vue-black-created-date {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.vue-black-created-date i {
+    color: #5e72e4;
+    margin-right: 0.5rem;
+}
+
+.vue-black-created-time {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+/* Assignment Actions */
+.vue-black-assign-btn {
+    background: linear-gradient(87deg, #5e72e4 0%, #825ee4 100%);
+    border: none;
+    color: #ffffff;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.vue-black-assign-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(94, 114, 228, 0.4);
+    background: linear-gradient(87deg, #324cdd 0%, #7c4dff 100%);
+}
+
+.vue-black-unassign-btn {
+    background: linear-gradient(87deg, #f5365c 0%, #f56036 100%);
+    border: none;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.vue-black-unassign-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(245, 54, 92, 0.4);
+    background: linear-gradient(87deg, #ec0c38 0%, #f5365c 100%);
+}
+
+/* Empty State */
+.vue-black-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.vue-black-empty-state i {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+    color: #5e72e4;
+}
+
+.vue-black-empty-state h3 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.vue-black-empty-state p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .vue-black-task-assignment-container {
+        padding: 1.5rem 0.75rem;
+    }
+    
+    .vue-black-task-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .vue-black-task-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .vue-black-header-badges {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .vue-black-assignment-header-content {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .vue-black-task-assignment-container {
+        padding: 1rem 0.5rem;
+    }
+    
+    .vue-black-task-title {
+        font-size: 1.75rem;
+    }
+    
+    .vue-black-stats-card-body {
+        padding: 1.5rem 1rem;
+    }
+    
+    .vue-black-stats-number {
+        font-size: 2rem;
+    }
+    
+    .vue-black-assignment-table thead th,
+    .vue-black-assignment-table tbody td {
+        padding: 1rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    .vue-black-task-id,
+    .vue-black-client-info {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .vue-black-client-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .vue-black-assignment-table {
+        font-size: 0.75rem;
+    }
+    
+    .vue-black-assignment-table thead th,
+    .vue-black-assignment-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .vue-black-assign-btn,
+    .vue-black-unassign-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Vue Black Dashboard Modal Styles */
+.vue-black-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1055 !important;
+    display: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    outline: 0 !important;
+    background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.vue-black-modal.show {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.vue-black-modal.fade {
+    transition: opacity 0.15s linear !important;
+}
+
+.vue-black-modal.fade:not(.show) {
+    opacity: 0 !important;
+}
+
+.vue-black-modal.fade.show {
+    opacity: 1 !important;
+}
+
+.vue-black-modal .vue-black-modal-dialog {
+    position: relative !important;
+    width: auto !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    pointer-events: none !important;
+}
+
+.vue-black-modal .vue-black-modal-content {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    pointer-events: auto !important;
+    background: linear-gradient(87deg, #172b4d 0%, #1a174d 100%) !important;
+    background-clip: padding-box !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07) !important;
+    outline: 0 !important;
+    overflow: hidden;
+    color: #ffffff !important;
+}
+
+.vue-black-modal .modal-header {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    border-bottom: 1px solid #444;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.vue-black-modal-header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.vue-black-modal-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+.vue-black-modal-title-section {
+    flex: 1;
+}
+
+.vue-black-modal-title {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.vue-black-modal-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0.25rem 0 0 0;
+    font-size: 0.9rem;
+}
+
+.vue-black-modal-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.vue-black-modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.vue-black-modal .vue-black-modal-body {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    padding: 2rem !important;
+    background: transparent !important;
+}
+
+.vue-black-modal .vue-black-modal-footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 1.5rem 2rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom-left-radius: calc(0.75rem - 1px) !important;
+    border-bottom-right-radius: calc(0.75rem - 1px) !important;
+    background: transparent !important;
+}
+
+.vue-black-modal-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.vue-black-modal-footer-info i {
+    color: #5e72e4;
+}
+
+.vue-black-modal-footer-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.vue-black-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vue-black-btn-primary {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    color: #ffffff;
+}
+
+.vue-black-btn-primary:hover {
+    background: linear-gradient(135deg, #4c63d2 0%, #7047d2 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(94, 114, 228, 0.3);
+    color: #ffffff;
+}
+
+.vue-black-btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vue-black-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+/* Vue Black Dashboard Form Styling */
+.vue-black-modal .vue-black-form-group {
+    margin-bottom: 1.5rem !important;
+}
+
+.vue-black-modal .vue-black-form-label {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    display: block !important;
+    font-size: 0.875rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+}
+
+.vue-black-modal .vue-black-form-label i {
+    margin-right: 0.5rem !important;
+    color: #5e72e4 !important;
+    font-size: 1rem !important;
+}
+
+.vue-black-modal .vue-black-form-select,
+.vue-black-modal .vue-black-form-input {
+    width: 100% !important;
+    padding: 0.75rem 1rem !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 0.5rem !important;
+    color: #ffffff !important;
+    font-size: 0.875rem !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+.vue-black-modal .vue-black-form-select:focus,
+.vue-black-modal .vue-black-form-input:focus {
+    outline: none !important;
+    border-color: #5e72e4 !important;
+    box-shadow: 0 0 0 0.2rem rgba(94, 114, 228, 0.25) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.vue-black-modal .vue-black-form-select option {
+    background: #2a2a3a !important;
+    color: #ffffff !important;
+    padding: 0.5rem !important;
+}
+
+.vue-black-modal .vue-black-form-error {
+    color: #f5365c !important;
+    font-size: 0.75rem !important;
+    margin-top: 0.25rem !important;
+    display: block !important;
+}
+
+/* Vue Black Dashboard Button Styling */
+.vue-black-modal .vue-black-btn {
+    display: inline-block !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.5rem !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+}
+
+.vue-black-modal .vue-black-btn-primary {
+    background: linear-gradient(87deg, #5e72e4 0%, #825ee4 100%) !important;
+    border-color: #5e72e4 !important;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+.vue-black-modal .vue-black-btn-primary:hover {
+    background: linear-gradient(87deg, #324cdd 0%, #7c3aed 100%) !important;
+    border-color: #324cdd !important;
+    box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+.vue-black-modal .vue-black-btn-secondary {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+.vue-black-modal .vue-black-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-1px) !important;
+}
+
+.vue-black-modal .vue-black-btn i {
+    margin-right: 0.5rem !important;
+}
+
+/* Modal Responsive Design */
+@media (max-width: 768px) {
+    .vue-black-modal .modal-dialog {
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+    
+    .vue-black-modal .modal-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .vue-black-modal-footer-actions {
+        justify-content: center;
+    }
+}

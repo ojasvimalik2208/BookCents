@@ -1,0 +1,88 @@
+<!-- Vue Black Dashboard Live Metrics Cards -->
+<div class="col-md-3">
+    <div class="vue-black-card vue-black-card-primary">
+        <div class="vue-black-card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="vue-black-card-title text-white mb-2">Total Users</h6>
+                    <h2 class="text-white mb-1">{{ today_metrics.total_users }}</h2>
+                    <small class="text-vue-muted">
+                        {% if user_growth > 0 %}
+                        <i class="bi bi-arrow-up text-vue-success"></i> +{{ user_growth }}%
+                        {% elif user_growth < 0 %}
+                        <i class="bi bi-arrow-down text-vue-danger"></i> {{ user_growth }}%
+                        {% else %}
+                        <i class="bi bi-dash text-vue-muted"></i> 0%
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="vue-black-card-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-3">
+    <div class="vue-black-card vue-black-card-success">
+        <div class="vue-black-card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="vue-black-card-title text-white mb-2">Active Today</h6>
+                    <h2 class="text-white mb-1">{{ active_users_today|default:0 }}</h2>
+                    <small class="text-vue-muted">
+                        <i class="bi bi-clock text-vue-info"></i> Live count
+                    </small>
+                </div>
+                <div class="vue-black-card-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-3">
+    <div class="vue-black-card vue-black-card-warning">
+        <div class="vue-black-card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="vue-black-card-title text-white mb-2">Total Tasks</h6>
+                    <h2 class="text-white mb-1">{{ today_metrics.total_tasks }}</h2>
+                    <small class="text-vue-muted">
+                        {% if task_growth > 0 %}
+                        <i class="bi bi-arrow-up text-vue-success"></i> +{{ task_growth }}%
+                        {% elif task_growth < 0 %}
+                        <i class="bi bi-arrow-down text-vue-danger"></i> {{ task_growth }}%
+                        {% else %}
+                        <i class="bi bi-dash text-vue-muted"></i> 0%
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="vue-black-card-icon">
+                    <i class="bi bi-list-task"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-3">
+    <div class="vue-black-card vue-black-card-danger">
+        <div class="vue-black-card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="vue-black-card-title text-white mb-2">Pending Tasks</h6>
+                    <h2 class="text-white mb-1">{{ pending_tasks|default:0 }}</h2>
+                    <small class="text-vue-muted">
+                        <i class="bi bi-exclamation-triangle text-vue-warning"></i> Need attention
+                    </small>
+                </div>
+                <div class="vue-black-card-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

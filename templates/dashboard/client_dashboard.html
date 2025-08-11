@@ -1,0 +1,431 @@
+{% extends 'vue_black_base.html' %}
+
+{% block title %}Client Dashboard - BookCents{% endblock %}
+
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{% load static %}{% static 'css/vue-black-client-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Client Dashboard Header -->
+<div class="client-dashboard-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>
+            <i class="bi bi-speedometer2 me-3"></i>
+            Client Dashboard
+        </h2>
+        {% if user.is_verified %}
+        <button class="btn btn-vue-primary" onclick="clientDashboard.toggleTaskForm()">
+            <i class="bi bi-plus-circle me-2"></i>New Task
+        </button>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Verification Notice for Unverified Users -->
+{% if not user.is_verified %}
+<div class="client-verification-notice">
+    <h4><i class="bi bi-exclamation-triangle me-2"></i>Account Verification Required</h4>
+    <p>Your account is pending verification. You'll be able to create tasks once your profile is verified by our admin team.</p>
+</div>
+{% endif %}
+
+<!-- Task Creation Form (Hidden by default) -->
+{% if user.is_verified %}
+<div id="task-creation-form" class="client-task-form" style="display: none;">
+    <div class="client-task-form-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5><i class="bi bi-plus-circle me-2"></i>Create New Task</h5>
+            <button class="btn btn-vue-secondary btn-sm" onclick="clientDashboard.toggleTaskForm()">
+                <i class="bi bi-x me-1"></i>Close
+            </button>
+        </div>
+    </div>
+    <div class="vue-black-card-body">
+        <!-- Success/Error Messages -->
+        <div id="task-message" class="vue-black-alert" style="display: none;"></div>
+        
+        <form id="create-task-form">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="task_type" class="vue-black-label">Service Type *</label>
+                        <select class="vue-black-select" id="task_type" name="task_type" required>
+                            <option value="">Select a service type</option>
+                            <option value="property">Property Assistance</option>
+                            <option value="tax">Tax Filing</option>
+                            <option value="legal">Legal Consulting</option>
+                            <option value="investment">Investment Advisory</option>
+                            <option value="accounting">Accounting Services</option>
+                            <option value="compliance">Compliance Management</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="priority" class="vue-black-label">Priority</label>
+                        <select class="vue-black-select" id="priority" name="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="vue-black-label">Task Description</label>
+                <textarea class="vue-black-input" id="description" name="description" rows="4" 
+                        placeholder="Please describe your requirements in detail..."></textarea>
+                <div class="vue-black-form-text">
+                    Provide as much detail as possible to help our professionals understand your needs.
+                </div>
+            </div>
+            
+            <div class="vue-black-alert vue-black-alert-info">
+                <i class="bi bi-info-circle"></i>
+                <strong>What happens next?</strong>
+                <ul class="mb-0 mt-2">
+                    <li>Your task will be automatically assigned to a verified professional</li>
+                    <li>You'll receive updates through your dashboard</li>
+                    <li>You can track progress and communicate through comments</li>
+                </ul>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="button" class="btn btn-outline-secondary" onclick="toggleTaskForm()">
+                    <i class="bi bi-x"></i> Cancel
+                </button>
+                <button type="submit" class="vue-black-btn vue-black-btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create Task
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="vue-black-card vue-black-card-primary">
+            <div class="vue-black-card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Tasks</h5>
+                        <h3>{{ total_tasks }}</h3>
+                    </div>
+                    <i class="bi bi-list-task display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="vue-black-card vue-black-card-info">
+            <div class="vue-black-card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">In Progress</h5>
+                        <h3>{{ in_progress_tasks }}</h3>
+                    </div>
+                    <i class="bi bi-clock display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="vue-black-card vue-black-card-success">
+            <div class="vue-black-card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Completed</h5>
+                        <h3>{{ completed_tasks }}</h3>
+                    </div>
+                    <i class="bi bi-check-circle display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tasks List -->
+<div class="vue-black-card">
+    <div class="vue-black-card-header">
+        <h5 class="mb-0"><i class="bi bi-list"></i> Your Tasks</h5>
+    </div>
+    <div class="vue-black-card-body">
+        {% if tasks %}
+        <div class="row">
+            {% for task in tasks %}
+            <div class="col-md-6 mb-3">
+                <div class="vue-black-card task-card">
+                    <div class="vue-black-card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="card-title">{{ task.task_id }}</h6>
+                            <span class="badge bg-{% if task.status == 'completed' %}success{% elif task.status == 'in_progress' %}warning{% else %}secondary{% endif %} status-badge">
+                                {{ task.get_status_display }}
+                            </span>
+                        </div>
+                        <p class="card-text">
+                            <strong>{{ task.get_task_type_display }}</strong><br>
+                            <small class="text-muted">Created: {{ task.created_at|date:"M d, Y" }}</small>
+                        </p>
+                        
+                        <!-- Deadline Information -->
+                        {% if task.due_date %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center p-2 rounded deadline-card
+                                        {% if task.days_until_deadline <= 3 %}deadline-urgent
+                                        {% elif task.days_until_deadline <= 7 %}deadline-moderate
+                                        {% else %}deadline-normal{% endif %}">
+                                <div>
+                                    <div class="small fw-semibold deadline-text">
+                                        <i class="bi bi-{% if task.days_until_deadline <= 3 %}exclamation-triangle{% elif task.days_until_deadline <= 7 %}clock{% else %}calendar-check{% endif %} me-1"></i>
+                                        Deadline: {{ task.due_date|date:"M d, Y" }}
+                                    </div>
+                                    <div class="small text-muted">
+                                        {{ task.due_date|date:"g:i A" }}
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold deadline-text" style="font-size: 1.1rem;">
+                                        {% if task.days_until_deadline == 0 %}
+                                            Due Today!
+                                        {% elif task.days_until_deadline == 1 %}
+                                            1 Day Left
+                                        {% elif task.days_until_deadline < 0 %}
+                                            {{ task.days_until_deadline|add:"-1" }} Days Overdue
+                                        {% else %}
+                                            {{ task.days_until_deadline }} Days Left
+                                        {% endif %}
+                                    </div>
+                                    <div class="small deadline-text">
+                                        {% if task.days_until_deadline <= 3 and task.days_until_deadline >= 0 %}
+                                            Urgent
+                                        {% elif task.days_until_deadline <= 7 and task.days_until_deadline >= 0 %}
+                                            Moderate
+                                        {% elif task.days_until_deadline < 0 %}
+                                            Overdue
+                                        {% else %}
+                                            On Track
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Progress Bar -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small>Progress</small>
+                                <small>{{ task.get_progress_percentage }}%</small>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar {% if task.get_progress_percentage == 100 %}bg-success{% elif task.get_progress_percentage >= 60 %}bg-warning{% else %}bg-info{% endif %}" 
+                                     role="progressbar" 
+                                     data-width="{{ task.get_progress_percentage }}"
+                                     aria-valuenow="{{ task.get_progress_percentage }}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <a href="{% url 'task_detail' task.task_id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if tasks.has_other_pages %}
+        <nav aria-label="Tasks pagination">
+            <ul class="pagination justify-content-center">
+                {% if tasks.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ tasks.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for num in tasks.paginator.page_range %}
+                {% if tasks.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if tasks.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ tasks.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h5 class="mt-3">No tasks yet</h5>
+            <p class="text-muted">Create your first task to get started with professional services.</p>
+            {% if user.is_verified %}
+            <button class="vue-black-btn vue-black-btn-primary" onclick="toggleTaskForm()">
+                <i class="bi bi-plus-circle"></i> Create First Task
+            </button>
+            {% else %}
+            <div class="vue-black-alert vue-black-alert-warning">
+                Your profile is pending admin verification. You'll be able to create tasks once verified.
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+<style>
+/* Deadline display styles */
+.deadline-card {
+    border: 1px solid;
+}
+
+.deadline-urgent {
+    background-color: #fff2f2;
+    border-color: #fecaca !important;
+}
+
+.deadline-moderate {
+    background-color: #fff8e1;
+    border-color: #fed7aa !important;
+}
+
+.deadline-normal {
+    background-color: #f0f9ff;
+    border-color: #bfdbfe !important;
+}
+
+.deadline-urgent .deadline-text {
+    color: #dc2626;
+}
+
+.deadline-moderate .deadline-text {
+    color: #d97706;
+}
+
+.deadline-normal .deadline-text {
+    color: #2563eb;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set progress bar widths from data attributes
+    document.querySelectorAll('.progress-bar[data-width]').forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        bar.style.width = width + '%';
+    });
+});
+
+// Toggle task creation form visibility
+function toggleTaskForm() {
+    const form = document.getElementById('task-creation-form');
+    const messageDiv = document.getElementById('task-message');
+    
+    if (form.style.display === 'none' || form.style.display === '') {
+        form.style.display = 'block';
+        // Clear any previous messages
+        messageDiv.style.display = 'none';
+        messageDiv.className = 'alert';
+        messageDiv.innerHTML = '';
+        // Reset form
+        document.getElementById('create-task-form').reset();
+        // Scroll to form
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        form.style.display = 'none';
+    }
+}
+
+// Handle task creation form submission
+document.getElementById('create-task-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('task-message');
+    const submitBtn = this.querySelector('button[type="submit"]');
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Creating...';
+    
+    fetch('{% url "create_task" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            messageDiv.className = 'vue-black-alert vue-black-alert-success';
+            messageDiv.innerHTML = '<i class="bi bi-check-circle"></i> ' + data.message;
+            messageDiv.style.display = 'block';
+            
+            // Reset form
+            document.getElementById('create-task-form').reset();
+            
+            // Refresh page after 2 seconds to show new task
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
+        } else {
+            // Show error message
+            messageDiv.className = 'vue-black-alert vue-black-alert-danger';
+            let errorMsg = '<i class="bi bi-exclamation-triangle"></i> Error creating task:';
+            if (data.errors) {
+                errorMsg += '<ul class="mb-0 mt-2">';
+                for (const [field, errors] of Object.entries(data.errors)) {
+                    errors.forEach(error => {
+                        errorMsg += `<li>${field}: ${error}</li>`;
+                    });
+                }
+                errorMsg += '</ul>';
+            } else if (data.message) {
+                errorMsg += ' ' + data.message;
+            }
+            messageDiv.innerHTML = errorMsg;
+            messageDiv.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        messageDiv.className = 'vue-black-alert vue-black-alert-danger';
+        messageDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> An unexpected error occurred. Please try again.';
+        messageDiv.style.display = 'block';
+    })
+    .finally(() => {
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="bi bi-plus-circle"></i> Create Task';
+        
+        // Scroll to message
+        messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+});
+</script>

@@ -1,0 +1,292 @@
+/* Vue Black Dashboard - Professional Registration Form Styles */
+
+/* Main Content Area */
+.vue-black-main-content {
+    background: var(--vue-black-bg-primary);
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+/* Card Styles */
+.vue-black-card {
+    background: var(--vue-black-card-bg);
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--vue-black-border);
+    overflow: hidden;
+}
+
+.vue-black-card-header {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    padding: 2rem;
+    border-bottom: 1px solid var(--vue-black-border);
+}
+
+.vue-black-card-body {
+    padding: 2rem;
+}
+
+/* Icon Wrapper */
+.vue-black-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.vue-black-icon-wrapper i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+/* Form Styles */
+.vue-black-form {
+    margin-top: 1.5rem;
+}
+
+.vue-black-label {
+    color: var(--vue-black-text);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vue-black-input {
+    background: var(--vue-black-input-bg);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 8px;
+    color: var(--vue-black-text);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.vue-black-input:focus {
+    outline: none;
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    background: var(--vue-black-input-focus-bg);
+}
+
+.vue-black-input::placeholder {
+    color: var(--vue-black-muted);
+}
+
+/* Select Styles */
+.vue-black-select {
+    background: var(--vue-black-input-bg);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 8px;
+    color: var(--vue-black-text);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.vue-black-select:focus {
+    outline: none;
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* Button Styles */
+.vue-black-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vue-black-btn-primary {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+}
+
+.vue-black-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.vue-black-btn-secondary {
+    background: transparent;
+    color: var(--vue-black-muted);
+    border: 1px solid var(--vue-black-border);
+}
+
+.vue-black-btn-secondary:hover {
+    background: var(--vue-black-border);
+    color: var(--vue-black-text);
+    text-decoration: none;
+}
+
+/* Alert Styles */
+.vue-black-alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.vue-black-alert-danger {
+    background: rgba(248, 81, 73, 0.1);
+    border: 1px solid rgba(248, 81, 73, 0.3);
+    color: #f85149;
+}
+
+/* Form Text and Feedback */
+.vue-black-form-text {
+    color: var(--vue-black-muted);
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.vue-black-invalid-feedback {
+    color: #f85149;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+.vue-black-valid-feedback {
+    color: #28a745;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* Input Group Styles */
+.vue-black-input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.vue-black-input-group .vue-black-select {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+    max-width: 120px;
+}
+
+.vue-black-input-group .vue-black-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Info Alert */
+.vue-black-alert-info {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    color: var(--vue-black-text);
+}
+
+.vue-black-info-alert {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.vue-black-info-alert h6 {
+    color: var(--vue-black-primary);
+    margin-bottom: 1rem;
+}
+
+.vue-black-info-alert ul {
+    color: var(--vue-black-muted);
+    margin-bottom: 0;
+}
+
+.vue-black-info-alert li {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vue-black-main-content {
+        padding-top: 80px;
+    }
+    
+    .vue-black-card-header,
+    .vue-black-card-body {
+        padding: 1.5rem;
+    }
+    
+    .vue-black-btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .d-flex.gap-3 {
+        flex-direction: column;
+        gap: 0.5rem !important;
+    }
+}
+
+/* Animation for form validation */
+.vue-black-input.is-invalid {
+    border-color: #f85149;
+    animation: shake 0.5s ease-in-out;
+}
+
+.vue-black-input.is-valid {
+    border-color: #28a745;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Loading state */
+.vue-black-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vue-black-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.vue-black-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

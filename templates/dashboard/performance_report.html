@@ -1,0 +1,359 @@
+{% extends 'vue_black_base.html' %}
+{% load static %}
+
+{% block title %}BookCents Performance Report{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-performance-report.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="vue-black-performance-container">
+    <div class="vue-black-performance-header">
+        <h2 class="vue-black-performance-title">
+            <i class="bi bi-file-text"></i> Performance Report
+        </h2>
+        <div class="vue-black-btn-group">
+            <button class="vue-black-btn-outline-primary" onclick="window.print()">
+                <i class="bi bi-printer"></i> Print Report
+            </button>
+            <button class="vue-black-btn-primary" 
+                    hx-get="{% url 'export_report' %}?format=json" 
+                    hx-trigger="click">
+                <i class="bi bi-download"></i> Export JSON
+            </button>
+            <a href="{% url 'analytics_dashboard' %}" class="vue-black-btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Analytics
+            </a>
+        </div>
+    </div>
+
+    <!-- Report Summary -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-12">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-clipboard-data"></i> Executive Summary</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-row">
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6>Platform Overview</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li><strong>Total Users:</strong> <span>{{ summary.total_users }}</span></li>
+                                    <li><strong>Active Professionals:</strong> <span>{{ summary.active_professionals }}</span></li>
+                                    <li><strong>Verified Clients:</strong> <span>{{ summary.verified_clients }}</span></li>
+                                    <li><strong>Total Tasks:</strong> <span>{{ summary.total_tasks }}</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6>Performance Metrics</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li><strong>Completion Rate:</strong> <span>{{ summary.completion_rate }}%</span></li>
+                                    <li><strong>Avg Response Time:</strong> <span>{{ summary.avg_response_time }}h</span></li>
+                                    <li><strong>Avg Completion Time:</strong> <span>{{ summary.avg_completion_time }}h</span></li>
+                                    <li><strong>Client Satisfaction:</strong> <span>4.2/5.0</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Performance -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-12">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-people"></i> Professional Performance Analysis</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    {% if professional_performance %}
+                    <div class="vue-black-table-responsive">
+                        <table class="vue-black-table">
+                            <thead>
+                                <tr>
+                                    <th>Professional</th>
+                                    <th>Tasks Completed</th>
+                                    <th>Avg Completion Time</th>
+                                    <th>Response Time</th>
+                                    <th>Efficiency Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                        <tbody>
+                            {% for prof in professional_performance %}
+                            <tr>
+                                <td>
+                                    <div class="vue-black-professional-info">
+                                        <div class="vue-black-professional-avatar">
+                                            {{ prof.code|slice:":2"|upper }}
+                                        </div>
+                                        <div class="vue-black-professional-details">
+                                            <strong>{{ prof.code }}</strong>
+                                            <small>{{ prof.specialization|default:"General" }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                    <td>
+                                        {% if prof.tasks_completed %}
+                                            {{ prof.tasks_completed }}
+                                        {% else %}
+                                            <span style="color: rgba(255,255,255,0.6);">0</span>
+                                        {% endif %}
+                                    </td>
+                                <td>
+                                    {% if prof.avg_completion_time %}
+                                        {{ prof.avg_completion_time|floatformat:1 }}h
+                                    {% else %}
+                                        <span style="color: rgba(255,255,255,0.6);">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if prof.avg_response_time %}
+                                        {{ prof.avg_response_time|floatformat:1 }}h
+                                    {% else %}
+                                        <span style="color: rgba(255,255,255,0.6);">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress me-2" style="width: 60px; height: 8px;">
+                                            <div class="progress-bar bg-{% if prof.efficiency_score >= 80 %}success{% elif prof.efficiency_score >= 60 %}warning{% else %}danger{% endif %}" 
+                                                 style="width: {{ prof.efficiency_score }}%"
+                                                 aria-valuenow="{{ prof.efficiency_score }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100"></div>
+                                        </div>
+                                        <small>{{ prof.efficiency_score }}%</small>
+                                    </div>
+                                </td>
+                                    <td>
+                                        {% if prof.is_active %}
+                                            <span class="vue-black-badge vue-black-badge-success">Active</span>
+                                        {% else %}
+                                            <span class="vue-black-badge vue-black-badge-secondary">Inactive</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="vue-black-empty-state">
+                        <i class="bi bi-person-x"></i>
+                        <h5>No Professional Data</h5>
+                        <p>Professional performance data will appear here once tasks are completed.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Task Metrics -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-12">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-list-check"></i> Detailed Task Metrics</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    {% if task_metrics %}
+                    <div class="vue-black-table-responsive">
+                        <table class="vue-black-table">
+                            <thead>
+                                <tr>
+                                    <th>Task Type</th>
+                                    <th>Total Tasks</th>
+                                    <th>Completed</th>
+                                    <th>In Progress</th>
+                                    <th>Completion Rate</th>
+                                    <th>Avg Time</th>
+                                </tr>
+                            </thead>
+                    {% else %}
+                    <div class="vue-black-empty-state">
+                        <i class="bi bi-clipboard-x"></i>
+                        <h5>No Task Metrics</h5>
+                        <p>Task performance metrics will appear here once tasks are created and completed.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Type Analysis -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-md-6">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-bar-chart"></i> Task Type Performance</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-chart-container">
+                        <canvas id="taskTypePerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="vue-black-col-md-6">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-graph-up"></i> Monthly Trends</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-chart-container">
+                        <canvas id="monthlyTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quality Insights -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-md-8">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-lightbulb"></i> Quality Insights</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-row">
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6>Top Performing Areas</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li>
+                                        <strong>Tax Filing</strong>
+                                        <span class="vue-black-badge vue-black-badge-success">92%</span>
+                                    </li>
+                                    <li>
+                                        <strong>Investment Advice</strong>
+                                        <span class="vue-black-badge vue-black-badge-success">88%</span>
+                                    </li>
+                                    <li>
+                                        <strong>Property Services</strong>
+                                        <span class="vue-black-badge vue-black-badge-success">85%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6>Areas for Improvement</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li>
+                                        <strong>Legal Consulting</strong>
+                                        <span class="vue-black-badge vue-black-badge-warning">78%</span>
+                                    </li>
+                                    <li>
+                                        <strong>Document Review</strong>
+                                        <span class="vue-black-badge vue-black-badge-warning">75%</span>
+                                    </li>
+                                    <li>
+                                        <strong>Client Communication</strong>
+                                        <span class="vue-black-badge vue-black-badge-danger">68%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="vue-black-col-md-4">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-pie-chart"></i> Quality Distribution</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-chart-container" style="height: 250px;">
+                        <canvas id="qualityMetricsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="vue-black-row">
+        <div class="vue-black-col-12">
+            <div class="vue-black-card">
+                <div class="vue-black-card-header">
+                    <h5><i class="bi bi-lightbulb"></i> Recommendations & Action Items</h5>
+                </div>
+                <div class="vue-black-card-body">
+                    <div class="vue-black-row">
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6 style="color: #2dce89;"><i class="bi bi-check-circle"></i> Strengths</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li>High completion rate ({{ summary.completion_rate }}%)</li>
+                                    <li>Professional response times are improving</li>
+                                    <li>Client verification process is working well</li>
+                                    <li>Document workflow is efficient</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vue-black-col-md-6">
+                            <div class="vue-black-summary-section">
+                                <h6 style="color: #fb6340;"><i class="bi bi-exclamation-triangle"></i> Areas for Improvement</h6>
+                                <ul class="vue-black-summary-list">
+                                    <li>Reduce average response time to under 2 hours</li>
+                                    <li>Balance workload among professionals</li>
+                                    <li>Implement automated status updates</li>
+                                    <li>Add client feedback collection system</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0; padding-top: 2rem;">
+                        <div class="vue-black-summary-section">
+                            <h6 style="color: #5e72e4;"><i class="bi bi-target"></i> Next Quarter Goals</h6>
+                        </div>
+                        <div class="vue-black-row">
+                            <div class="vue-black-col-md-3">
+                                <div class="vue-black-metric-card">
+                                    <h4 class="vue-black-metric-primary">95%</h4>
+                                    <small>Completion Rate Target</small>
+                                </div>
+                            </div>
+                            <div class="vue-black-col-md-3">
+                                <div class="vue-black-metric-card">
+                                    <h4 class="vue-black-metric-success">&lt;2h</h4>
+                                    <small>Response Time Target</small>
+                                </div>
+                            </div>
+                            <div class="vue-black-col-md-3">
+                                <div class="vue-black-metric-card">
+                                    <h4 class="vue-black-metric-info">4.5+</h4>
+                                    <small>Client Satisfaction Target</small>
+                                </div>
+                            </div>
+                            <div class="vue-black-col-md-3">
+                                <div class="vue-black-metric-card">
+                                    <h4 class="vue-black-metric-warning">500+</h4>
+                                    <small>Monthly Tasks Target</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vue-black-performance-report.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,668 @@
+/*
+ * Vue Black Dashboard Theme for BookCents
+ * Authentic Creative Tim Vue Black Dashboard styling
+ * Zero tolerance migration - complete theme transformation
+ */
+
+/* ===== CSS CUSTOM PROPERTIES ===== */
+:root {
+    /* Vue Black Dashboard Color Palette */
+    --vue-black-bg: #1e1e2e;
+    --vue-black-card: #27293d;
+    --vue-black-sidebar: #1e1e2e;
+    --vue-black-text: #ffffff;
+    --vue-black-text-muted: #9a9a9a;
+    --vue-black-primary: #e14eca;
+    --vue-black-success: #00d4aa;
+    --vue-black-info: #1d8cf8;
+    --vue-black-warning: #ff8d72;
+    --vue-black-danger: #fd5d93;
+    --vue-black-border: #2b3553;
+    --vue-black-navbar: #1e1e2e;
+    
+    /* Authentic Vue Black Dashboard Gradients */
+    --vue-black-gradient-primary: linear-gradient(135deg, #e14eca 0%, #ba54f5 100%);
+    --vue-black-gradient-success: linear-gradient(135deg, #00d4aa 0%, #17c1e8 100%);
+    --vue-black-gradient-info: linear-gradient(135deg, #1d8cf8 0%, #3358f4 100%);
+    --vue-black-gradient-warning: linear-gradient(135deg, #ff8d72 0%, #ff6491 100%);
+    --vue-black-gradient-danger: linear-gradient(135deg, #fd5d93 0%, #ec250d 100%);
+    
+    /* Typography */
+    --vue-black-font-family: 'Nunito', sans-serif;
+    --vue-black-font-size-xs: 0.75rem;
+    --vue-black-font-size-sm: 0.875rem;
+    --vue-black-font-size-base: 1rem;
+    --vue-black-font-size-lg: 1.125rem;
+    --vue-black-font-size-xl: 1.25rem;
+    --vue-black-font-size-2xl: 1.5rem;
+    --vue-black-font-size-3xl: 2rem;
+    --vue-black-font-size-4xl: 2.5rem;
+    
+    /* Spacing */
+    --vue-black-spacing-xs: 0.25rem;
+    --vue-black-spacing-sm: 0.5rem;
+    --vue-black-spacing-md: 1rem;
+    --vue-black-spacing-lg: 1.5rem;
+    --vue-black-spacing-xl: 2rem;
+    --vue-black-spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --vue-black-border-radius-sm: 6px;
+    --vue-black-border-radius-md: 8px;
+    --vue-black-border-radius-lg: 12px;
+    --vue-black-border-radius-xl: 16px;
+    
+    /* Shadows */
+    --vue-black-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --vue-black-shadow-md: 0 4px 25px rgba(0, 0, 0, 0.1);
+    --vue-black-shadow-lg: 0 8px 35px rgba(0, 0, 0, 0.2);
+    --vue-black-shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.3);
+    
+    /* Transitions */
+    --vue-black-transition-fast: 0.15s ease;
+    --vue-black-transition-normal: 0.3s ease;
+    --vue-black-transition-slow: 0.5s ease;
+}
+
+/* ===== GLOBAL STYLES ===== */
+body {
+    background: var(--vue-black-bg) !important;
+    color: var(--vue-black-text) !important;
+    font-family: var(--vue-black-font-family);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ===== NAVBAR STYLES ===== */
+.vue-black-navbar {
+    background: linear-gradient(135deg, var(--vue-black-navbar) 0%, #2a2d47 100%) !important;
+    border-bottom: 1px solid var(--vue-black-border);
+    box-shadow: var(--vue-black-shadow-md);
+    padding: var(--vue-black-spacing-md) 0;
+}
+
+.vue-black-navbar .navbar-brand {
+    color: var(--vue-black-text) !important;
+    font-weight: 700;
+    font-size: var(--vue-black-font-size-2xl);
+    display: flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+    text-decoration: none;
+}
+
+.vue-black-navbar .navbar-brand:hover {
+    color: var(--vue-black-primary) !important;
+}
+
+.vue-black-navbar .navbar-brand i {
+    color: var(--vue-black-primary);
+    font-size: 1.8rem;
+}
+
+.vue-black-navbar .nav-link {
+    color: var(--vue-black-text-muted) !important;
+    font-weight: 500;
+    transition: var(--vue-black-transition-normal);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-md);
+    border-radius: var(--vue-black-border-radius-md);
+    text-decoration: none;
+}
+
+.vue-black-navbar .nav-link:hover,
+.vue-black-navbar .nav-link.active {
+    color: var(--vue-black-primary) !important;
+    background: rgba(225, 78, 202, 0.1);
+    transform: translateY(-2px);
+}
+
+.vue-black-navbar .dropdown-menu {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-lg);
+    box-shadow: var(--vue-black-shadow-lg);
+}
+
+.vue-black-navbar .dropdown-item {
+    color: var(--vue-black-text);
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+}
+
+.vue-black-navbar .dropdown-item:hover {
+    background: var(--vue-black-primary);
+    color: white;
+}
+
+/* ===== SIDEBAR STYLES ===== */
+.vue-black-sidebar {
+    background: linear-gradient(135deg, var(--vue-black-sidebar) 0%, #2a2d47 100%);
+    border-right: 1px solid var(--vue-black-border);
+    min-height: calc(100vh - 80px);
+    padding: var(--vue-black-spacing-xl) var(--vue-black-spacing-md);
+}
+
+.vue-black-sidebar .nav-link {
+    color: var(--vue-black-text-muted);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-md);
+    margin: var(--vue-black-spacing-xs) 0;
+    border-radius: var(--vue-black-border-radius-md);
+    transition: var(--vue-black-transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+    text-decoration: none;
+}
+
+.vue-black-sidebar .nav-link:hover,
+.vue-black-sidebar .nav-link.active {
+    background: var(--vue-black-gradient-primary);
+    color: white;
+    transform: translateX(5px);
+}
+
+.vue-black-sidebar .nav-link i {
+    font-size: 1.2rem;
+    width: 20px;
+}
+
+/* ===== CARD STYLES ===== */
+.vue-black-card {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-lg);
+    box-shadow: var(--vue-black-shadow-md);
+    transition: var(--vue-black-transition-normal);
+    color: var(--vue-black-text);
+}
+
+.vue-black-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--vue-black-shadow-lg);
+}
+
+.vue-black-card .card-body {
+    padding: var(--vue-black-spacing-lg);
+}
+
+.vue-black-card .card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-md) var(--vue-black-spacing-lg);
+}
+
+.vue-black-card .card-footer {
+    background: transparent;
+    border-top: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-md) var(--vue-black-spacing-lg);
+}
+
+/* ===== STATS CARDS ===== */
+.stats-card {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-lg);
+    box-shadow: var(--vue-black-shadow-md);
+    transition: var(--vue-black-transition-normal);
+    color: var(--vue-black-text);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient);
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--vue-black-shadow-lg);
+}
+
+.stats-card.primary {
+    --gradient: var(--vue-black-gradient-primary);
+}
+
+.stats-card.success {
+    --gradient: var(--vue-black-gradient-success);
+}
+
+.stats-card.info {
+    --gradient: var(--vue-black-gradient-info);
+}
+
+.stats-card.warning {
+    --gradient: var(--vue-black-gradient-warning);
+}
+
+.stats-card.danger {
+    --gradient: var(--vue-black-gradient-danger);
+}
+
+.stats-card .card-body {
+    padding: var(--vue-black-spacing-lg);
+    text-align: center;
+}
+
+.stats-card h3 {
+    font-size: var(--vue-black-font-size-4xl);
+    font-weight: 700;
+    margin-bottom: var(--vue-black-spacing-sm);
+    color: var(--vue-black-text);
+}
+
+.stats-card p {
+    font-size: var(--vue-black-font-size-sm);
+    color: var(--vue-black-text-muted);
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== BUTTON STYLES ===== */
+.btn-vue-primary {
+    background: var(--vue-black-gradient-primary);
+    border: none;
+    color: white;
+    border-radius: var(--vue-black-border-radius-md);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-lg);
+    font-weight: 600;
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+}
+
+.btn-vue-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(225, 78, 202, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-vue-success {
+    background: var(--vue-black-gradient-success);
+    border: none;
+    color: white;
+    border-radius: var(--vue-black-border-radius-md);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-lg);
+    font-weight: 600;
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+}
+
+.btn-vue-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-vue-info {
+    background: var(--vue-black-gradient-info);
+    border: none;
+    color: white;
+    border-radius: var(--vue-black-border-radius-md);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-lg);
+    font-weight: 600;
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+}
+
+.btn-vue-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(29, 140, 248, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-vue-warning {
+    background: var(--vue-black-gradient-warning);
+    border: none;
+    color: white;
+    border-radius: var(--vue-black-border-radius-md);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-lg);
+    font-weight: 600;
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+}
+
+.btn-vue-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 141, 114, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-vue-danger {
+    background: var(--vue-black-gradient-danger);
+    border: none;
+    color: white;
+    border-radius: var(--vue-black-border-radius-md);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-lg);
+    font-weight: 600;
+    transition: var(--vue-black-transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vue-black-spacing-sm);
+}
+
+.btn-vue-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(253, 93, 147, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+/* ===== TABLE STYLES ===== */
+.vue-black-table {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-lg);
+    overflow: hidden;
+}
+
+.vue-black-table table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--vue-black-text);
+    background: transparent;
+}
+
+.vue-black-table thead th {
+    background: var(--vue-black-card);
+    border-bottom: 2px solid var(--vue-black-border);
+    color: var(--vue-black-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: var(--vue-black-font-size-sm);
+    padding: var(--vue-black-spacing-md);
+}
+
+.vue-black-table tbody td {
+    border-bottom: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-md);
+    vertical-align: middle;
+}
+
+.vue-black-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== FORM STYLES ===== */
+.vue-black-form .form-control {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-md);
+    color: var(--vue-black-text);
+    padding: var(--vue-black-spacing-sm) var(--vue-black-spacing-md);
+    transition: var(--vue-black-transition-normal);
+}
+
+.vue-black-form .form-control:focus {
+    background: var(--vue-black-card);
+    border-color: var(--vue-black-primary);
+    box-shadow: 0 0 0 0.2rem rgba(225, 78, 202, 0.25);
+    color: var(--vue-black-text);
+}
+
+.vue-black-form .form-control::placeholder {
+    color: var(--vue-black-text-muted);
+}
+
+.vue-black-form .form-label {
+    color: var(--vue-black-text);
+    font-weight: 500;
+    margin-bottom: var(--vue-black-spacing-sm);
+}
+
+/* ===== MODAL STYLES ===== */
+.vue-black-modal .modal-content {
+    background: var(--vue-black-card);
+    border: 1px solid var(--vue-black-border);
+    border-radius: var(--vue-black-border-radius-lg);
+    color: var(--vue-black-text);
+}
+
+.vue-black-modal .modal-header {
+    border-bottom: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-lg);
+}
+
+.vue-black-modal .modal-body {
+    padding: var(--vue-black-spacing-lg);
+}
+
+.vue-black-modal .modal-footer {
+    border-top: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-lg);
+}
+
+.vue-black-modal .modal-title {
+    color: var(--vue-black-text);
+}
+
+.vue-black-modal .btn-close {
+    filter: invert(1);
+}
+
+/* ===== ALERT STYLES ===== */
+.vue-black-alert {
+    border-radius: var(--vue-black-border-radius-md);
+    border: 1px solid;
+    padding: var(--vue-black-spacing-md);
+    margin-bottom: var(--vue-black-spacing-md);
+}
+
+.vue-black-alert.alert-primary {
+    background: rgba(225, 78, 202, 0.1);
+    border-color: var(--vue-black-primary);
+    color: var(--vue-black-primary);
+}
+
+.vue-black-alert.alert-success {
+    background: rgba(0, 212, 170, 0.1);
+    border-color: var(--vue-black-success);
+    color: var(--vue-black-success);
+}
+
+.vue-black-alert.alert-info {
+    background: rgba(29, 140, 248, 0.1);
+    border-color: var(--vue-black-info);
+    color: var(--vue-black-info);
+}
+
+.vue-black-alert.alert-warning {
+    background: rgba(255, 141, 114, 0.1);
+    border-color: var(--vue-black-warning);
+    color: var(--vue-black-warning);
+}
+
+.vue-black-alert.alert-danger {
+    background: rgba(253, 93, 147, 0.1);
+    border-color: var(--vue-black-danger);
+    color: var(--vue-black-danger);
+}
+
+/* ===== BADGE STYLES ===== */
+.vue-black-badge {
+    border-radius: var(--vue-black-border-radius-sm);
+    padding: 0.25em 0.6em;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vue-black-badge.badge-primary {
+    background: var(--vue-black-gradient-primary);
+    color: white;
+}
+
+.vue-black-badge.badge-success {
+    background: var(--vue-black-gradient-success);
+    color: white;
+}
+
+.vue-black-badge.badge-info {
+    background: var(--vue-black-gradient-info);
+    color: white;
+}
+
+.vue-black-badge.badge-warning {
+    background: var(--vue-black-gradient-warning);
+    color: white;
+}
+
+.vue-black-badge.badge-danger {
+    background: var(--vue-black-gradient-danger);
+    color: white;
+}
+
+/* ===== ICON STYLES ===== */
+.vue-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--vue-black-spacing-md);
+    opacity: 0.8;
+}
+
+.vue-icon.primary { color: var(--vue-black-primary); }
+.vue-icon.success { color: var(--vue-black-success); }
+.vue-icon.info { color: var(--vue-black-info); }
+.vue-icon.warning { color: var(--vue-black-warning); }
+.vue-icon.danger { color: var(--vue-black-danger); }
+
+/* ===== FOOTER STYLES ===== */
+.vue-black-footer {
+    background: var(--vue-black-card);
+    border-top: 1px solid var(--vue-black-border);
+    padding: var(--vue-black-spacing-xl) 0;
+    margin-top: var(--vue-black-spacing-2xl);
+    color: var(--vue-black-text-muted);
+}
+
+.vue-black-footer a {
+    color: var(--vue-black-text-muted);
+    text-decoration: none;
+    transition: var(--vue-black-transition-normal);
+}
+
+.vue-black-footer a:hover {
+    color: var(--vue-black-primary);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .stats-card {
+        margin-bottom: var(--vue-black-spacing-md);
+    }
+    
+    .vue-black-sidebar {
+        min-height: auto;
+        padding: var(--vue-black-spacing-md);
+    }
+    
+    .vue-black-navbar .navbar-brand {
+        font-size: var(--vue-black-font-size-xl);
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-card h3 {
+        font-size: var(--vue-black-font-size-3xl);
+    }
+    
+    .btn-vue-primary,
+    .btn-vue-success,
+    .btn-vue-info,
+    .btn-vue-warning,
+    .btn-vue-danger {
+        padding: var(--vue-black-spacing-xs) var(--vue-black-spacing-md);
+        font-size: var(--vue-black-font-size-sm);
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-vue-primary { color: var(--vue-black-primary) !important; }
+.text-vue-success { color: var(--vue-black-success) !important; }
+.text-vue-info { color: var(--vue-black-info) !important; }
+.text-vue-warning { color: var(--vue-black-warning) !important; }
+.text-vue-danger { color: var(--vue-black-danger) !important; }
+.text-vue-muted { color: var(--vue-black-text-muted) !important; }
+
+.bg-vue-primary { background: var(--vue-black-gradient-primary) !important; }
+.bg-vue-success { background: var(--vue-black-gradient-success) !important; }
+.bg-vue-info { background: var(--vue-black-gradient-info) !important; }
+.bg-vue-warning { background: var(--vue-black-gradient-warning) !important; }
+.bg-vue-danger { background: var(--vue-black-gradient-danger) !important; }
+
+.border-vue-primary { border-color: var(--vue-black-primary) !important; }
+.border-vue-success { border-color: var(--vue-black-success) !important; }
+.border-vue-info { border-color: var(--vue-black-info) !important; }
+.border-vue-warning { border-color: var(--vue-black-warning) !important; }
+.border-vue-danger { border-color: var(--vue-black-danger) !important; }
+
+/* ===== ANIMATION CLASSES ===== */
+.vue-fade-in {
+    animation: vueFadeIn var(--vue-black-transition-slow) ease-in-out;
+}
+
+.vue-slide-up {
+    animation: vueSlideUp var(--vue-black-transition-normal) ease-out;
+}
+
+@keyframes vueFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes vueSlideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .vue-black-sidebar,
+    .vue-black-navbar {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .vue-black-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}

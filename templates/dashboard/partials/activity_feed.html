@@ -1,0 +1,40 @@
+<!-- Vue Black Dashboard Activity Feed -->
+{% for activity in activities %}
+<div class="d-flex align-items-start mb-3 p-3 vue-black-activity-item">
+    <div class="flex-shrink-0">
+        {% if activity.activity_type == 'login' %}
+        <i class="bi bi-box-arrow-in-right text-vue-success"></i>
+        {% elif activity.activity_type == 'task_created' %}
+        <i class="bi bi-plus-circle text-vue-primary"></i>
+        {% elif activity.activity_type == 'status_changed' %}
+        <i class="bi bi-arrow-up-circle text-vue-warning"></i>
+        {% elif activity.activity_type == 'comment_added' %}
+        <i class="bi bi-chat-dots text-vue-info"></i>
+        {% elif activity.activity_type == 'document_uploaded' %}
+        <i class="bi bi-file-earmark-arrow-up text-vue-secondary"></i>
+        {% else %}
+        <i class="bi bi-activity text-vue-muted"></i>
+        {% endif %}
+    </div>
+    <div class="flex-grow-1 ms-3">
+        <div class="d-flex justify-content-between">
+            <small class="fw-bold text-white">{{ activity.user.username }}</small>
+            <small class="text-vue-muted">{{ activity.timestamp|timesince }} ago</small>
+        </div>
+        <div class="text-vue-muted small">
+            {{ activity.get_activity_type_display }}
+            {% if activity.task_id %}
+            - <span class="text-vue-primary">Task {{ activity.task_id }}</span>
+            {% endif %}
+        </div>
+        {% if activity.description %}
+        <div class="small text-white">{{ activity.description|truncatechars:50 }}</div>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<div class="text-center text-vue-muted py-4">
+    <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+    <p class="mb-0 mt-2">No recent activity</p>
+</div>
+{% endfor %}

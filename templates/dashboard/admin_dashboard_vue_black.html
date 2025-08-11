@@ -1,0 +1,353 @@
+{% extends 'vue_black_base.html' %}
+
+{% block title %}Admin Dashboard - BookCents{% endblock %}
+
+{% block content %}
+<!-- Admin Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">
+        <i class="bi bi-shield-check me-3 text-vue-primary"></i>
+        Admin Dashboard - System Overview
+    </h2>
+    <div>
+        <a href="{% url 'admin_task_assignment' %}" class="btn btn-vue-success me-2">
+            <i class="bi bi-person-gear me-2"></i>Task Assignment
+        </a>
+        <a href="/admin/" class="btn btn-vue-primary">
+            <i class="bi bi-tools me-2"></i>Django Admin
+        </a>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card info h-100">
+            <div class="card-body">
+                <i class="bi bi-person-circle vue-icon info"></i>
+                <h3>{{ total_clients }}</h3>
+                <p>Clients</p>
+                <small class="text-vue-muted">{{ verified_clients }} verified</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card info h-100">
+            <div class="card-body">
+                <i class="bi bi-briefcase vue-icon info"></i>
+                <h3>{{ total_professionals }}</h3>
+                <p>Professionals</p>
+                <small class="text-vue-muted">{{ verified_professionals }} verified</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card warning h-100">
+            <div class="card-body">
+                <i class="bi bi-list-task vue-icon warning"></i>
+                <h3>{{ total_tasks }}</h3>
+                <p>Total Tasks</p>
+                <small class="text-vue-muted">{{ in_progress_tasks }} In Progress</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card success h-100">
+            <div class="card-body">
+                <i class="bi bi-check-circle vue-icon success"></i>
+                <h3>{{ completed_tasks }}</h3>
+                <p>Completed</p>
+                <small class="text-vue-muted">Tasks Done</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card primary h-100">
+            <div class="card-body">
+                <i class="bi bi-person-check vue-icon primary"></i>
+                <h3>{{ assigned_tasks }}</h3>
+                <p>Assigned</p>
+                <small class="text-vue-muted">Tasks Active</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card warning h-100">
+            <div class="card-body">
+                <i class="bi bi-exclamation-triangle vue-icon warning"></i>
+                <h3>{{ unassigned_tasks }}</h3>
+                <p>Unassigned</p>
+                <small class="text-vue-muted">Need Assignment</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clients Table -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="vue-black-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-white">
+                    <i class="bi bi-person-circle me-2"></i>Clients Management
+                </h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-vue-success btn-sm" onclick="refreshTable('clients')">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="vue-black-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Tasks</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <div class="spinner-border text-vue-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <div class="mt-2 text-vue-muted">Loading clients data...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Professionals Table -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="vue-black-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-white">
+                    <i class="bi bi-briefcase me-2"></i>Professionals Management
+                </h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-vue-success btn-sm" onclick="refreshTable('professionals')">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="vue-black-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Specialization</th>
+                                <th>Experience</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="professionals-table-body">
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <div class="spinner-border text-vue-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <div class="mt-2 text-vue-muted">Loading professionals data...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load and render data using existing admin dashboard JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Reuse existing JavaScript from original admin dashboard
+    loadClientsData();
+    loadProfessionalsData();
+});
+
+// Load clients data
+function loadClientsData() {
+    fetch('/admin-panel/api/clients/')
+        .then(response => response.json())
+        .then(data => {
+            if (data.clients) {
+                renderClientsTable(data.clients);
+            }
+        })
+        .catch(error => console.error('Error loading clients:', error));
+}
+
+// Load professionals data  
+function loadProfessionalsData() {
+    fetch('/admin-panel/api/professionals/')
+        .then(response => response.json())
+        .then(data => {
+            if (data.professionals) {
+                renderProfessionalsTable(data.professionals);
+            }
+        })
+        .catch(error => console.error('Error loading professionals:', error));
+}
+
+// Render clients table
+function renderClientsTable(clients) {
+    const tbody = document.getElementById('clients-table-body');
+    tbody.innerHTML = clients.map(client => `
+        <tr>
+            <td>
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-person text-white"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 text-white">${client.name}</h6>
+                        <small class="text-vue-muted">${client.email}</small>
+                    </div>
+                </div>
+            </td>
+            <td><a href="${client.dashboard_url}" class="text-vue-primary">${client.code}</a></td>
+            <td><span class="vue-black-badge badge-info">${client.total_tasks}</span></td>
+            <td><span class="vue-black-badge badge-${getStatusClass(client.status)}">${client.status}</span></td>
+            <td><small class="text-vue-muted">${client.date_joined}</small></td>
+            <td>
+                ${client.status === 'Pending Verification' ? 
+                    `<button class="btn btn-vue-success btn-sm" onclick="verifyUser(${client.id}, 'client')"><i class="bi bi-check-circle"></i></button>` : ''}
+                ${client.status !== 'Blacklisted' ? 
+                    `<button class="btn btn-vue-danger btn-sm" onclick="blacklistUser(${client.id}, 'client')"><i class="bi bi-lock"></i></button>` : 
+                    `<button class="btn btn-vue-warning btn-sm" onclick="unblacklistUser(${client.id}, 'client')"><i class="bi bi-unlock"></i></button>`}
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Render professionals table
+function renderProfessionalsTable(professionals) {
+    const tbody = document.getElementById('professionals-table-body');
+    tbody.innerHTML = professionals.map(professional => `
+        <tr>
+            <td>
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-info); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-briefcase text-white"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 text-white">${professional.name}</h6>
+                        <small class="text-vue-muted">${professional.email}</small>
+                    </div>
+                </div>
+            </td>
+            <td><a href="${professional.dashboard_url}" class="text-vue-info">${professional.code}</a></td>
+            <td><span class="vue-black-badge badge-success">${professional.specialization}</span></td>
+            <td><span class="text-white">${professional.experience_years} years</span></td>
+            <td><span class="vue-black-badge badge-${getStatusClass(professional.status)}">${professional.status}</span></td>
+            <td><small class="text-vue-muted">${professional.date_joined}</small></td>
+            <td>
+                ${professional.status === 'Pending Verification' ? 
+                    `<button class="btn btn-vue-success btn-sm" onclick="verifyUser(${professional.id}, 'professional')"><i class="bi bi-check-circle"></i></button>` : ''}
+                ${professional.status !== 'Blacklisted' ? 
+                    `<button class="btn btn-vue-danger btn-sm" onclick="blacklistUser(${professional.id}, 'professional')"><i class="bi bi-lock"></i></button>` : 
+                    `<button class="btn btn-vue-warning btn-sm" onclick="unblacklistUser(${professional.id}, 'professional')"><i class="bi bi-unlock"></i></button>`}
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Utility functions
+function getStatusClass(status) {
+    const statusMap = {
+        'Verified': 'success',
+        'Pending Verification': 'warning', 
+        'Blacklisted': 'danger'
+    };
+    return statusMap[status] || 'secondary';
+}
+
+function refreshTable(type) {
+    if (type === 'clients') loadClientsData();
+    else loadProfessionalsData();
+    showVueNotification(`${type} data refreshed`, 'success');
+}
+
+function verifyUser(userId, userType) {
+    fetch('/admin-panel/api/verify-user/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCSRFToken(),
+        },
+        body: JSON.stringify({ user_id: userId, user_type: userType })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showVueNotification(data.message, 'success');
+            refreshTable(userType === 'client' ? 'clients' : 'professionals');
+        }
+    });
+}
+
+function blacklistUser(userId, userType) {
+    if (confirm('Are you sure you want to blacklist this user?')) {
+        fetch('/admin-panel/api/toggle-blacklist/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken(),
+            },
+            body: JSON.stringify({ user_id: userId, user_type: userType, blacklist: true })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showVueNotification(data.message, 'success');
+                refreshTable(userType === 'client' ? 'clients' : 'professionals');
+            }
+        });
+    }
+}
+
+function unblacklistUser(userId, userType) {
+    if (confirm('Are you sure you want to unblacklist this user?')) {
+        fetch('/admin-panel/api/toggle-blacklist/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken(),
+            },
+            body: JSON.stringify({ user_id: userId, user_type: userType, blacklist: false })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showVueNotification(data.message, 'success');
+                refreshTable(userType === 'client' ? 'clients' : 'professionals');
+            }
+        });
+    }
+}
+
+function getCSRFToken() {
+    return document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+}
+</script>
+{% endblock %}

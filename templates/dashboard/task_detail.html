@@ -1,0 +1,382 @@
+{% extends 'vue_black_base.html' %}
+{% load static %}
+
+{% block title %}Task {{ task.task_id }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-task-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <!-- Task Detail Header -->
+        <div class="task-detail-header d-flex justify-content-between align-items-center">
+            <h2><i class="bi bi-file-text me-2"></i> Task {{ task.task_id }}</h2>
+            <a href="{% url 'dashboard' %}" class="task-action-btn outline">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="row">
+            <!-- Task Information -->
+            <div class="col-lg-8">
+                <div class="task-info-card">
+                    <div class="task-info-header">
+                        <h5><i class="bi bi-info-circle me-2"></i> Task Information</h5>
+                    </div>
+                    <div class="task-info-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Service Type:</span>
+                                    <div class="task-info-value">{{ task.get_task_type_display }}</div>
+                                </div>
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Status:</span>
+                                    <div class="task-info-value">
+                                        <span class="task-status-badge {{ task.status }}">
+                                            {{ task.get_status_display }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Created:</span>
+                                    <div class="task-info-value">{{ task.created_at|date:"M d, Y H:i" }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                {% if user.role == 'professional' or user.role == 'admin' %}
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Client:</span>
+                                    <div class="task-info-value">{{ task.client.username }}</div>
+                                </div>
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Client Code:</span>
+                                    <div class="task-info-value">
+                                        <span class="task-code-badge">{{ task.client.code }}</span>
+                                        <div class="task-code-note">Use for client identification and tracking</div>
+                                    </div>
+                                </div>
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Client Phone:</span>
+                                    <div class="task-info-value">{{ task.client.phone }}</div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if task.professional %}
+                                    {% if user.role == 'client' %}
+                                    <div class="task-info-item">
+                                        <span class="task-info-label">Assigned Professional:</span>
+                                        <div class="task-info-value">Professional {{ task.professional.code }}</div>
+                                    </div>
+                                    <div class="task-info-item">
+                                        <span class="task-info-label">Professional Code:</span>
+                                        <div class="task-info-value">
+                                            <span class="task-code-badge">{{ task.professional.code }}</span>
+                                            <div class="task-code-note">Use this code for support inquiries</div>
+                                        </div>
+                                    </div>
+                                    {% elif user.role == 'professional' %}
+                                    <div class="task-info-item">
+                                        <span class="task-info-label">Assignment:</span>
+                                        <div class="task-info-value">You are assigned to this task</div>
+                                    </div>
+                                    <div class="task-info-item">
+                                        <span class="task-info-label">Your Professional Code:</span>
+                                        <div class="task-info-value">
+                                            <span class="task-code-badge">{{ task.professional.code }}</span>
+                                            <div class="task-code-note">Client uses this code for support</div>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                {% else %}
+                                    {% if user.role == 'client' %}
+                                    <div class="task-info-item">
+                                        <span class="task-info-label">Assignment Status:</span>
+                                        <div class="task-info-value">
+                                            <span class="task-status-badge pending">Awaiting Professional Assignment</span>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                {% endif %}
+                                
+                                {% if task.due_date %}
+                                <div class="task-info-item">
+                                    <span class="task-info-label">Due Date:</span>
+                                    <div class="task-info-value">{{ task.due_date|date:"M d, Y" }}</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {% if task.description %}
+                        <div class="task-description">
+                            <span class="task-info-label">Description:</span>
+                            <div class="task-description-text">{{ task.description|linebreaks }}</div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Progress Bar -->
+                        <div class="task-progress-container">
+                            <div class="task-progress-label">
+                                <span><strong>Progress</strong></span>
+                                <span class="task-progress-text">{{ task.get_progress_percentage }}%</span>
+                            </div>
+                            <div class="task-progress-bar-container">
+                                <div class="task-progress-bar" data-progress="{{ task.get_progress_percentage }}"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Status Update (Professional/Admin only) -->
+                        {% if can_update_status %}
+                        <div class="task-status-update">
+                            <h6>Update Status</h6>
+                            <form id="status-form">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <select class="task-form-control" name="status" required>
+                                            <option value="">Select new status</option>
+                                            <option value="initiated" {% if task.status == 'initiated' %}selected{% endif %}>Initiated</option>
+                                            <option value="docs_received" {% if task.status == 'docs_received' %}selected{% endif %}>Documents Received</option>
+                                            <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                            <option value="deliverables_ready" {% if task.status == 'deliverables_ready' %}selected{% endif %}>Deliverables Ready</option>
+                                            <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="submit" class="task-action-btn primary">
+                                            <i class="bi bi-arrow-up-circle"></i> Update
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="task-comments-card">
+                    <div class="task-comments-header">
+                        <h5><i class="bi bi-chat-dots me-2"></i> Comments & Communication</h5>
+                    </div>
+                    <div class="task-comments-body">
+                        <div id="comments-container">
+                            {% for comment in comments %}
+                            <div class="task-comment">
+                                <div class="task-comment-header">
+                                    <div class="d-flex align-items-center">
+                                        <span class="task-comment-author">{{ comment.get_user_display_name }}</span>
+                                        <span class="task-comment-role">{{ comment.user.role|title }}</span>
+                                    </div>
+                                    <span class="task-comment-date">{{ comment.timestamp|date:"M d, Y H:i" }}</span>
+                                </div>
+                                <div class="task-comment-content">{{ comment.content|linebreaks }}</div>
+                            </div>
+                            {% empty %}
+                            <div class="text-center py-4">
+                                <i class="bi bi-chat-dots" style="font-size: 3rem; color: #666;"></i>
+                                <p class="mt-3" style="color: #888;">No comments yet. Start the conversation!</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- Add Comment Form -->
+                        <div class="task-comment-form">
+                            <h6>Add Comment</h6>
+                            <form id="comment-form">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <textarea class="task-comment-textarea" id="comment-content" name="content" 
+                                            placeholder="Share updates, ask questions, or provide information..." required></textarea>
+                                </div>
+                                <button type="submit" class="task-action-btn primary">
+                                    <i class="bi bi-send"></i> Post Comment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Documents -->
+                <div class="task-sidebar-card">
+                    <div class="task-sidebar-header">
+                        <h6><i class="bi bi-files me-2"></i> Documents</h6>
+                    </div>
+                    <div class="task-sidebar-body">
+                        {% if documents %}
+                        {% for document in documents %}
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                            <div>
+                                <div style="color: #ffffff; font-weight: 600;">{{ document.filename }}</div>
+                                <small style="color: #888;">{{ document.uploaded_by_name }} - {{ document.uploaded_at|date:"M d" }}</small>
+                            </div>
+                            <a href="{{ document.file.url }}" class="task-action-btn outline" target="_blank" style="padding: 8px 12px;">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-files" style="font-size: 2.5rem; color: #666;"></i>
+                            <p class="mt-3" style="color: #888;">No documents uploaded yet.</p>
+                        </div>
+                        {% endif %}
+                        
+                        {% if can_upload_documents %}
+                        <div class="mt-3">
+                            <button class="task-action-btn primary w-100" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                                <i class="bi bi-upload"></i> Upload Document
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Task Timeline -->
+                <div class="task-sidebar-card">
+                    <div class="task-sidebar-header">
+                        <h6><i class="bi bi-clock-history me-2"></i> Task Timeline</h6>
+                    </div>
+                    <div class="task-sidebar-body">
+                        <div class="task-timeline">
+                            <div class="task-timeline-item {% if task.status == 'initiated' %}active{% elif task.get_progress_percentage > 20 %}completed{% endif %}">
+                                <i class="bi bi-play-circle"></i>
+                                <div class="task-timeline-text">Task Initiated</div>
+                            </div>
+                            <div class="task-timeline-item {% if task.status == 'docs_received' %}active{% elif task.get_progress_percentage > 40 %}completed{% endif %}">
+                                <i class="bi bi-file-earmark"></i>
+                                <div class="task-timeline-text">Documents Received</div>
+                            </div>
+                            <div class="task-timeline-item {% if task.status == 'in_progress' %}active{% elif task.get_progress_percentage > 60 %}completed{% endif %}">
+                                <i class="bi bi-gear"></i>
+                                <div class="task-timeline-text">Work in Progress</div>
+                            </div>
+                            <div class="task-timeline-item {% if task.status == 'deliverables_ready' %}active{% elif task.get_progress_percentage > 80 %}completed{% endif %}">
+                                <i class="bi bi-check2-square"></i>
+                                <div class="task-timeline-text">Deliverables Ready</div>
+                            </div>
+                            <div class="task-timeline-item {% if task.status == 'completed' %}completed{% endif %}">
+                                <i class="bi bi-check-circle"></i>
+                                <div class="task-timeline-text">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+        <!-- Upload Modal -->
+        {% if can_upload_documents %}
+        <div class="modal fade" id="uploadModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content" style="background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h5 class="modal-title" style="color: #ffffff;">Upload Document</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="upload-form" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="file" class="form-label" style="color: #b8b8b8; font-weight: 600;">Select File</label>
+                                <input type="file" class="task-form-control" id="file" name="file" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label" style="color: #b8b8b8; font-weight: 600;">Description (Optional)</label>
+                                <textarea class="task-comment-textarea" id="description" name="description" rows="2" placeholder="Add a description for this document..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                        <button type="button" class="task-action-btn outline" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" form="upload-form" class="task-action-btn primary">Upload</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Professional Rating Section (for clients after task completion) -->
+        {% if user.role == 'client' and task.status == 'completed' and task.professional %}
+        <div class="task-rating-container">
+            <div class="task-rating-title">
+                <i class="bi bi-star me-2"></i> Rate Professional
+            </div>
+            {% if task.rating %}
+            <!-- Already rated -->
+            <div style="background: rgba(40, 167, 69, 0.1); border: 1px solid rgba(40, 167, 69, 0.3); border-radius: 10px; padding: 20px; margin-top: 15px;">
+                <div style="color: #28a745; font-weight: 600; margin-bottom: 15px;">
+                    <i class="bi bi-check-circle me-2"></i> You have already rated this professional.
+                </div>
+                <div>
+                    <span style="color: #b8b8b8; font-weight: 600;">Your Rating:</span>
+                    <div class="d-flex align-items-center mt-2">
+                        <span class="me-3" style="color: #ffc107; font-size: 1.2rem; font-weight: 600;">{{ task.rating.rating }}/5</span>
+                        <div>
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= task.rating.rating %}
+                                    <i class="bi bi-star-fill" style="color: #ffc107; font-size: 1.2rem;"></i>
+                                {% else %}
+                                    <i class="bi bi-star" style="color: #666; font-size: 1.2rem;"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% if task.rating.feedback %}
+                    <div class="mt-3">
+                        <span style="color: #b8b8b8; font-weight: 600;">Your Feedback:</span>
+                        <div style="color: #ffffff; margin-top: 8px; line-height: 1.6;">{{ task.rating.feedback }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <!-- Rating form -->
+            <div style="color: #b8b8b8; margin: 15px 0;">How was your experience with professional {{ task.professional.code }}?</div>
+            <form id="rating-form">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label style="color: #b8b8b8; font-weight: 600; margin-bottom: 10px; display: block;">Rating <span style="color: #dc3545;">*</span></label>
+                    <div class="task-rating-stars" id="ratingStars">
+                        {% for i in "12345" %}
+                        <i class="bi bi-star task-rating-star" data-rating="{{ forloop.counter }}"></i>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="ratingValue" name="rating" required>
+                </div>
+                <div class="mb-3">
+                    <label for="feedback" style="color: #b8b8b8; font-weight: 600; margin-bottom: 10px; display: block;">Feedback (Optional)</label>
+                    <textarea class="task-rating-textarea" id="feedback" name="feedback" 
+                              placeholder="Share your experience with the professional..."></textarea>
+                </div>
+                <button type="submit" class="task-action-btn warning" id="submitRating">
+                    <i class="bi bi-star"></i> Submit Rating
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Task-specific data for JavaScript
+window.taskData = {
+    taskId: '{{ task.task_id }}',
+    canUpdateStatus: {{ can_update_status|yesno:"true,false" }},
+    canUploadDocuments: {{ can_upload_documents|yesno:"true,false" }},
+    userRole: '{{ user.role }}',
+    taskStatus: '{{ task.status }}'
+};
+</script>
+{% endblock %}

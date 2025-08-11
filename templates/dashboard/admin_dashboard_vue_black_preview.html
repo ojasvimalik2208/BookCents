@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookCents Admin Dashboard - Vue Black Dashboard Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Vue Black Dashboard Theme - Authentic Creative Tim Styling */
+        :root {
+            --vue-black-bg: #1e1e2e;
+            --vue-black-card: #27293d;
+            --vue-black-sidebar: #1e1e2e;
+            --vue-black-text: #ffffff;
+            --vue-black-text-muted: #9a9a9a;
+            --vue-black-primary: #e14eca;
+            --vue-black-success: #00d4aa;
+            --vue-black-info: #1d8cf8;
+            --vue-black-warning: #ff8d72;
+            --vue-black-danger: #fd5d93;
+            --vue-black-border: #2b3553;
+            --vue-black-navbar: #1e1e2e;
+            --vue-black-gradient-primary: linear-gradient(135deg, #e14eca 0%, #ba54f5 100%);
+            --vue-black-gradient-success: linear-gradient(135deg, #00d4aa 0%, #17c1e8 100%);
+            --vue-black-gradient-info: linear-gradient(135deg, #1d8cf8 0%, #3358f4 100%);
+            --vue-black-gradient-warning: linear-gradient(135deg, #ff8d72 0%, #ff6491 100%);
+        }
+
+        body {
+            background: var(--vue-black-bg) !important;
+            color: var(--vue-black-text) !important;
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Vue Black Dashboard Navbar */
+        .vue-black-navbar {
+            background: linear-gradient(135deg, var(--vue-black-navbar) 0%, #2a2d47 100%) !important;
+            border-bottom: 1px solid var(--vue-black-border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .vue-black-navbar .navbar-brand {
+            color: var(--vue-black-text) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vue-black-navbar .navbar-brand i {
+            color: var(--vue-black-primary);
+            font-size: 1.8rem;
+        }
+
+        .vue-black-navbar .nav-link {
+            color: var(--vue-black-text-muted) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .vue-black-navbar .nav-link:hover {
+            color: var(--vue-black-primary) !important;
+            background: rgba(225, 78, 202, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .vue-black-navbar .dropdown-menu {
+            background: var(--vue-black-card);
+            border: 1px solid var(--vue-black-border);
+            border-radius: 12px;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .vue-black-navbar .dropdown-item {
+            color: var(--vue-black-text);
+            transition: all 0.3s ease;
+        }
+
+        .vue-black-navbar .dropdown-item:hover {
+            background: var(--vue-black-primary);
+            color: white;
+        }
+
+        /* Vue Black Dashboard Sidebar */
+        .vue-black-sidebar {
+            background: linear-gradient(135deg, var(--vue-black-sidebar) 0%, #2a2d47 100%);
+            border-right: 1px solid var(--vue-black-border);
+            min-height: calc(100vh - 80px);
+            padding: 2rem 1rem;
+        }
+
+        .vue-black-sidebar .nav-link {
+            color: var(--vue-black-text-muted);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .vue-black-sidebar .nav-link:hover,
+        .vue-black-sidebar .nav-link.active {
+            background: linear-gradient(135deg, var(--vue-black-primary) 0%, #fd5d93 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .vue-black-sidebar .nav-link i {
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        /* Authentic Vue Black Dashboard Stats Cards - Creative Tim Style */
+        .stats-card {
+            background: var(--vue-black-card);
+            border: 1px solid var(--vue-black-border);
+            border-radius: 12px;
+            box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            color: var(--vue-black-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-card.primary {
+            --gradient: var(--vue-black-gradient-primary);
+        }
+
+        .stats-card.success {
+            --gradient: var(--vue-black-gradient-success);
+        }
+
+        .stats-card.info {
+            --gradient: var(--vue-black-gradient-info);
+        }
+
+        .stats-card.warning {
+            --gradient: var(--vue-black-gradient-warning);
+        }
+
+        .stats-card.danger {
+            --gradient: var(--vue-black-gradient-primary);
+        }
+
+        .stats-card .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stats-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--vue-black-text);
+        }
+
+        .stats-card p {
+            font-size: 0.875rem;
+            color: var(--vue-black-text-muted);
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Vue Black Dashboard Cards */
+        .vue-black-card {
+            background: var(--vue-black-card);
+            border: 1px solid var(--vue-black-border);
+            border-radius: 12px;
+            box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .vue-black-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .vue-black-card .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Vue Black Dashboard Buttons */
+        .btn-vue-primary {
+            background: linear-gradient(135deg, var(--vue-black-primary) 0%, #ba54f5 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-vue-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(225, 78, 202, 0.4);
+            color: white;
+        }
+
+        .btn-vue-success {
+            background: linear-gradient(135deg, var(--vue-black-success) 0%, #17c1e8 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-vue-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+            color: white;
+        }
+
+    .stats-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .stats-card.primary::before { background: var(--vue-black-primary); }
+    .stats-card.success::before { background: var(--vue-black-success); }
+    .stats-card.info::before { background: var(--vue-black-info); }
+    .stats-card.warning::before { background: var(--vue-black-warning); }
+    .stats-card.danger::before { background: var(--vue-black-danger); }
+
+    /* Vue Black Dashboard Buttons */
+    .btn-vue-primary {
+        background: linear-gradient(135deg, var(--vue-black-primary) 0%, #ba54f5 100%);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-vue-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(225, 78, 202, 0.4);
+        color: white;
+    }
+
+    .btn-vue-success {
+        background: linear-gradient(135deg, var(--vue-black-success) 0%, #17c1e8 100%);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-vue-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+        color: white;
+    }
+
+    /* Vue Black Dashboard Tables */
+    .vue-black-table {
+        background: var(--vue-black-card);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--vue-black-border);
+    }
+
+    .vue-black-table th {
+        background: #2a2d47;
+        color: var(--vue-black-text);
+        border: none;
+        padding: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .vue-black-table td {
+        background: var(--vue-black-card);
+        color: var(--vue-black-text);
+        border: none;
+        padding: 1rem;
+        border-bottom: 1px solid var(--vue-black-border);
+    }
+
+    .vue-black-table tbody tr:hover {
+        background: #2a2d47;
+    }
+
+    /* Vue Black Dashboard Header */
+    .vue-black-header {
+        background: var(--vue-black-card);
+        border-bottom: 1px solid var(--vue-black-border);
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        border-radius: 12px;
+    }
+
+    .vue-black-header h2 {
+        color: var(--vue-black-text);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Vue Black Dashboard Icons */
+    .vue-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.8;
+    }
+
+    .vue-icon.primary { color: var(--vue-black-primary); }
+    .vue-icon.success { color: var(--vue-black-success); }
+    .vue-icon.info { color: var(--vue-black-info); }
+    .vue-icon.warning { color: var(--vue-black-warning); }
+    .vue-icon.danger { color: var(--vue-black-danger); }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .stats-card {
+            margin-bottom: 1rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Vue Black Dashboard Navbar -->
+    <nav class="navbar navbar-expand-lg vue-black-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-calculator"></i>
+                BookCents
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-people me-2"></i>Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-list-task me-2"></i>Tasks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bar-chart me-2"></i>Analytics
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-2"></i>Admin User
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Vue Black Dashboard Sidebar -->
+            <div class="col-md-2 p-0">
+                <div class="vue-black-sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#">
+                            <i class="bi bi-house-door"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-people"></i>
+                            <span>User Management</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-list-task"></i>
+                            <span>Task Management</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Documents</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>Analytics</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <div class="p-4">
+                    <!-- Vue Black Dashboard Header -->
+                    <div class="vue-black-header mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 class="text-white"><i class="bi bi-shield-check me-3" style="color: var(--vue-black-primary);"></i>Admin Dashboard - System Overview</h2>
+                            <div>
+                                <button class="btn btn-vue-success me-2">
+                                    <i class="bi bi-person-gear me-2"></i>Task Assignment
+                                </button>
+                                <button class="btn btn-vue-primary">
+                                    <i class="bi bi-tools me-2"></i>Django Admin
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- Vue Black Dashboard Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card primary h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-people vue-icon primary"></i>
+                <h3 class="fw-bold mb-1">{{ total_users }}</h3>
+                <p class="text-muted mb-0">Total Users</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card success h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-check-circle vue-icon success"></i>
+                <h3 class="fw-bold mb-1">{{ completed_tasks }}</h3>
+                <p class="text-muted mb-0">Completed</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card info h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-clock vue-icon info"></i>
+                <h3 class="fw-bold mb-1">{{ assigned_tasks }}</h3>
+                <p class="text-muted mb-0">Assigned</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2 col-sm-6 mb-3">
+        <div class="card stats-card warning h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-exclamation-triangle vue-icon warning"></i>
+                <h3 class="fw-bold mb-1">{{ unassigned_tasks }}</h3>
+                <p class="text-muted mb-0">Unassigned</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 col-sm-12 mb-3">
+        <div class="card stats-card danger h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-check vue-icon danger"></i>
+                <h3 class="fw-bold mb-1">{{ verification_pending }}</h3>
+                <p class="text-muted mb-0">Verification Pending</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Data Tables -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="vue-black-card">
+            <div class="card-header" style="background: #2a2d47; border-bottom: 1px solid var(--vue-black-border);">
+                <h5 class="mb-0" style="color: var(--vue-black-text);">
+                    <i class="bi bi-table me-2" style="color: var(--vue-black-info);"></i>
+                    Recent System Activity
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table vue-black-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="bi bi-person text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">John Doe</h6>
+                                            <small class="text-muted">Client</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Task Submission</td>
+                                <td>
+                                    <span class="badge" style="background: var(--vue-black-success); color: white;">Completed</span>
+                                </td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <button class="btn btn-sm btn-vue-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-info); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="bi bi-briefcase text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Jane Smith</h6>
+                                            <small class="text-muted">Professional</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>New Registration</td>
+                                <td>
+                                    <span class="badge" style="background: var(--vue-black-warning); color: white;">Pending</span>
+                                </td>
+                                <td>2024-01-14</td>
+                                <td>
+                                    <button class="btn btn-sm btn-vue-success">
+                                        <i class="bi bi-check"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Quick Actions -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="vue-black-card">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--vue-black-text);">
+                    <i class="bi bi-lightning me-2" style="color: var(--vue-black-warning);"></i>
+                    Quick Actions
+                </h5>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-vue-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Add New User
+                    </button>
+                    <button class="btn btn-vue-success">
+                        <i class="bi bi-file-earmark-plus me-2"></i>Create Task
+                    </button>
+                    <button class="btn" style="background: var(--vue-black-info); color: white;">
+                        <i class="bi bi-graph-up me-2"></i>View Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="vue-black-card">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--vue-black-text);">
+                    <i class="bi bi-bell me-2" style="color: var(--vue-black-danger);"></i>
+                    System Notifications
+                </h5>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item" style="background: transparent; border-color: var(--vue-black-border); color: var(--vue-black-text);">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-info-circle me-3" style="color: var(--vue-black-info);"></i>
+                            <div>
+                                <h6 class="mb-1">New user registration</h6>
+                                <small class="text-muted">2 minutes ago</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item" style="background: transparent; border-color: var(--vue-black-border); color: var(--vue-black-text);">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle me-3" style="color: var(--vue-black-success);"></i>
+                            <div>
+                                <h6 class="mb-1">Task completed</h6>
+                                <small class="text-muted">5 minutes ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{% extends 'vue_black_base.html' %}
+{% load static %}
+
+{% block title %}BookCents Analytics{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-analytics-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <!-- Analytics Header -->
+        <div class="analytics-header d-flex justify-content-between align-items-center">
+            <h2><i class="bi bi-graph-up me-2"></i> Analytics Dashboard</h2>
+            <div class="btn-group">
+                <button class="analytics-action-btn outline-primary export-btn" 
+                        hx-get="{% url 'export_report' %}?days=30" 
+                        hx-trigger="click">
+                    <i class="bi bi-download"></i> Export Report
+                </button>
+                <button class="analytics-action-btn primary refresh-btn" 
+                        hx-get="{% url 'live_metrics' %}" 
+                        hx-target="#live-metrics" 
+                        hx-trigger="click, every 30s">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Metrics Cards -->
+        <div id="live-metrics" 
+             class="live-metrics-container row" 
+             data-live-metrics
+             hx-get="{% url 'live_metrics' %}" 
+             hx-trigger="load, refresh from:body">
+            {% include 'dashboard/partials/live_metrics.html' %}
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <h5><i class="bi bi-bar-chart"></i> Growth Trends (Last 30 Days)</h5>
+                    </div>
+                    <div class="analytics-card-body">
+                        <div class="chart-container">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <h5><i class="bi bi-pie-chart"></i> Task Distribution</h5>
+                    </div>
+                    <div class="analytics-card-body">
+                        <div class="small-chart-container">
+                            <canvas id="taskDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <h5><i class="bi bi-trophy"></i> Top Performing Professionals</h5>
+                    </div>
+                    <div class="analytics-card-body">
+                        {% if top_professionals %}
+                        <div class="performance-table">
+                            <table class="vue-black-table">
+                                <thead>
+                                    <tr>
+                                        <th>Professional</th>
+                                        <th>Completed</th>
+                                        <th>Avg Time</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for prof in top_professionals %}
+                                    <tr>
+                                        <td>
+                                            <div class="professional-info">
+                                                <div class="professional-code">{{ prof.code }}</div>
+                                                <div class="professional-name">{{ prof.username }}</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="completion-badge">{{ prof.completed_count }}</span>
+                                        </td>
+                                        <td>
+                                            {% if prof.avg_completion_time %}
+                                                {{ prof.avg_completion_time|floatformat:1 }}h
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="rating-stars">
+                                                {% for i in "12345" %}
+                                                <i class="bi bi-star{% if forloop.counter <= 4 %}-fill{% endif %}"></i>
+                                                {% endfor %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="analytics-empty-state">
+                            <i class="bi bi-trophy"></i>
+                            <p>No performance data available yet.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="analytics-card">
+                    <div class="analytics-card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-activity"></i> Live Activity Feed</h5>
+                        <small style="color: #888;">Updates every 15s</small>
+                    </div>
+                    <div class="analytics-card-body">
+                        <div id="activity-feed" 
+                             class="activity-feed-container" 
+                             data-activity-feed
+                             hx-get="{% url 'user_activity_feed' %}" 
+                             hx-trigger="load, every 15s">
+                            {% include 'dashboard/partials/activity_feed.html' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="quick-action-card">
+                    <div class="quick-action-card-body">
+                        <i class="bi bi-file-earmark-text quick-action-icon primary"></i>
+                        <div class="quick-action-title">Performance Report</div>
+                        <div class="quick-action-description">Generate detailed performance reports</div>
+                        <a href="{% url 'performance_report' %}" class="analytics-action-btn primary">
+                            <i class="bi bi-file-text"></i> View Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="quick-action-card">
+                    <div class="quick-action-card-body">
+                        <i class="bi bi-graph-up-arrow quick-action-icon success"></i>
+                        <div class="quick-action-title">Task Analytics</div>
+                        <div class="quick-action-description">Analyze task performance and trends</div>
+                        <a href="{% url 'task_analytics' %}" class="analytics-action-btn success">
+                            <i class="bi bi-bar-chart"></i> View Analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="quick-action-card">
+                    <div class="quick-action-card-body">
+                        <i class="bi bi-people quick-action-icon info"></i>
+                        <div class="quick-action-title">User Management</div>
+                        <div class="quick-action-description">Manage users and verifications</div>
+                        <a href="/admin/users/user/" class="analytics-action-btn info">
+                            <i class="bi bi-gear"></i> Manage Users
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Analytics-specific data for JavaScript
+window.analyticsData = {
+    chartData: {{ chart_data|safe }},
+    todayMetrics: {
+        totalTasks: {{ today_metrics.total_tasks|default:0 }}
+    }
+};
+</script>
+<script src="{% static 'js/vue-black-analytics-dashboard.js' %}"></script>
+{% endblock %}

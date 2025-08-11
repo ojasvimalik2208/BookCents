@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BookCents Client Registration{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-register.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vue-black-register.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="registration-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="registration-card">
+                    <div class="registration-header">
+                        <h4><i class="bi bi-person-plus me-2"></i>Client Registration</h4>
+                        <p class="mb-0">Join BookCents to access professional services</p>
+                    </div>
+                    <div class="registration-body">
+                        <!-- Error Messages Display -->
+                        <div id="error-container" class="alert alert-danger d-none" role="alert">
+                            <h6><i class="bi bi-exclamation-triangle me-2"></i>Please fix the following errors:</h6>
+                            <ul id="error-list" class="mb-0"></ul>
+                        </div>
+                
+                <form method="post" id="registration-form">
+                    {% csrf_token %}
+                    
+                    <!-- Name Fields -->
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="first_name" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="form-text">Your first name</div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="middle_name" class="form-label">Middle Name</label>
+                            <input type="text" class="form-control" id="middle_name" name="middle_name">
+                            <div class="invalid-feedback"></div>
+                            <div class="form-text">Optional</div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="last_name" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="form-text">Your last name</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Username and Email -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Username *</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">Username is available!</div>
+                            <div class="form-text">This will be your login username</div>
+                            <div id="username-checking" class="text-info d-none">
+                                <i class="bi bi-hourglass-split"></i> Checking availability...
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">Email format is valid!</div>
+                            <div class="form-text">Your email address</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Password Fields -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password *</label>
+                            <input type="password" class="form-control" id="password" name="password" required minlength="8">
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">Password strength is good!</div>
+                            <div class="form-text">Minimum 8 characters</div>
+                            <div class="progress mt-1" style="height: 5px;">
+                                <div class="progress-bar" id="password-strength" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="confirm_password" class="form-label">Confirm Password *</label>
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">Passwords match!</div>
+                            <div class="form-text">Re-enter your password</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Number with Country Code -->
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <div class="input-group">
+                            <select class="form-select" id="country_code" style="max-width: 120px;">
+                                <option value="+91" selected>🇮🇳 +91</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+61">🇦🇺 +61</option>
+                                <option value="+86">🇨🇳 +86</option>
+                                <option value="+81">🇯🇵 +81</option>
+                                <option value="+49">🇩🇪 +49</option>
+                                <option value="+33">🇫🇷 +33</option>
+                            </select>
+                            <input type="tel" class="form-control" id="phone_number" name="phone_number" required 
+                                   pattern="[0-9]{10,14}" placeholder="Enter phone number">
+                            <input type="hidden" id="phone" name="phone">
+                        </div>
+                        <div class="invalid-feedback"></div>
+                        <div class="valid-feedback">Phone number format is valid!</div>
+                        <div class="form-text">Enter your mobile number (10-14 digits)</div>
+                    </div>
+                    
+                    <!-- Identity Documents -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pan_number" class="form-label">PAN Number *</label>
+                            <input type="text" class="form-control" id="pan_number" name="pan_number" 
+                                   pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" maxlength="10" required 
+                                   placeholder="ABCDE1234F" style="text-transform: uppercase;">
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">PAN format is valid!</div>
+                            <div class="form-text">Format: ABCDE1234F</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="aadhar_number" class="form-label">Aadhar Number *</label>
+                            <input type="text" class="form-control" id="aadhar_number" name="aadhar_number" 
+                                   pattern="[0-9]{12}" maxlength="12" required placeholder="123456789012">
+                            <div class="invalid-feedback"></div>
+                            <div class="valid-feedback">Aadhar format is valid!</div>
+                            <div class="form-text">12-digit Aadhar number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Important Information</h6>
+                        <ul class="mb-0">
+                            <li>Your profile will be pending admin verification after registration</li>
+                            <li>You'll be able to create tasks once your PAN and Aadhar are verified</li>
+                            <li>You'll be assigned a client code upon approval</li>
+                            <li>All your personal information is kept secure and confidential</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            <i class="bi bi-person-check"></i> Register as Client
+                        </button>
+                        <a href="{% url 'login' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Login
+                        </a>
+                    </div>
+                </form>
+                
+                        <div class="text-center mt-3">
+                            <p>Looking to register as a professional? <a href="{% url 'register_professional' %}">Register here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

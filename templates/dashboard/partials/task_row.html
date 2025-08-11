@@ -1,0 +1,54 @@
+<tr id="task-row-{{ task.task_id }}" class="vue-black-table-row">
+    <td><strong class="text-white">{{ task.task_id }}</strong></td>
+    <td>
+        <span class="vue-black-badge badge-primary">
+            {{ task.get_task_type_display }}
+        </span>
+    </td>
+    <td class="text-white">{{ task.client.username }}</td>
+    {% if user.role == 'admin' %}
+    <td>
+        {% if task.professional %}
+            <span class="text-vue-primary fw-bold">{{ task.professional.code }}</span>
+        {% else %}
+            <span class="text-vue-muted">Unassigned</span>
+        {% endif %}
+    </td>
+    {% endif %}
+    <td>
+        <select class="vue-black-select form-select-sm" 
+                hx-post="{% url 'quick_task_update' task.task_id %}" 
+                hx-target="#task-row-{{ task.task_id }}" 
+                hx-swap="outerHTML"
+                name="status">
+            {% for status_key, status_label in task.STATUS_CHOICES %}
+            <option value="{{ status_key }}" 
+                    {% if task.status == status_key %}selected{% endif %}>
+                {{ status_label }}
+            </option>
+            {% endfor %}
+        </select>
+    </td>
+    <td><small class="text-vue-muted">{{ task.created_at|date:"M d, Y" }}</small></td>
+    <td>
+        {% if task.performance %}
+        <div class="small text-white">
+            {% if task.performance.completion_time_hours %}
+            <div>Completed: <span class="text-vue-success">{{ task.performance.completion_time_hours|floatformat:1 }}h</span></div>
+            {% endif %}
+            {% if task.performance.response_time_hours %}
+            <div>Response: <span class="text-vue-info">{{ task.performance.response_time_hours|floatformat:1 }}h</span></div>
+            {% endif %}
+            <div>Comments: <span class="text-vue-primary">{{ task.performance.total_comments }}</span></div>
+        </div>
+        {% else %}
+        <span class="text-vue-muted">No data</span>
+        {% endif %}
+    </td>
+    <td>
+        <a href="{% url 'task_detail' task.task_id %}" 
+           class="vue-black-btn btn-sm btn-vue-primary">
+            <i class="bi bi-eye"></i>
+        </a>
+    </td>
+</tr>

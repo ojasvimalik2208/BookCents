@@ -1,0 +1,521 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BookCents - Professional Financial Services{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-home.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vue-black-home.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Vue Black Dashboard Hero Section -->
+<div class="hero-section">
+    <div class="container hero-content">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="hero-title">
+                    BookCents
+                </h1>
+                <p class="hero-subtitle">
+                    Your comprehensive platform for professional property management, tax optimization, 
+                    legal consultation, and strategic investment advisory services
+                </p>
+                
+                <!-- Vue Black Dashboard Service Cards -->
+                <div class="service-cards">
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="service-card vue-slide-up">
+                                <div class="service-icon property-icon">
+                                    <i class="bi bi-house"></i>
+                                </div>
+                                <h3 class="service-title">Property Management</h3>
+                                <p class="service-description">
+                                    Comprehensive property management solutions including tenant relations, 
+                                    maintenance coordination, and rental optimization services.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6">
+                            <div class="service-card vue-slide-up" style="animation-delay: 0.1s;">
+                                <div class="service-icon tax-icon">
+                                    <i class="bi bi-calculator"></i>
+                                </div>
+                                <h3 class="service-title">Tax Optimization</h3>
+                                <p class="service-description">
+                                    Expert tax planning and filing services designed to minimize your liability 
+                                    and maximize your returns while ensuring full compliance.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6">
+                            <div class="service-card vue-slide-up" style="animation-delay: 0.2s;">
+                                <div class="service-icon legal-icon">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <h3 class="service-title">Legal Consultation</h3>
+                                <p class="service-description">
+                                    Professional legal advisory services covering contracts, compliance, 
+                                    and business law to protect your interests and assets.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6">
+                            <div class="service-card vue-slide-up" style="animation-delay: 0.3s;">
+                                <div class="service-icon investment-icon">
+                                    <i class="bi bi-graph-up"></i>
+                                </div>
+                                <h3 class="service-title">Investment Advisory</h3>
+                                <p class="service-description">
+                                    Strategic investment planning and portfolio management 
+                                    services to help you achieve your wealth-building goals.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vue Black Dashboard Action Buttons -->
+                <div class="cta-buttons">
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center align-items-center">
+                        <a href="#" class="btn btn-hero btn-hero-primary" data-bs-toggle="modal" data-bs-target="#registrationChoiceModal">
+                            <i class="bi bi-person-plus me-2"></i>Start Your Journey
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-hero btn-hero-secondary">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard About Section -->
+<section id="about-us" class="about-section">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+                <h2 class="text-vue-text mb-4" style="font-size: 2.5rem; font-weight: 700;">
+                    Why Choose BookCents?
+                </h2>
+                <p class="text-vue-muted" style="font-size: 1.2rem; line-height: 1.6;">
+                    We connect you with verified professionals who deliver exceptional results. 
+                    Our platform ensures quality, transparency, and success in every engagement.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card vue-slide-up">
+                    <div class="stats-number">500+</div>
+                    <div class="stats-label">Verified Professionals</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card vue-slide-up" style="animation-delay: 0.1s;">
+                    <div class="stats-number">10K+</div>
+                    <div class="stats-label">Satisfied Clients</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card vue-slide-up" style="animation-delay: 0.2s;">
+                    <div class="stats-number">98%</div>
+                    <div class="stats-label">Success Rate</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card vue-slide-up" style="animation-delay: 0.3s;">
+                    <div class="stats-number">24/7</div>
+                    <div class="stats-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="vue-black-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-vue-primary bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="bi bi-shield-check text-vue-primary" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="text-vue-text mb-0">Verified Professionals</h5>
+                    </div>
+                    <p class="text-vue-muted">All professionals undergo thorough verification and background checks.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="vue-black-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-vue-success bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="bi bi-clock text-vue-success" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="text-vue-text mb-0">Quick Turnaround</h5>
+                    </div>
+                    <p class="text-vue-muted">Get matched with the right professional within 24 hours.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="vue-black-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-vue-info bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="bi bi-headset text-vue-info" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="text-vue-text mb-0">24/7 Support</h5>
+                    </div>
+                    <p class="text-vue-muted">Round-the-clock customer support for all your needs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Registration Choice Modal -->
+<div class="modal fade vue-black-modal" id="registrationChoiceModal" tabindex="-1" aria-labelledby="registrationChoiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="w-100">
+                    <h4 class="modal-title text-white mb-2" id="registrationChoiceModalLabel">
+                        <i class="bi bi-person-plus me-2"></i>Join BookCents
+                    </h4>
+                    <p class="mb-0 text-white opacity-90">Who are you?</p>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <div class="row g-4">
+                    <!-- Client Registration Option -->
+                    <div class="col-md-6">
+                        <a href="{% url 'register' %}" class="btn w-100 h-100 d-flex flex-column align-items-center justify-content-center registration-choice-btn">
+                            <div class="service-icon-choice mb-3" style="width: 80px; height: 80px; border-radius: 15px; background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="bi bi-person text-white" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2 text-vue-text">I'm a Client</h5>
+                            <p class="text-center mb-3 text-vue-muted">
+                                I need professional services for property, tax, legal, or investment matters
+                            </p>
+                            <div class="d-flex align-items-center text-vue-primary fw-bold">
+                                <span class="me-2">Get Services</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Professional Registration Option -->
+                    <div class="col-md-6">
+                        <a href="{% url 'register_professional' %}" class="btn w-100 h-100 d-flex flex-column align-items-center justify-content-center registration-choice-btn">
+                            <div class="service-icon-choice mb-3" style="width: 80px; height: 80px; border-radius: 15px; background: linear-gradient(135deg, var(--vue-black-warning) 0%, var(--vue-black-danger) 100%); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="bi bi-briefcase text-white" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2 text-vue-text">I'm a Professional</h5>
+                            <p class="text-center mb-3 text-vue-muted">
+                                I provide professional services and want to connect with clients
+                            </p>
+                            <div class="d-flex align-items-center text-vue-primary fw-bold">
+                                <span class="me-2">Provide Services</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Services Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+                <h2 class="section-title">Our Professional Services</h2>
+                <p class="section-subtitle">
+                    Comprehensive solutions for all your financial and business needs
+                </p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                            <div class="service-icon tax-icon">
+                                <i class="bi bi-calculator"></i>
+                            </div>
+                            <h5 class="service-title">Tax Filing & Optimization</h5>
+                            <p class="service-description">
+                                Professional tax preparation, filing, and strategic optimization services 
+                                to maximize your returns and ensure compliance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="service-card">
+                            <div class="service-icon legal-icon">
+                                <i class="bi bi-briefcase"></i>
+                            </div>
+                            <h5 class="service-title">Legal Consulting</h5>
+                            <p class="service-description">
+                                Expert legal advice, documentation, contract review, and comprehensive 
+                                consultation for all your business and personal legal needs.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="service-card">
+                            <div class="service-icon investment-icon">
+                                <i class="bi bi-graph-up"></i>
+                            </div>
+                            <h5 class="service-title">Investment Advisory</h5>
+                            <p class="service-description">
+                                Strategic investment planning, portfolio management, and financial advisory 
+                                services to help you achieve your wealth-building goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Action Buttons -->
+                <div class="cta-buttons">
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center align-items-center">
+                        <a href="{% url 'login' %}" class="btn btn-hero btn-hero-primary">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Access Your Dashboard
+                        </a>
+                        <a href="#" class="btn btn-hero btn-hero-secondary" data-bs-toggle="modal" data-bs-target="#registrationChoiceModal">
+                            <i class="bi bi-person-plus me-2"></i>Start Your Journey
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced About Us Section -->
+<section id="about-us" class="py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); position: relative;">
+    <div class="container py-5">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+                <h2 class="display-5 fw-bold mb-4" style="color: #333; letter-spacing: -1px;">
+                    About BookCents
+                </h2>
+                <p class="lead" style="color: #666; font-size: 1.3rem; font-weight: 500; line-height: 1.6;">
+                    Revolutionizing professional services through technology, trust, and expertise
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <h3 class="fw-bold mb-4" style="color: #667eea; font-size: 2.2rem;">What is BookCents?</h3>
+                    <p class="mb-4" style="color: #555; font-size: 1.1rem; line-height: 1.7; font-weight: 500;">
+                        BookCents is a comprehensive digital platform that bridges the gap between clients seeking professional services and qualified experts in property management, taxation, legal consultation, and investment advisory. We've created an ecosystem where trust, expertise, and technology converge to deliver exceptional results.
+                    </p>
+                    <p class="mb-4" style="color: #555; font-size: 1.1rem; line-height: 1.7; font-weight: 500;">
+                        Our platform ensures that every interaction is secure, transparent, and professionally managed, providing clients with peace of mind and professionals with the tools they need to excel in their practice.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-stats">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="stat-card text-center p-4" 
+                                 style="background: rgba(102, 126, 234, 0.1); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.2); transition: all 0.3s ease;">
+                                <div class="stat-icon mb-3" 
+                                     style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="bi bi-people text-white" style="font-size: 1.8rem;"></i>
+                                </div>
+                                <h4 class="fw-bold" style="color: #667eea; font-size: 2rem;">1000+</h4>
+                                <p class="mb-0" style="color: #666; font-weight: 600;">Verified Professionals</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card text-center p-4" 
+                                 style="background: rgba(240, 147, 251, 0.1); border-radius: 20px; border: 2px solid rgba(240, 147, 251, 0.2); transition: all 0.3s ease;">
+                                <div class="stat-icon mb-3" 
+                                     style="width: 60px; height: 60px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="bi bi-check-circle text-white" style="font-size: 1.8rem;"></i>
+                                </div>
+                                <h4 class="fw-bold" style="color: #f5576c; font-size: 2rem;">5000+</h4>
+                                <p class="mb-0" style="color: #666; font-weight: 600;">Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card text-center p-4" 
+                                 style="background: rgba(79, 172, 254, 0.1); border-radius: 20px; border: 2px solid rgba(79, 172, 254, 0.2); transition: all 0.3s ease;">
+                                <div class="stat-icon mb-3" 
+                                     style="width: 60px; height: 60px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="bi bi-shield-check text-white" style="font-size: 1.8rem;"></i>
+                                </div>
+                                <h4 class="fw-bold" style="color: #00f2fe; font-size: 2rem;">99.9%</h4>
+                                <p class="mb-0" style="color: #666; font-weight: 600;">Security Rating</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card text-center p-4" 
+                                 style="background: rgba(67, 233, 123, 0.1); border-radius: 20px; border: 2px solid rgba(67, 233, 123, 0.2); transition: all 0.3s ease;">
+                                <div class="stat-icon mb-3" 
+                                     style="width: 60px; height: 60px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="bi bi-star text-white" style="font-size: 1.8rem;"></i>
+                                </div>
+                                <h4 class="fw-bold" style="color: #38f9d7; font-size: 2rem;">4.9/5</h4>
+                                <p class="mb-0" style="color: #666; font-weight: 600;">Client Satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-5 mb-5">
+            <div class="col-lg-4">
+                <div class="about-feature text-center p-4" 
+                     style="background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s ease; height: 100%;">
+                    <div class="feature-icon mb-4" 
+                         style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <i class="bi bi-person-check text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #333; font-size: 1.4rem;">Who Can Use BookCents?</h4>
+                    <p style="color: #666; font-size: 1rem; line-height: 1.6; font-weight: 500;">
+                        <strong>Individuals:</strong> Property owners, taxpayers, legal service seekers, and investors looking for professional guidance.<br><br>
+                        <strong>Businesses:</strong> Startups, SMEs, and enterprises requiring specialized professional services for growth and compliance.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="about-feature text-center p-4" 
+                     style="background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s ease; height: 100%;">
+                    <div class="feature-icon mb-4" 
+                         style="width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <i class="bi bi-gear text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #333; font-size: 1.4rem;">How BookCents Works</h4>
+                    <p style="color: #666; font-size: 1rem; line-height: 1.6; font-weight: 500;">
+                        <strong>1. Connect:</strong> Match with verified professionals based on your specific needs.<br>
+                        <strong>2. Collaborate:</strong> Work together through our secure platform with real-time communication.<br>
+                        <strong>3. Complete:</strong> Achieve your goals with professional guidance and support.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="about-feature text-center p-4" 
+                     style="background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s ease; height: 100%;">
+                    <div class="feature-icon mb-4" 
+                         style="width: 80px; height: 80px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <i class="bi bi-award text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #333; font-size: 1.4rem;">Why Choose BookCents?</h4>
+                    <p style="color: #666; font-size: 1rem; line-height: 1.6; font-weight: 500;">
+                        <strong>Verified Experts:</strong> All professionals are thoroughly vetted and verified.<br>
+                        <strong>Secure Platform:</strong> End-to-end encryption and data protection.<br>
+                        <strong>Transparent Process:</strong> Clear communication and progress tracking.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="cta-section p-5" 
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 25px; color: white;">
+                    <h3 class="fw-bold mb-3" style="font-size: 2rem;">Ready to Get Started?</h3>
+                    <p class="mb-4" style="font-size: 1.2rem; opacity: 0.9; font-weight: 500;">
+                        Join thousands of satisfied clients and professionals who trust BookCents for their service needs.
+                    </p>
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+                        <a href="#" class="btn btn-lg" data-bs-toggle="modal" data-bs-target="#registrationChoiceModal"
+                           style="background: white; color: #667eea; border-radius: 50px; padding: 12px 30px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">
+                            <i class="bi bi-person-plus me-2"></i>Join BookCents Today
+                        </a>
+                        <a href="#contact-us" class="btn btn-lg" onclick="scrollToContactUs(event)"
+                           style="background: transparent; color: white; border: 2px solid white; border-radius: 50px; padding: 12px 30px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">
+                            <i class="bi bi-envelope me-2"></i>Contact Our Team
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Registration Choice Modal -->
+<div class="modal fade" id="registrationChoiceModal" tabindex="-1" aria-labelledby="registrationChoiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden; backdrop-filter: blur(10px);">
+            <!-- Gradient Header -->
+            <div class="modal-header border-0 text-white text-center position-relative" 
+                 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2.5rem 2rem 1.5rem;">
+                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(255,255,255,0.1); opacity: 0.3;"></div>
+                <div class="position-relative w-100">
+                    <div class="bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 70px; height: 70px;">
+                        <i class="bi bi-person-plus" style="font-size: 2rem;"></i>
+                    </div>
+                    <h4 class="modal-title fw-bold mb-2" id="registrationChoiceModalLabel" style="font-size: 1.8rem;">Join BookCents</h4>
+                    <p class="mb-0" style="font-size: 1.1rem; opacity: 0.9; font-weight: 500;">Who are you?</p>
+                </div>
+                <button type="button" class="btn-close btn-close-white position-absolute" 
+                        data-bs-dismiss="modal" aria-label="Close" 
+                        style="top: 1rem; right: 1rem; opacity: 0.8;"></button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body p-4" style="background: rgba(255,255,255,0.98);">
+                <div class="row g-4">
+                    <!-- Client Registration Option -->
+                    <div class="col-md-6">
+                        <a href="{% url 'register' %}" class="btn w-100 h-100 d-flex flex-column align-items-center justify-content-center registration-choice-btn" 
+                           style="border: 2px solid #667eea; color: #667eea; background: rgba(102, 126, 234, 0.05); border-radius: 20px; padding: 2.5rem 1.5rem; text-decoration: none; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);">
+                            <div class="service-icon-choice mb-3" 
+                                 style="width: 80px; height: 80px; border-radius: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="bi bi-person text-white" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2" style="font-size: 1.4rem; color: #333;">I'm a Client</h5>
+                            <p class="text-center mb-3" style="color: #666; font-size: 1rem; line-height: 1.5;">
+                                I need professional services for property, tax, legal, or investment matters
+                            </p>
+                            <div class="d-flex align-items-center" style="color: #667eea; font-weight: 600;">
+                                <span class="me-2">Get Services</span>
+                                <i class="bi bi-arrow-right" style="font-size: 1.2rem;"></i>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Professional Registration Option -->
+                    <div class="col-md-6">
+                        <a href="{% url 'register_professional' %}" class="btn w-100 h-100 d-flex flex-column align-items-center justify-content-center registration-choice-btn" 
+                           style="border: 2px solid #667eea; color: #667eea; background: rgba(102, 126, 234, 0.05); border-radius: 20px; padding: 2.5rem 1.5rem; text-decoration: none; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);">
+                            <div class="service-icon-choice mb-3" 
+                                 style="width: 80px; height: 80px; border-radius: 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="bi bi-briefcase text-white" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2" style="font-size: 1.4rem; color: #333;">I'm a Professional</h5>
+                            <p class="text-center mb-3" style="color: #666; font-size: 1rem; line-height: 1.5;">
+                                I provide professional services and want to connect with clients
+                            </p>
+                            <div class="d-flex align-items-center" style="color: #667eea; font-weight: 600;">
+                                <span class="me-2">Provide Services</span>
+                                <i class="bi bi-arrow-right" style="font-size: 1.2rem;"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1635 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Professional Dashboard - BookCents{% endblock %}
+
+{% block content %}
+{% csrf_token %}
+
+<!-- Professional Dashboard Container -->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Dashboard Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="text-primary fw-bold mb-1">
+                        <i class="bi bi-briefcase me-3"></i>{% if user.first_name %}{{ user.first_name|title }}'s Dashboard{% else %}{{ user.username|title }}'s Dashboard{% endif %}
+                    </h1>
+                    <p class="text-muted mb-0">Manage your tasks and track progress</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="badge bg-primary text-white fs-5 px-3 py-2 rounded-pill">
+                        <i class="bi bi-person-badge me-2"></i>{{ professional_code }}
+                    </div>
+                    <div class="badge bg-success text-white fs-6 px-3 py-2">
+                        <i class="bi bi-clock me-1"></i>{{ user.professional_availability|title }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-5">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white mb-1 text-uppercase small fw-bold">Total Tasks</h6>
+                                    <h2 class="text-white fw-bold mb-0">{{ total_tasks }}</h2>
+                                    <div class="small text-white mt-1">
+                                        <i class="bi bi-trending-up me-1"></i>All time
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="bi bi-list-task fs-2 text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-warning text-dark border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-dark mb-1 text-uppercase small fw-bold">Pending</h6>
+                                    <h2 class="text-dark fw-bold mb-0">{{ pending_tasks }}</h2>
+                                    <div class="small text-dark mt-1">
+                                        <i class="bi bi-clock me-1"></i>Awaiting action
+                                    </div>
+                                </div>
+                                <div class="bg-dark bg-opacity-20 rounded-circle p-3">
+                                    <i class="bi bi-hourglass-split fs-2 text-dark"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white mb-1 text-uppercase small fw-bold">In Progress</h6>
+                                    <h2 class="text-white fw-bold mb-0">{{ in_progress_tasks }}</h2>
+                                    <div class="small text-white mt-1">
+                                        <i class="bi bi-gear me-1"></i>Active work
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="bi bi-gear-fill fs-2 text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white mb-1 text-uppercase small fw-bold">Completed</h6>
+                                    <h2 class="text-white fw-bold mb-0">{{ completed_tasks|default:0 }}</h2>
+                                    <div class="small text-white mt-1">
+                                        <i class="bi bi-check-circle me-1"></i>Finished
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="bi bi-check-circle-fill fs-2 text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="card border-0 shadow-lg">
+    <div class="card-header bg-primary text-white border-0 py-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="text-white fw-bold mb-1">
+                    <i class="bi bi-list-task me-2"></i>My Assigned Tasks
+                </h4>
+                <p class="text-white mb-0">Manage and track your professional assignments</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="badge bg-white text-primary fs-6 px-3 py-2">
+                    <i class="bi bi-collection me-1"></i>{{ tasks|length }} Task{{ tasks|length|pluralize }}
+                </div>
+                <button class="btn btn-outline-light btn-sm" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        {% if tasks %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background-color: #007bff !important; color: white !important;">
+                    <tr>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-hash me-2"></i>Task ID
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-person me-2"></i>Client
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-briefcase me-2"></i>Service Type
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-activity me-2"></i>Status
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-bar-chart me-2"></i>Progress
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-calendar me-2"></i>Created
+                        </th>
+                        <th class="border-0 py-3 px-4 fw-bold" style="background-color: #007bff !important; color: white !important;">
+                            <i class="bi bi-gear me-2"></i>Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr class="border-bottom">
+                        <td class="px-4 py-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary rounded-circle p-1 me-2" style="width: 8px; height: 8px;"></div>
+                                <strong class="text-primary">{{ task.task_id }}</strong>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-3">
+                                    <i class="bi bi-person-fill text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="text-dark fw-semibold">Client #{{ task.client.id }}</div>
+                                    <small class="text-muted">
+                                        <i class="bi bi-telephone me-1"></i>{{ task.client_phone }}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="badge bg-info text-white px-3 py-2">
+                                <i class="bi bi-briefcase me-1"></i>{{ task.get_task_type_display }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <select class="form-select form-select-sm status-update status-select-width" 
+                                        data-task-id="{{ task.task_id }}">
+                                    <option value="initiated" {% if task.status == 'initiated' %}selected{% endif %}>Initiated</option>
+                                    <option value="docs_received" {% if task.status == 'docs_received' %}selected{% endif %}>Docs Received</option>
+                                    <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="review" {% if task.status == 'review' %}selected{% endif %}>Under Review</option>
+                                    <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+                                </select>
+                                <span class="badge status-badge-{{ task.status }} px-2 py-1" 
+                                      id="status-badge-{{ task.task_id }}">
+                                    {{ task.get_status_display }}
+                                </span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-primary progress-bar-striped progress-bar-animated" 
+                                     id="progress-{{ task.task_id }}"
+                                     role="progressbar" 
+                                     data-progress="{{ task.get_progress_percentage }}" 
+                                     aria-valuenow="{{ task.get_progress_percentage }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    <span class="fw-bold text-white">{{ task.get_progress_percentage }}%</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="text-muted">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                {{ task.created_at|date:"M d, Y" }}
+                                <br>
+                                <small class="text-muted">{{ task.created_at|timesince }} ago</small>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'task_detail' task.task_id %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye me-1"></i>View
+                                </a>
+                                <button type="button" class="btn btn-sm btn-success text-white" 
+                                        onclick="updateTaskStatus('{{ task.task_id }}', 'completed')" 
+                                        {% if task.status == 'completed' %}disabled{% endif %}>
+                                    <i class="bi bi-check-circle me-1"></i>Complete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if tasks.has_other_pages %}
+        <nav aria-label="Tasks pagination">
+            <ul class="pagination justify-content-center">
+                {% if tasks.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ tasks.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for num in tasks.paginator.page_range %}
+                {% if tasks.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if tasks.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ tasks.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+            </div>
+            <h4 class="text-primary mb-3">No tasks assigned yet</h4>
+            <p class="text-muted mb-4">Tasks will appear here when clients request services that match your expertise.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-outline-primary" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">
+                    <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Task Timeline Section -->
+{% if tasks %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-success text-white border-0">
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-clock-history me-2"></i>Task Progress Timeline
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item {% if tasks.0.status == 'initiated' %}active{% elif tasks.0.get_progress_percentage > 20 %}completed{% endif %}">
+                        <i class="bi bi-play-circle"></i> Task Initiated
+                    </div>
+                    <div class="timeline-item {% if tasks.0.status == 'docs_received' %}active{% elif tasks.0.get_progress_percentage > 40 %}completed{% endif %}">
+                        <i class="bi bi-file-earmark-check"></i> Documents Received
+                    </div>
+                    <div class="timeline-item {% if tasks.0.status == 'in_progress' %}active professional-highlight{% elif tasks.0.get_progress_percentage > 60 %}completed{% endif %}">
+                        <i class="bi bi-gear"></i> Work in Progress
+                        {% if tasks.0.status == 'in_progress' %}
+                        <span class="badge bg-warning text-dark ms-2">
+                            <i class="bi bi-lightning me-1"></i>Currently Active
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="timeline-item {% if tasks.0.status == 'review' %}active{% elif tasks.0.get_progress_percentage > 80 %}completed{% endif %}">
+                        <i class="bi bi-search"></i> Under Review
+                    </div>
+                    <div class="timeline-item {% if tasks.0.status == 'completed' %}completed{% endif %}">
+                        <i class="bi bi-check-circle"></i> Completed
+                        {% if tasks.0.status == 'completed' %}
+                        <span class="badge bg-success text-white ms-2">
+                            <i class="bi bi-trophy me-1"></i>Completed Successfully
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Team Management Section (Only for Main Professionals) -->
+{% if user.can_manage_team %}
+<div class="row mt-5 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-primary text-white border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-people me-2"></i>Team Management
+                    </h5>
+                    <button class="btn btn-light btn-sm" onclick="toggleAddTeamMemberForm()">
+                        <i class="bi bi-person-plus me-1"></i>Add Team Member
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Add Team Member Form (Hidden by default) -->
+                <div id="addTeamMemberForm" class="mb-4" style="display: none;">
+                    <div class="card border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h6 class="mb-0">
+                                <i class="bi bi-person-plus me-2"></i>Add New Team Member
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label for="teamMemberUsername" class="form-label fw-semibold">
+                                        <i class="bi bi-person me-1"></i>Username
+                                    </label>
+                                    <input type="text" class="form-control" id="teamMemberUsername" 
+                                           placeholder="Enter username for new team member" required>
+                                    <div class="form-text">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        A temporary password will be generated automatically.
+                                    </div>
+                                    <div id="usernameValidation" class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <div class="btn-group w-100">
+                                        <button type="button" class="btn btn-success" onclick="addTeamMember()">
+                                            <i class="bi bi-person-plus me-1"></i>Add
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="toggleAddTeamMemberForm()">
+                                            <i class="bi bi-x me-1"></i>Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Members List -->
+                <div id="teamMembersContainer">
+                    <div class="d-flex justify-content-center py-4">
+                        <div class="spinner-border text-stellar-primary" role="status">
+                            <span class="visually-hidden">Loading team members...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endif %}
+
+<!-- Team Member Success Overlay (Custom, Non-Bootstrap) -->
+<div id="teamMemberSuccessOverlay" class="custom-overlay" style="display: none;">
+    <div class="custom-modal">
+        <div class="custom-modal-header">
+            <h5 class="custom-modal-title">
+                <i class="bi bi-check-circle-fill me-2"></i>Team Member Added Successfully!
+            </h5>
+            <button type="button" class="custom-close-btn" onclick="closeSuccessOverlay()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="custom-modal-body">
+            <div class="credentials-section">
+                <div class="credentials-header">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <h6>Team Member Credentials</h6>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-content">
+                        <small class="credential-label">USERNAME</small>
+                        <div class="credential-value" id="successUsername">-</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('successUsername')" title="Copy Username">
+                        <i class="bi bi-copy"></i>
+                    </button>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-content">
+                        <small class="credential-label">TEMPORARY PASSWORD</small>
+                        <div class="credential-value font-monospace" id="successPassword">-</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('successPassword')" title="Copy Password">
+                        <i class="bi bi-copy"></i>
+                    </button>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-content">
+                        <small class="credential-label">TEAM MEMBER CODE</small>
+                        <div class="credential-value" id="successCode">-</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('successCode')" title="Copy Code">
+                        <i class="bi bi-copy"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="instructions-section">
+                <div class="instructions-header">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <h6>Important Instructions</h6>
+                </div>
+                <ul class="instructions-list">
+                    <li>Share these credentials securely with the team member</li>
+                    <li>They must complete their profile on first login</li>
+                    <li>The temporary password will expire after first use</li>
+                    <li>Keep the team member code for future reference</li>
+                </ul>
+            </div>
+        </div>
+        <div class="custom-modal-footer">
+            <button type="button" class="success-btn" onclick="closeSuccessOverlay()">
+                <i class="bi bi-check-lg me-2"></i>Got it!
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.custom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-modal {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.custom-modal-header {
+    background: #28a745;
+    color: white;
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-modal-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.custom-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.custom-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.custom-modal-body {
+    padding: 25px;
+}
+
+.credentials-section {
+    background: #e7f3ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.credentials-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #0066cc;
+}
+
+.credentials-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.credential-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.credential-content {
+    flex: 1;
+}
+
+.credential-label {
+    color: #666;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.credential-value {
+    font-weight: 700;
+    color: #333;
+    font-size: 1rem;
+}
+
+.copy-btn {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 15px;
+}
+
+.copy-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.instructions-section {
+    background: #fff3cd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.instructions-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #856404;
+}
+
+.instructions-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.instructions-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #856404;
+}
+
+.instructions-list li {
+    margin-bottom: 8px;
+}
+
+.custom-modal-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #dee2e6;
+}
+
+.success-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.success-btn:hover {
+    background: #218838;
+}
+</style>
+
+<!-- Delete Team Member Confirmation Overlay -->
+<div id="deleteTeamMemberOverlay" class="custom-overlay" style="display: none;">
+    <div class="custom-modal">
+        <div class="custom-modal-header" style="background: #dc3545;">
+            <h5 class="custom-modal-title">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Team Member
+            </h5>
+            <button type="button" class="custom-close-btn" onclick="closeDeleteOverlay()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="custom-modal-body">
+            <div class="warning-section">
+                <div class="warning-header">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <h6>Confirm Deletion</h6>
+                </div>
+                <div class="member-info">
+                    <div class="member-detail">
+                        <small class="member-label">USERNAME</small>
+                        <div class="member-value" id="deleteUsername">-</div>
+                    </div>
+                    <div class="member-detail">
+                        <small class="member-label">MEMBER CODE</small>
+                        <div class="member-value" id="deleteCode">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="danger-section">
+                <div class="danger-header">
+                    <i class="bi bi-exclamation-octagon-fill me-2"></i>
+                    <h6>Warning: This Action Cannot Be Undone</h6>
+                </div>
+                <ul class="danger-list">
+                    <li>The team member will be permanently removed from your team</li>
+                    <li>Their account will be completely deleted from the system</li>
+                    <li>All their data and task history will be lost</li>
+                    <li>They will lose access to the platform immediately</li>
+                </ul>
+            </div>
+        </div>
+        <div class="custom-modal-footer">
+            <button type="button" class="cancel-btn" onclick="closeDeleteOverlay()">
+                <i class="bi bi-x-circle me-2"></i>Cancel
+            </button>
+            <button type="button" class="delete-btn" onclick="confirmDeleteTeamMember()">
+                <i class="bi bi-trash-fill me-2"></i>Delete Permanently
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.warning-section {
+    background: #fff3cd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ffc107;
+}
+
+.warning-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #856404;
+}
+
+.warning-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.member-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.member-detail {
+    flex: 1;
+    min-width: 150px;
+}
+
+.member-label {
+    color: #666;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.member-value {
+    font-weight: 700;
+    color: #333;
+    font-size: 1rem;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.danger-section {
+    background: #f8d7da;
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 4px solid #dc3545;
+}
+
+.danger-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #721c24;
+}
+
+.danger-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.danger-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #721c24;
+}
+
+.danger-list li {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.custom-modal-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.cancel-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cancel-btn:hover {
+    background: #5a6268;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+}
+
+.delete-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+</style>
+
+<!-- Stellar Guidelines Section -->
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-stellar-primary text-white border-0">
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-lightbulb me-2"></i>Professional Guidelines
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-start">
+                        <div class="bg-stellar-primary rounded-circle p-1 me-3 mt-1 bullet-point"></div>
+                        <div>
+                            <strong class="text-stellar-text-primary">Regular Updates</strong>
+                            <p class="text-stellar-text-secondary small mb-0">Keep clients informed with frequent status updates</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-stellar-sunglow rounded-circle p-1 me-3 mt-1 bullet-point"></div>
+                        <div>
+                            <strong class="text-stellar-text-primary">Document Management</strong>
+                            <p class="text-stellar-text-secondary small mb-0">Upload deliverables and documents through task details</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-stellar-rose rounded-circle p-1 me-3 mt-1 bullet-point"></div>
+                        <div>
+                            <strong class="text-stellar-text-primary">Clear Communication</strong>
+                            <p class="text-stellar-text-secondary small mb-0">Use comments to communicate progress and requirements</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-stellar-purple rounded-circle p-1 me-3 mt-1 bullet-point"></div>
+                        <div>
+                            <strong class="text-stellar-text-primary">Professional Standards</strong>
+                            <p class="text-stellar-text-secondary small mb-0">Maintain high standards and timely responses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-info text-white border-0">
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-shield-check me-2"></i>Privacy & Security
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-start">
+                        <div class="bg-primary rounded-circle p-1 me-3 mt-1" style="width: 8px; height: 8px;"></div>
+                        <div>
+                            <strong class="text-dark">Privacy Protection</strong>
+                            <p class="text-muted small mb-0">Your personal details are not visible to clients</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-success rounded-circle p-1 me-3 mt-1" style="width: 8px; height: 8px;"></div>
+                        <div>
+                            <strong class="text-dark">Secure Communications</strong>
+                            <p class="text-muted small mb-0">All communications are logged and secure</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-info rounded-circle p-1 me-3 mt-1" style="width: 8px; height: 8px;"></div>
+                        <div>
+                            <strong class="text-dark">Data Usage</strong>
+                            <p class="text-muted small mb-0">Client information is for task completion only</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-stellar-purple rounded-circle p-1 me-3 mt-1 bullet-point"></div>
+                        <div>
+                            <strong class="text-stellar-text-primary">Issue Reporting</strong>
+                            <p class="text-stellar-text-secondary small mb-0">Report any issues to admin immediately</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Status Update Styles */
+.status-update {
+    transition: all 0.3s ease;
+}
+
+.status-update:focus {
+    box-shadow: 0 0 0 0.2rem rgba(56, 206, 60, 0.25);
+}
+
+.status-select-width {
+    width: 140px;
+}
+
+/* Status Badge Styles */
+.status-badge-completed {
+    background-color: var(--stellar-primary) !important;
+    color: white !important;
+}
+
+.status-badge-in_progress {
+    background-color: var(--stellar-sunglow) !important;
+    color: var(--stellar-bg-primary) !important;
+}
+
+.status-badge-review {
+    background-color: var(--stellar-purple) !important;
+    color: white !important;
+}
+
+.status-badge-docs_received {
+    background-color: var(--stellar-rose) !important;
+    color: white !important;
+}
+
+.status-badge-initiated {
+    background-color: var(--stellar-text-muted) !important;
+    color: white !important;
+}
+
+/* Progress Bar Styles */
+.stellar-progress-bar {
+    height: 24px;
+    border-radius: 12px;
+}
+
+.stellar-progress-fill {
+    border-radius: 12px;
+    transition: width 0.6s ease;
+}
+
+.progress-bar {
+    transition: width 0.5s ease;
+}
+
+/* Timeline Styles */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+.timeline-item {
+    position: relative;
+    padding: 10px 0;
+    border-left: 2px solid #dee2e6;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+.timeline-item.active {
+    border-left-color: #ffc107;
+    font-weight: bold;
+}
+.timeline-item.completed {
+    border-left-color: #198754;
+}
+.timeline-item i {
+    position: absolute;
+    left: -10px;
+    background: white;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+/* Bullet Point Styles */
+.bullet-point {
+    width: 8px;
+    height: 8px;
+}
+
+/* Button and Table Styles */
+.btn-group .btn {
+    border-radius: 0.375rem;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Theme-aware background colors */
+.bg-stellar-bg-tertiary {
+    background-color: var(--stellar-bg-tertiary) !important;
+}
+
+/* Custom button styles */
+.btn-stellar-primary {
+    background-color: var(--stellar-primary) !important;
+    border-color: var(--stellar-primary) !important;
+    color: white !important;
+}
+
+.btn-stellar-primary:hover {
+    background-color: var(--stellar-primary-dark) !important;
+    border-color: var(--stellar-primary-dark) !important;
+    color: white !important;
+}
+
+.btn-stellar-primary:disabled {
+    background-color: var(--stellar-text-muted) !important;
+    border-color: var(--stellar-text-muted) !important;
+    color: white !important;
+    opacity: 0.6;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set progress bar widths from data attributes
+    document.querySelectorAll('.stellar-progress-fill').forEach(function(progressBar) {
+        const progress = progressBar.getAttribute('data-progress');
+        if (progress) {
+            progressBar.style.width = progress + '%';
+        }
+    });
+    
+    // Handle status dropdown changes
+    document.querySelectorAll('.status-update').forEach(function(select) {
+        select.addEventListener('change', function() {
+            const taskId = this.getAttribute('data-task-id');
+            const newStatus = this.value;
+            updateTaskStatusDropdown(taskId, newStatus, this);
+        });
+    });
+});
+
+function updateTaskStatus(taskId, status) {
+    const select = document.querySelector(`select[data-task-id="${taskId}"]`);
+    if (select) {
+        select.value = status;
+        updateTaskStatusDropdown(taskId, status, select);
+    }
+}
+
+function updateTaskStatusDropdown(taskId, newStatus, selectElement) {
+    // Show loading state
+    selectElement.disabled = true;
+    const originalValue = selectElement.getAttribute('data-original-value') || selectElement.value;
+    
+    // Create loading indicator
+    const loadingSpinner = document.createElement('div');
+    loadingSpinner.className = 'spinner-border spinner-border-sm text-primary ms-2';
+    loadingSpinner.setAttribute('role', 'status');
+    selectElement.parentNode.appendChild(loadingSpinner);
+    
+    fetch(`/task/${taskId}/update-status/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: `status=${newStatus}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update status badge
+            const badge = document.getElementById(`status-badge-${taskId}`);
+            if (badge) {
+                badge.textContent = data.new_status;
+                // Update badge color based on status
+                badge.className = badge.className.replace(/bg-\w+/, getBadgeColor(newStatus));
+            }
+            
+            // Update progress bar
+            const progressBar = document.getElementById(`progress-${taskId}`);
+            if (progressBar) {
+                progressBar.style.width = data.progress + '%';
+                progressBar.setAttribute('aria-valuenow', data.progress);
+                progressBar.textContent = data.progress + '%';
+                
+                // Update progress bar color
+                progressBar.className = progressBar.className.replace(/bg-\w+/, getProgressColor(newStatus));
+            }
+            
+            // Update complete button state
+            const completeBtn = selectElement.closest('tr').querySelector('button[onclick*="completed"]');
+            if (completeBtn) {
+                completeBtn.disabled = (newStatus === 'completed');
+            }
+            
+            // Show success message
+            showToast('Success', `Task status updated to: ${data.new_status}`, 'success');
+            
+            // Store original value for potential rollback
+            selectElement.setAttribute('data-original-value', newStatus);
+        } else {
+            // Rollback on error
+            selectElement.value = originalValue;
+            showToast('Error', data.error || 'Failed to update task status', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating task status:', error);
+        selectElement.value = originalValue;
+        showToast('Error', 'Network error occurred while updating status', 'error');
+    })
+    .finally(() => {
+        // Remove loading state
+        selectElement.disabled = false;
+        if (loadingSpinner && loadingSpinner.parentNode) {
+            loadingSpinner.parentNode.removeChild(loadingSpinner);
+        }
+    });
+}
+
+function getBadgeColor(status) {
+    switch(status) {
+        case 'completed': return 'bg-success';
+        case 'in_progress': return 'bg-warning';
+        case 'review': return 'bg-info';
+        case 'docs_received': return 'bg-primary';
+        default: return 'bg-secondary';
+    }
+}
+
+function getProgressColor(status) {
+    switch(status) {
+        case 'completed': return 'bg-success';
+        case 'in_progress': return 'bg-warning';
+        case 'review': return 'bg-info';
+        case 'docs_received': return 'bg-primary';
+        default: return 'bg-secondary';
+    }
+}
+
+function showToast(title, message, type) {
+    // Create toast notification
+    const toastContainer = document.getElementById('toast-container') || createToastContainer();
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0`;
+    toast.setAttribute('role', 'alert');
+    toast.setAttribute('aria-live', 'assertive');
+    toast.setAttribute('aria-atomic', 'true');
+    
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                <strong>${title}:</strong> ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    toastContainer.appendChild(toast);
+    
+    // Initialize and show toast
+    const bsToast = new bootstrap.Toast(toast, {
+        autohide: true,
+        delay: 3000
+    });
+    bsToast.show();
+    
+    // Remove toast element after it's hidden
+    toast.addEventListener('hidden.bs.toast', function() {
+        if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+        }
+    });
+}
+
+function createToastContainer() {
+    const container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'toast-container position-fixed top-0 end-0 p-3';
+    container.style.zIndex = '1055';
+    document.body.appendChild(container);
+    return container;
+}
+
+// Team Management Functions
+function loadTeamMembers() {
+    fetch('/users/api/get-team-members/', {
+        method: 'GET',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displayTeamMembers(data.data);
+        } else {
+            document.getElementById('teamMembersContainer').innerHTML = 
+                '<div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-2"></i>' + data.message + '</div>';
+        }
+    })
+    .catch(error => {
+        console.error('Error loading team members:', error);
+        document.getElementById('teamMembersContainer').innerHTML = 
+            '<div class="alert alert-danger"><i class="bi bi-exclamation-circle me-2"></i>Error loading team members</div>';
+    });
+}
+
+function displayTeamMembers(teamMembers) {
+    const container = document.getElementById('teamMembersContainer');
+    
+    // Store team members globally for delete overlay access
+    window.currentTeamMembers = teamMembers;
+    
+    if (teamMembers.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-4">
+                <i class="bi bi-people fs-1 text-muted mb-3"></i>
+                <h5 class="text-muted">No Team Members Yet</h5>
+                <p class="text-muted">Add your first team member to get started!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '<div class="row">';
+    
+    teamMembers.forEach(member => {
+        const statusBadge = member.profile_completed ? 
+            (member.details_verified_by_superior ? 
+                '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Verified</span>' :
+                '<span class="badge bg-warning"><i class="bi bi-clock me-1"></i>Pending Verification</span>'
+            ) : 
+            '<span class="badge bg-secondary"><i class="bi bi-person-plus me-1"></i>Profile Incomplete</span>';
+        
+        const workloadColor = member.workload_status === 'Light' ? 'success' : 
+                             member.workload_status === 'Moderate' ? 'warning' : 'danger';
+        
+        html += `
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="card-title mb-1">
+                                    <i class="bi bi-person-circle me-1"></i>
+                                    ${member.first_name || member.username}
+                                </h6>
+                                <small class="text-muted">${member.code}</small>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted d-block">
+                                <i class="bi bi-briefcase me-1"></i>
+                                ${member.specialization || 'Not specified'}
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="bi bi-envelope me-1"></i>
+                                ${member.email || 'Not provided'}
+                            </small>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <div>
+                                <span class="badge bg-${workloadColor} small">
+                                    ${member.active_tasks_count} tasks
+                                </span>
+                                <span class="badge bg-outline-secondary small ms-1">
+                                    ${member.workload_status}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-success" onclick="regeneratePassword(${member.id})" title="Regenerate Password">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewTeamMemberDetails(${member.id})" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteTeamMember(${member.id}, '${member.username}')" title="Delete Member">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+// Toggle the add team member form visibility
+function toggleAddTeamMemberForm() {
+    const form = document.getElementById('addTeamMemberForm');
+    const usernameInput = document.getElementById('teamMemberUsername');
+    
+    if (form.style.display === 'none' || form.style.display === '') {
+        form.style.display = 'block';
+        usernameInput.focus();
+    } else {
+        form.style.display = 'none';
+        // Clear form when hiding
+        usernameInput.value = '';
+        usernameInput.classList.remove('is-invalid');
+        document.getElementById('usernameValidation').textContent = '';
+    }
+}
+
+function addTeamMember() {
+    const username = document.getElementById('teamMemberUsername').value.trim();
+    const usernameInput = document.getElementById('teamMemberUsername');
+    const addButton = document.querySelector('button[onclick="addTeamMember()"]');
+    
+    if (!username) {
+        usernameInput.classList.add('is-invalid');
+        document.getElementById('usernameValidation').textContent = 'Username is required';
+        return;
+    }
+    
+    // Clear previous validation
+    usernameInput.classList.remove('is-invalid');
+    document.getElementById('usernameValidation').textContent = '';
+    
+    // Show loading state
+    addButton.disabled = true;
+    addButton.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Adding...';
+    
+    fetch('/users/api/add-team-member/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            username: username
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success modal with credentials
+            showTeamMemberSuccessModal(data.data);
+            
+            // Hide form and clear input
+            toggleAddTeamMemberForm();
+            
+            // Reload team members
+            loadTeamMembers();
+        } else {
+            usernameInput.classList.add('is-invalid');
+            document.getElementById('usernameValidation').textContent = data.message;
+        }
+    })
+    .catch(error => {
+        console.error('Error adding team member:', error);
+        alert('Error: Failed to add team member. Please try again.');
+    })
+    .finally(() => {
+        // Reset button state
+        addButton.disabled = false;
+        addButton.innerHTML = '<i class="bi bi-person-plus me-1"></i>Add';
+    });
+}
+
+// Show team member success overlay with credentials
+function showTeamMemberSuccessModal(memberData) {
+    // Populate overlay with data
+    document.getElementById('successUsername').textContent = memberData.username;
+    document.getElementById('successPassword').textContent = memberData.temporary_password;
+    document.getElementById('successCode').textContent = memberData.code;
+    
+    // Show the custom overlay
+    document.getElementById('teamMemberSuccessOverlay').style.display = 'flex';
+}
+
+// Close the success overlay
+function closeSuccessOverlay() {
+    document.getElementById('teamMemberSuccessOverlay').style.display = 'none';
+}
+
+// Close overlay when clicking outside the modal
+document.addEventListener('DOMContentLoaded', function() {
+    const successOverlay = document.getElementById('teamMemberSuccessOverlay');
+    if (successOverlay) {
+        successOverlay.addEventListener('click', function(e) {
+            if (e.target === successOverlay) {
+                closeSuccessOverlay();
+            }
+        });
+    }
+    
+    const deleteOverlay = document.getElementById('deleteTeamMemberOverlay');
+    if (deleteOverlay) {
+        deleteOverlay.addEventListener('click', function(e) {
+            if (e.target === deleteOverlay) {
+                closeDeleteOverlay();
+            }
+        });
+    }
+});
+
+// Copy text to clipboard function
+function copyToClipboard(elementId) {
+    const element = document.getElementById(elementId);
+    const text = element.textContent;
+    
+    // Create a temporary textarea to copy text
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    
+    // Show feedback
+    const button = element.parentElement.querySelector('button');
+    const originalIcon = button.innerHTML;
+    button.innerHTML = '<i class="bi bi-check-lg text-success"></i>';
+    button.disabled = true;
+    
+    setTimeout(() => {
+        button.innerHTML = originalIcon;
+        button.disabled = false;
+    }, 1500);
+}
+
+// Regenerate temporary password for team member
+function regeneratePassword(memberId) {
+    if (!confirm('Are you sure you want to regenerate the temporary password for this team member? The current password will be invalidated.')) {
+        return;
+    }
+    
+    fetch('/users/api/regenerate-temp-password/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            member_id: memberId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success overlay with new credentials
+            showTeamMemberSuccessModal(data.data);
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error regenerating password:', error);
+        alert('Error: Failed to regenerate password. Please try again.');
+    });
+}
+
+// Delete team member - show custom confirmation overlay
+function deleteTeamMember(memberId, username) {
+    // Store member info for deletion
+    window.pendingDeleteMember = {
+        id: memberId,
+        username: username
+    };
+    
+    // Get member details to show in overlay
+    const teamMembers = window.currentTeamMembers || [];
+    const member = teamMembers.find(m => m.id == memberId);
+    
+    // Populate delete overlay with member info
+    document.getElementById('deleteUsername').textContent = username;
+    document.getElementById('deleteCode').textContent = member ? member.code : 'N/A';
+    
+    // Show the delete confirmation overlay
+    document.getElementById('deleteTeamMemberOverlay').style.display = 'flex';
+}
+
+// Close the delete confirmation overlay
+function closeDeleteOverlay() {
+    document.getElementById('deleteTeamMemberOverlay').style.display = 'none';
+    window.pendingDeleteMember = null;
+}
+
+// Confirm and execute team member deletion
+function confirmDeleteTeamMember() {
+    if (!window.pendingDeleteMember) {
+        closeDeleteOverlay();
+        return;
+    }
+    
+    const deleteBtn = document.querySelector('.delete-btn');
+    const originalText = deleteBtn.innerHTML;
+    
+    // Show loading state
+    deleteBtn.disabled = true;
+    deleteBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Deleting...';
+    
+    fetch('/users/api/delete-team-member/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            member_id: window.pendingDeleteMember.id
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message in overlay
+            showDeleteSuccessMessage(data.message);
+            // Reload team members to reflect changes
+            loadTeamMembers();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error deleting team member:', error);
+        alert('Error: Failed to delete team member. Please try again.');
+    })
+    .finally(() => {
+        // Reset button state
+        deleteBtn.disabled = false;
+        deleteBtn.innerHTML = originalText;
+        closeDeleteOverlay();
+    });
+}
+
+// Show delete success message
+function showDeleteSuccessMessage(message) {
+    // Create a temporary success toast
+    const toast = document.createElement('div');
+    toast.className = 'toast align-items-center text-white bg-success border-0';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    // Add to toast container or create one
+    let container = document.getElementById('toast-container');
+    if (!container) {
+        container = createToastContainer();
+    }
+    
+    container.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+    
+    // Remove toast after it's hidden
+    toast.addEventListener('hidden.bs.toast', function() {
+        if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+        }
+    });
+}
+
+function viewTeamMemberDetails(memberId) {
+    // This function would load detailed information about a team member
+    // For now, we'll show a placeholder
+    document.getElementById('teamMemberDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <i class="bi bi-person-circle fs-1 text-muted mb-3"></i>
+            <h5>Team Member Details</h5>
+            <p class="text-muted">Detailed view for team member ID: ${memberId}</p>
+            <p class="text-muted">This feature will show comprehensive team member information, task history, and performance metrics.</p>
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('teamMemberDetailsModal'));
+    modal.show();
+}
+
+// Initialize team management on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if team management elements exist before adding listeners
+    const usernameInput = document.getElementById('teamMemberUsername');
+    const teamContainer = document.getElementById('teamMembersContainer');
+    
+    if (usernameInput && teamContainer) {
+        // Load team members if user can manage team
+        loadTeamMembers();
+        
+        // Add enter key support for username input
+        usernameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addTeamMember();
+            }
+        });
+    }
+});
+
+</script>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

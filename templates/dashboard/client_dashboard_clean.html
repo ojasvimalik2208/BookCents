@@ -1,0 +1,259 @@
+{% extends 'vue_black_base.html' %}
+
+{% block title %}Client Dashboard - BookCents{% endblock %}
+
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{% load static %}{% static 'css/vue-black-client-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Client Dashboard Header -->
+<div class="client-dashboard-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>
+            <i class="bi bi-speedometer2 me-3"></i>
+            Client Dashboard
+        </h2>
+        {% if user.is_verified %}
+        <button class="btn btn-vue-primary" onclick="clientDashboard.toggleTaskForm()">
+            <i class="bi bi-plus-circle me-2"></i>New Task
+        </button>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Verification Notice for Unverified Users -->
+{% if not user.is_verified %}
+<div class="client-verification-notice">
+    <h4><i class="bi bi-exclamation-triangle me-2"></i>Account Verification Required</h4>
+    <p>Your account is pending verification. You'll be able to create tasks once your profile is verified by our admin team.</p>
+</div>
+{% endif %}
+
+<!-- Task Creation Form (Hidden by default) -->
+{% if user.is_verified %}
+<div id="task-creation-form" class="client-task-form" style="display: none;">
+    <div class="client-task-form-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5><i class="bi bi-plus-circle me-2"></i>Create New Task</h5>
+            <button class="btn btn-vue-secondary btn-sm" onclick="clientDashboard.toggleTaskForm()">
+                <i class="bi bi-x me-1"></i>Close
+            </button>
+        </div>
+    </div>
+    <div class="client-task-form-body">
+        <!-- Success/Error Messages -->
+        <div id="task-message" class="alert" style="display: none;"></div>
+        
+        <form id="create-task-form">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="task_type" class="client-form-label">Service Type *</label>
+                        <select class="form-select client-form-control" id="task_type" name="task_type" required>
+                            <option value="">Select a service type</option>
+                            <option value="property">Property Assistance</option>
+                            <option value="tax">Tax Filing</option>
+                            <option value="legal">Legal Consulting</option>
+                            <option value="investment">Investment Advisory</option>
+                            <option value="accounting">Accounting Services</option>
+                            <option value="compliance">Compliance Management</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="priority" class="client-form-label">Priority</label>
+                        <select class="form-select client-form-control" id="priority" name="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="client-form-label">Task Description</label>
+                <textarea class="form-control client-form-control" id="description" name="description" rows="4" 
+                        placeholder="Please describe your requirements in detail..."></textarea>
+                <div class="client-form-text mt-2">
+                    Provide as much detail as possible to help our professionals understand your needs.
+                </div>
+            </div>
+            
+            <div class="client-info-alert mb-3">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>What happens next?</strong>
+                <ul class="mb-0 mt-2">
+                    <li>Your task will be automatically assigned to a verified professional</li>
+                    <li>You'll receive updates through your dashboard</li>
+                    <li>You can track progress and communicate through comments</li>
+                </ul>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="button" class="client-action-btn outline" onclick="clientDashboard.toggleTaskForm()">
+                    <i class="bi bi-x"></i>Cancel
+                </button>
+                <button type="submit" class="client-action-btn primary">
+                    <i class="bi bi-plus-circle"></i>Create Task
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="client-stats-card primary">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="client-stats-label">Total Tasks</div>
+                    <div class="client-stats-number">{{ total_tasks }}</div>
+                </div>
+                <i class="client-stats-icon primary bi bi-list-task"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="client-stats-card warning">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="client-stats-label">In Progress</div>
+                    <div class="client-stats-number">{{ in_progress_tasks }}</div>
+                </div>
+                <i class="client-stats-icon warning bi bi-hourglass-split"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="client-stats-card success">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="client-stats-label">Completed</div>
+                    <div class="client-stats-number">{{ completed_tasks }}</div>
+                </div>
+                <i class="client-stats-icon success bi bi-check-circle"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tasks List -->
+<div class="client-tasks-container">
+    <div class="client-tasks-header">
+        <h5><i class="bi bi-list me-2"></i>Your Tasks</h5>
+    </div>
+    <div class="client-tasks-body">
+        {% if tasks %}
+        <div class="row">
+            {% for task in tasks %}
+            <div class="col-md-6 mb-3">
+                <div class="client-task-card status-{{ task.status|lower }}" data-task-id="{{ task.task_id }}">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h6 class="client-task-title">{{ task.task_id }}</h6>
+                        <span class="client-status-badge {{ task.status|lower }}">
+                            {{ task.get_status_display }}
+                        </span>
+                    </div>
+                    
+                    <p class="client-task-description">
+                        <strong>{{ task.get_task_type_display }}</strong><br>
+                        {{ task.description|truncatewords:20 }}
+                    </p>
+                    
+                    <div class="client-task-meta">
+                        <i class="bi bi-calendar me-1"></i>
+                        Created: {{ task.created_at|date:"M d, Y" }}
+                        {% if task.priority %}
+                        | <i class="bi bi-flag me-1"></i>{{ task.get_priority_display }} Priority
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    {% if task.status != 'completed' %}
+                    <div class="client-progress mb-3">
+                        <div class="client-progress-bar" data-width="{{ task.progress_percentage }}"></div>
+                    </div>
+                    <div class="text-center mb-3">
+                        <small class="text-vue-muted">{{ task.progress_percentage }}% Complete</small>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Deadline Information -->
+                    {% if task.due_date %}
+                    <div class="client-deadline-card client-deadline-{% if task.days_until_deadline <= 3 %}urgent{% elif task.days_until_deadline <= 7 %}moderate{% else %}normal{% endif %} mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="client-deadline-text {% if task.days_until_deadline <= 3 %}urgent{% elif task.days_until_deadline <= 7 %}moderate{% else %}normal{% endif %}">
+                                    <i class="bi bi-clock me-1"></i>
+                                    {% if task.days_until_deadline > 0 %}
+                                        {{ task.days_until_deadline }} day{{ task.days_until_deadline|pluralize }} left
+                                    {% elif task.days_until_deadline == 0 %}
+                                        Due today
+                                    {% else %}
+                                        {{ task.days_until_deadline|abs }} day{{ task.days_until_deadline|abs|pluralize }} overdue
+                                    {% endif %}
+                                </div>
+                                <div class="small text-vue-muted">
+                                    Due: {{ task.due_date|date:"M d, Y g:i A" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Professional Assignment -->
+                    {% if task.assigned_professional %}
+                    <div class="client-professional-info mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-person-badge me-2"></i>
+                            <div>
+                                <div class="text-white">Assigned Professional</div>
+                                <a href="{% url 'professional_dashboard' %}" class="client-professional-code">
+                                    {{ task.assigned_professional.code }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'task_detail' task.task_id %}" class="client-action-btn primary flex-fill text-center">
+                            <i class="bi bi-eye"></i>View Details
+                        </a>
+                        {% if task.status == 'completed' %}
+                        <button class="client-action-btn success" onclick="clientDashboard.showNotification('Task completed successfully!', 'success')">
+                            <i class="bi bi-check-circle"></i>
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="client-empty-state">
+            <i class="bi bi-inbox"></i>
+            <h4>No Tasks Yet</h4>
+            <p>You haven't created any tasks yet. Click the "New Task" button above to get started.</p>
+            {% if user.is_verified %}
+            <button class="client-action-btn primary" onclick="clientDashboard.toggleTaskForm()">
+                <i class="bi bi-plus-circle"></i>Create Your First Task
+            </button>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% load static %}{% static 'js/vue-black-client-dashboard.js' %}"></script>
+{% endblock %}

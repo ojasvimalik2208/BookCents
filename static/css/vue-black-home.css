@@ -1,0 +1,264 @@
+/* Vue Black Dashboard Homepage Styles */
+.hero-section {
+    background: var(--vue-black-background);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--vue-black-text);
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    color: var(--vue-black-text);
+    margin-bottom: 2rem;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--vue-black-muted);
+    font-weight: 600;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+}
+
+.service-cards {
+    margin: 4rem 0;
+}
+
+.service-card {
+    background: var(--vue-black-card-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.4s ease;
+    box-shadow: var(--vue-black-shadow);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+    border-color: var(--vue-black-primary);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.property-icon {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+}
+
+.tax-icon {
+    background: linear-gradient(135deg, var(--vue-black-warning) 0%, var(--vue-black-danger) 100%);
+}
+
+.legal-icon {
+    background: linear-gradient(135deg, var(--vue-black-info) 0%, var(--vue-black-success) 100%);
+}
+
+.investment-icon {
+    background: linear-gradient(135deg, var(--vue-black-success) 0%, var(--vue-black-info) 100%);
+}
+
+.service-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--vue-black-text);
+    margin-bottom: 1rem;
+}
+
+.service-description {
+    color: var(--vue-black-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.cta-buttons {
+    margin-top: 4rem;
+}
+
+.btn-hero {
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hero-primary {
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    color: white;
+    border: 2px solid transparent;
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.btn-hero-secondary {
+    background: transparent;
+    color: var(--vue-black-primary);
+    border: 2px solid var(--vue-black-primary);
+}
+
+.btn-hero-secondary:hover {
+    background: var(--vue-black-primary);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.about-section {
+    background: var(--vue-black-card-background);
+    border-top: 1px solid var(--vue-black-border);
+    padding: 5rem 0;
+}
+
+.stats-card {
+    background: var(--vue-black-background);
+    border: 1px solid var(--vue-black-border);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--vue-black-shadow);
+}
+
+.stats-number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--vue-black-primary) 0%, var(--vue-black-info) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stats-label {
+    color: var(--vue-black-muted);
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* Registration Modal Styles */
+.registration-choice-btn {
+    background: var(--vue-black-card-background);
+    border: 2px solid var(--vue-black-border);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: var(--vue-black-text);
+}
+
+.registration-choice-btn:hover {
+    border-color: var(--vue-black-primary);
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+    color: var(--vue-black-text);
+}
+
+.registration-choice-btn:hover .service-icon-choice {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.registration-choice-btn:hover h5 {
+    color: var(--vue-black-primary);
+}
+
+.registration-choice-btn:hover .bi-arrow-right {
+    transform: translateX(5px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 2rem 0;
+    }
+    
+    .service-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .btn-hero {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}

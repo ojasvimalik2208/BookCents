@@ -1,0 +1,1296 @@
+{% extends 'vue_black_base.html' %}
+
+{% block title %}Admin Dashboard - BookCents{% endblock %}
+
+{% load static %}
+
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<meta name="user-role" content="{{ user.role }}">
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vue-black-admin-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Admin Dashboard Header -->
+<div class="admin-dashboard-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>
+            <i class="bi bi-shield-check me-3"></i>
+            Admin Dashboard - System Overview
+        </h2>
+        <div>
+            <a href="{% url 'admin_task_assignment' %}" class="btn btn-vue-success me-2">
+                <i class="bi bi-person-gear me-2"></i>Task Assignment
+            </a>
+            <a href="/admin/" class="btn btn-vue-primary">
+                <i class="bi bi-tools me-2"></i>Django Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Black Dashboard Stats Cards -->
+<div class="row mb-4">
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card info" data-target="clients-table">
+            <div class="text-center">
+                <i class="admin-stats-icon info bi bi-person-circle"></i>
+                <div class="admin-stats-number">{{ total_clients }}</div>
+                <div class="admin-stats-label">Clients</div>
+                <div class="admin-stats-subtitle">{{ verified_clients }} verified</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card info" data-target="professionals-table">
+            <div class="text-center">
+                <i class="admin-stats-icon info bi bi-briefcase"></i>
+                <div class="admin-stats-number">{{ total_professionals }}</div>
+                <div class="admin-stats-label">Professionals</div>
+                <div class="admin-stats-subtitle">{{ verified_professionals }} verified</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card warning">
+            <div class="text-center">
+                <i class="admin-stats-icon warning bi bi-list-task"></i>
+                <div class="admin-stats-number">{{ total_tasks }}</div>
+                <div class="admin-stats-label">Total Tasks</div>
+                <div class="admin-stats-subtitle">{{ in_progress_tasks }} In Progress</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card success">
+            <div class="text-center">
+                <i class="admin-stats-icon success bi bi-check-circle"></i>
+                <div class="admin-stats-number">{{ completed_tasks }}</div>
+                <div class="admin-stats-label">Completed</div>
+                <div class="admin-stats-subtitle">Tasks Done</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card primary">
+            <div class="text-center">
+                <i class="admin-stats-icon primary bi bi-person-check"></i>
+                <div class="admin-stats-number">{{ assigned_tasks }}</div>
+                <div class="admin-stats-label">Assigned</div>
+                <div class="admin-stats-subtitle">Tasks Active</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="admin-stats-card danger">
+            <div class="text-center">
+                <i class="admin-stats-icon danger bi bi-exclamation-triangle"></i>
+                <div class="admin-stats-number">{{ unassigned_tasks }}</div>
+                <div class="admin-stats-label">Unassigned</div>
+                <div class="admin-stats-subtitle">Need Assignment</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clients Table -->
+<div id="clients-table" class="admin-table-container">
+    <div class="admin-table-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5>
+                <i class="bi bi-person-circle me-2"></i>Clients Management
+            </h5>
+            <div class="d-flex gap-2">
+                <button class="btn btn-vue-success btn-sm" onclick="adminDashboard.refreshTable('clients')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+            <div class="card-body">
+                <!-- Search and Filter Controls -->
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" id="clients-search" placeholder="Search clients...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="clients-status-filter">
+                            <option value="">All Status</option>
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending Verification</option>
+                            <option value="blacklisted">Blacklisted</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="clients-sort">
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="tasks-desc">Most Tasks</option>
+                            <option value="tasks-asc">Least Tasks</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-vue-primary w-100" onclick="applyFilters('clients')">
+                            <i class="bi bi-funnel"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="clients-data-table" class="table vue-black-table">
+                        <thead class="vue-black-thead">
+                            <tr>
+                                <th class="sortable" data-sort="code">Client Code <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="name">Full Name <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="email">Email <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="phone">Phone <i class="bi bi-arrow-down-up"></i></th>
+                                <th>PAN</th>
+                                <th>Tasks (Total/Active)</th>
+                                <th>Assignment Status</th>
+                                <th class="sortable" data-sort="status">Status <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="joined">Joined <i class="bi bi-arrow-down-up"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <tr>
+                                <td colspan="10" class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <div class="mt-2">Loading clients data...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Professionals Table -->
+<div id="professionals-table" class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-briefcase"></i> Professionals Management</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshTable('professionals')">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="toggleTable('professionals')">
+                        <i class="bi bi-eye-slash"></i> Hide
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Search and Filter Controls -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" id="professionals-search" placeholder="Search professionals...">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="professionals-status-filter">
+                            <option value="">All Status</option>
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending</option>
+                            <option value="blacklisted">Blacklisted</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="professionals-team-filter">
+                            <option value="">All Types</option>
+                            <option value="individual">Individual</option>
+                            <option value="team-lead">Team Lead</option>
+                            <option value="team-member">Team Member</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="professionals-sort">
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="code-asc">Code (A-Z)</option>
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="tasks-desc">Most Tasks</option>
+                            <option value="experience-desc">Most Experience</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-vue-primary w-100" onclick="applyFilters('professionals')">
+                            <i class="bi bi-funnel"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="professionals-data-table" class="table vue-black-table">
+                        <thead class="vue-black-thead">
+                            <tr>
+                                <th class="sortable" data-sort="code">Professional Code <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="name">Full Name <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="email">Email <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="specialization">Specialization <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="experience">Experience <i class="bi bi-arrow-down-up"></i></th>
+                                <th>Team Info</th>
+                                <th>Tasks (Assigned/Completed)</th>
+                                <th>Assignment Status</th>
+                                <th class="sortable" data-sort="availability">Availability <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="status">Status <i class="bi bi-arrow-down-up"></i></th>
+                                <th class="sortable" data-sort="joined">Joined <i class="bi bi-arrow-down-up"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="professionals-table-body">
+                            <tr>
+                                <td colspan="12" class="text-center py-4">
+                                    <div class="spinner-border text-success" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <div class="mt-2">Loading professionals data...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tasks-table" class="row mb-4" style="display: none;">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-list-task"></i> Tasks Management</h5>
+                <button class="btn btn-sm btn-outline-secondary" onclick="hideTable('tasks')">
+                    <i class="bi bi-x"></i> Close
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="tasks-data-table" class="table vue-black-table">
+                        <thead class="vue-black-thead">
+                            <tr>
+                                <th>Task ID</th>
+                                <th>Client</th>
+                                <th>Professional</th>
+                                <th>Service Type</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Progress</th>
+                                <th>Created</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded via AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions Section -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-person-check"></i> Pending Verifications</h5>
+            </div>
+            <div class="card-body">
+                {% if pending_users %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>PAN</th>
+                                <th>Aadhar</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in pending_users %}
+                            <tr>
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                    <br><small class="text-muted">{{ user.email }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{% if user.role == 'professional' %}success{% else %}info{% endif %}">
+                                        {{ user.role|title }}
+                                    </span>
+                                </td>
+                                <td><code>{{ user.pan_number|default:"N/A" }}</code></td>
+                                <td><code>{{ user.aadhar_number|default:"N/A" }}</code></td>
+                                <td>
+                                    <button class="btn btn-sm btn-success verify-user" 
+                                            data-user-id="{{ user.id }}" 
+                                            data-username="{{ user.username }}">
+                                        <i class="bi bi-check"></i> Verify
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-check-circle text-success display-4"></i>
+                    <p class="text-muted mt-2">No pending verifications.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-bell"></i> Recent Updates</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshNotifications()" title="Refresh Notifications">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-success" onclick="markAllAsRead()" title="Mark All as Read">
+                        <i class="bi bi-check-all"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                <div id="notifications-container">
+                    <div class="d-flex justify-content-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading notifications...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <button class="btn btn-sm btn-outline-secondary" onclick="loadMoreNotifications()">
+                    <i class="bi bi-arrow-down"></i> Load More
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Global variables for table data management
+let currentTableData = {
+    clients: [],
+    professionals: []
+};
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Load both tables by default
+    loadTableData('clients');
+    loadTableData('professionals');
+    
+    // Handle clickable sections within cards
+    document.querySelectorAll('.clickable-section').forEach(section => {
+        section.addEventListener('click', function() {
+            const target = this.dataset.target;
+            scrollToTable(target);
+        });
+    });
+    
+    // Add search event listeners
+    document.getElementById('clients-search').addEventListener('input', debounce(() => applyFilters('clients'), 300));
+    document.getElementById('professionals-search').addEventListener('input', debounce(() => applyFilters('professionals'), 300));
+});
+
+// Debounce function for search
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Scroll to table
+function scrollToTable(type) {
+    const tableElement = document.getElementById(type + '-table');
+    if (tableElement) {
+        tableElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+// Toggle table visibility
+function toggleTable(type) {
+    const tableElement = document.getElementById(type + '-table');
+    const toggleBtn = tableElement.querySelector('.btn-outline-secondary');
+    
+    if (tableElement.style.display === 'none') {
+        tableElement.style.display = 'block';
+        toggleBtn.innerHTML = '<i class="bi bi-eye-slash"></i> Hide';
+    } else {
+        tableElement.style.display = 'none';
+        toggleBtn.innerHTML = '<i class="bi bi-eye"></i> Show';
+    }
+}
+
+// Refresh table data
+function refreshTable(type) {
+    loadTableData(type);
+}
+
+// Load table data via AJAX
+function loadTableData(type) {
+    const tableBody = document.getElementById(`${type}-table-body`);
+    const loadingHtml = `
+        <tr>
+            <td colspan="${type === 'clients' ? '10' : '12'}" class="text-center py-4">
+                <div class="spinner-border text-${type === 'clients' ? 'primary' : 'success'}" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2">Loading ${type} data...</div>
+            </td>
+        </tr>
+    `;
+    
+    tableBody.innerHTML = loadingHtml;
+    
+    fetch(`/admin-panel/api/${type}/`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                tableBody.innerHTML = `<tr><td colspan="${type === 'clients' ? '10' : '12'}" class="text-center text-danger">Error: ${data.error}</td></tr>`;
+                return;
+            }
+            
+            currentTableData[type] = data[type] || [];
+            renderTable(type, currentTableData[type]);
+        })
+        .catch(error => {
+            console.error('Error loading data:', error);
+            tableBody.innerHTML = `<tr><td colspan="${type === 'clients' ? '10' : '12'}" class="text-center text-danger">Error loading data. Please try again.</td></tr>`;
+        });
+}
+
+// Apply filters and sorting
+function applyFilters(type) {
+    const searchTerm = document.getElementById(`${type}-search`).value.toLowerCase();
+    const statusFilter = document.getElementById(`${type}-status-filter`).value;
+    const sortOption = document.getElementById(`${type}-sort`).value;
+    
+    let filteredData = [...currentTableData[type]];
+    
+    // Apply search filter
+    if (searchTerm) {
+        filteredData = filteredData.filter(item => {
+            const searchableText = `${item.full_name} ${item.email} ${item.username} ${item[type === 'clients' ? 'client_code' : 'professional_code'] || ''}`.toLowerCase();
+            return searchableText.includes(searchTerm);
+        });
+    }
+    
+    // Apply status filter
+    if (statusFilter) {
+        filteredData = filteredData.filter(item => {
+            if (statusFilter === 'verified') return item.is_verified && !item.is_blacklisted;
+            if (statusFilter === 'pending') return !item.is_verified && !item.is_blacklisted;
+            if (statusFilter === 'blacklisted') return item.is_blacklisted;
+            return true;
+        });
+    }
+    
+    // Apply team filter for professionals
+    if (type === 'professionals') {
+        const teamFilter = document.getElementById('professionals-team-filter').value;
+        if (teamFilter) {
+            filteredData = filteredData.filter(item => {
+                if (teamFilter === 'individual') return item.team_type === 'Individual';
+                if (teamFilter === 'team-lead') return item.team_type === 'Team Lead';
+                if (teamFilter === 'team-member') return item.team_type === 'Team Member';
+                return true;
+            });
+        }
+    }
+    
+    // Apply sorting
+    filteredData.sort((a, b) => {
+        const [field, direction] = sortOption.split('-');
+        let aVal, bVal;
+        
+        switch (field) {
+            case 'name':
+                aVal = a.full_name.toLowerCase();
+                bVal = b.full_name.toLowerCase();
+                break;
+            case 'code':
+                aVal = (a[type === 'clients' ? 'client_code' : 'professional_code'] || '').toLowerCase();
+                bVal = (b[type === 'clients' ? 'client_code' : 'professional_code'] || '').toLowerCase();
+                break;
+            case 'email':
+                aVal = a.email.toLowerCase();
+                bVal = b.email.toLowerCase();
+                break;
+            case 'date':
+                aVal = new Date(a.date_joined);
+                bVal = new Date(b.date_joined);
+                break;
+            case 'tasks':
+                aVal = a.total_tasks || a.total_assigned || 0;
+                bVal = b.total_tasks || b.total_assigned || 0;
+                break;
+            case 'experience':
+                aVal = a.experience_years || 0;
+                bVal = b.experience_years || 0;
+                break;
+            case 'specialization':
+                aVal = (a.specialization || '').toLowerCase();
+                bVal = (b.specialization || '').toLowerCase();
+                break;
+            default:
+                aVal = a[field] || '';
+                bVal = b[field] || '';
+        }
+        
+        if (direction === 'asc') {
+            return aVal < bVal ? -1 : aVal > bVal ? 1 : 0;
+        } else {
+            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
+        }
+    });
+    
+    renderTable(type, filteredData);
+}
+
+// Render table with data
+function renderTable(type, data) {
+    const tableBody = document.getElementById(`${type}-table-body`);
+    
+    if (data.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="${type === 'clients' ? '10' : '12'}" class="text-center text-muted py-4">No ${type} found matching your criteria.</td></tr>`;
+        return;
+    }
+    
+    let html = '';
+    data.forEach(item => {
+        html += generateTableRow(type, item);
+    });
+    
+    tableBody.innerHTML = html;
+}
+
+// Generate table row based on type
+function generateTableRow(type, item) {
+    if (type === 'clients') {
+        return `
+            <tr class="vue-black-table-row">
+                <td>
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-person text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-white fw-bold">${item.full_name || 'N/A'}</h6>
+                            <small class="text-vue-muted">${item.email}</small>
+                        </div>
+                    </div>
+                </td>
+                <td><a href="${item.dashboard_url}" class="text-vue-primary fw-bold">${item.client_code || 'undefined'}</a></td>
+                <td><span class="vue-black-badge badge-info fw-bold">${item.total_tasks || 0}</span></td>
+                <td><span class="vue-black-badge badge-${item.is_blacklisted ? 'danger' : (item.is_verified ? 'success' : 'warning')} fw-bold">${item.status}</span></td>
+                <td><small class="text-vue-muted fw-bold">${item.date_joined}</small></td>
+                <td>
+                     ${renderAssignmentStatus(item)}
+                </td>
+                <td><span class="vue-black-badge badge-${item.is_blacklisted ? 'danger' : (item.is_verified ? 'success' : 'warning')}">${item.status}</span></td>
+                <td><small class="text-vue-muted">${item.date_joined}</small></td>
+                <td>
+                    <div class="btn-group" role="group">
+                        ${!item.is_verified ? `<button class="btn btn-sm btn-vue-success" onclick="verifyUser(${item.id}, 'client', '${item.username}')" title="Verify Client"><i class="bi bi-check-circle"></i></button>` : ''}
+                        <button class="btn btn-sm btn-vue-${item.is_blacklisted ? 'warning' : 'danger'}" onclick="toggleBlacklist(${item.id}, 'client', '${item.username}', ${item.is_blacklisted})" title="${item.is_blacklisted ? 'Remove from Blacklist' : 'Add to Blacklist'}">
+                            <i class="bi bi-${item.is_blacklisted ? 'unlock' : 'lock'}"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    } else if (type === 'professionals') {
+        return `
+            <tr class="vue-black-table-row">
+                <td>
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-sm me-3" style="width: 40px; height: 40px; background: var(--vue-black-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-briefcase text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-white fw-bold">${item.full_name || 'N/A'}</h6>
+                            <small class="text-vue-muted">${item.email}</small>
+                        </div>
+                    </div>
+                </td>
+                <td><a href="${item.dashboard_url}" class="text-vue-primary fw-bold">${item.professional_code || 'undefined'}</a></td>
+                <td><span class="vue-black-badge badge-primary fw-bold">${item.specialization || 'N/A'}</span></td>
+                <td><span class="text-white fw-bold">${item.experience_years || 0} years</span></td>
+                <td>
+                    <small class="text-vue-muted fw-bold">${item.team_info}</small>
+                </td>
+                <td>
+                    <span class="vue-black-badge badge-info">${item.total_assigned}</span> / 
+                    <span class="vue-black-badge badge-success">${item.completed_tasks}</span>
+                </td>
+                <td>
+                     ${renderAssignmentStatus(item)}
+                </td>
+                <td><span class="vue-black-badge badge-${item.is_available ? 'success' : 'primary'}">${item.availability}</span></td>
+                <td><span class="vue-black-badge badge-${item.is_blacklisted ? 'danger' : (item.is_verified ? 'success' : 'warning')}">${item.status}</span></td>
+                <td><small class="text-vue-muted">${item.date_joined}</small></td>
+                <td>
+                    <div class="btn-group" role="group">
+                        ${!item.is_verified ? `<button class="btn btn-sm btn-vue-success" onclick="verifyUser(${item.id}, 'professional', '${item.username}')" title="Verify Professional"><i class="bi bi-check-circle"></i></button>` : ''}
+                        <button class="btn btn-sm btn-vue-${item.is_blacklisted ? 'warning' : 'danger'}" onclick="toggleBlacklist(${item.id}, 'professional', '${item.username}', ${item.is_blacklisted})" title="${item.is_blacklisted ? 'Remove from Blacklist' : 'Add to Blacklist'}">
+                            <i class="bi bi-${item.is_blacklisted ? 'unlock' : 'lock'}"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+    return '';
+}
+
+// Verify user function
+function verifyUser(userId, userType, username) {
+    if (!confirm(`Are you sure you want to verify ${userType} "${username}"?`)) {
+        return;
+    }
+    
+    fetch(`/admin-panel/api/verify-user/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            user_id: userId,
+            user_type: userType
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Refresh the appropriate table
+            refreshTable(userType === 'client' ? 'clients' : 'professionals');
+            showNotification('success', `${userType} "${username}" has been verified successfully.`);
+        } else {
+            showNotification('error', data.message || 'Error verifying user.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', 'An error occurred while verifying the user.');
+    });
+}
+
+// Toggle blacklist function
+function toggleBlacklist(userId, userType, username, isCurrentlyBlacklisted) {
+    const action = isCurrentlyBlacklisted ? 'remove from blacklist' : 'add to blacklist';
+    const warningMsg = isCurrentlyBlacklisted ? 
+        `Are you sure you want to remove ${userType} "${username}" from the blacklist?` :
+        `Are you sure you want to blacklist ${userType} "${username}"? ${userType === 'professional' ? 'This will also blacklist their entire team.' : ''}`;
+    
+    if (!confirm(warningMsg)) {
+        return;
+    }
+    
+    fetch(`/admin-panel/api/toggle-blacklist/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            user_id: userId,
+            user_type: userType,
+            blacklist: !isCurrentlyBlacklisted
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Refresh both tables since blacklisting a professional affects their team
+            refreshTable('clients');
+            refreshTable('professionals');
+            showNotification('success', data.message);
+        } else {
+            showNotification('error', data.message || 'Error updating blacklist status.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', 'An error occurred while updating blacklist status.');
+    });
+}
+
+// Enhanced centered popup notification system
+function showNotification(type, message) {
+    // Create notification container if it doesn't exist
+    let notificationContainer = document.getElementById('notification-container');
+    if (!notificationContainer) {
+        notificationContainer = document.createElement('div');
+        notificationContainer.id = 'notification-container';
+        notificationContainer.style.cssText = `
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            width: 90%;
+            max-width: 500px;
+            pointer-events: none;
+        `;
+        document.body.appendChild(notificationContainer);
+    }
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    const isSuccess = type === 'success';
+    const bgColor = isSuccess ? '#d1e7dd' : '#f8d7da';
+    const borderColor = isSuccess ? '#badbcc' : '#f5c2c7';
+    const textColor = isSuccess ? '#0f5132' : '#842029';
+    const iconClass = isSuccess ? 'check-circle-fill' : 'exclamation-triangle-fill';
+    
+    notification.className = 'alert alert-dismissible fade show mb-3';
+    notification.style.cssText = `
+        background-color: ${bgColor};
+        border: 1px solid ${borderColor};
+        color: ${textColor};
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        pointer-events: auto;
+        transform: translateY(-20px);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+        font-weight: 500;
+        padding: 16px 20px;
+        position: relative;
+        overflow: hidden;
+    `;
+    
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="bi bi-${iconClass} me-3" style="font-size: 1.2rem;"></i>
+            <div class="flex-grow-1">${message}</div>
+            <button type="button" class="btn-close ms-3" onclick="closeNotification(this)" style="opacity: 0.8;"></button>
+        </div>
+        <div class="progress-bar" style="
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: ${isSuccess ? '#198754' : '#dc3545'};
+            width: 100%;
+            transform-origin: left;
+            animation: progressShrink 4s linear forwards;
+        "></div>
+    `;
+    
+    // Add to container
+    notificationContainer.appendChild(notification);
+    
+    // Trigger animation
+    requestAnimationFrame(() => {
+        notification.style.transform = 'translateY(0)';
+        notification.style.opacity = '1';
+    });
+    
+    // Auto-remove after 4 seconds
+    setTimeout(() => {
+        closeNotification(notification.querySelector('.btn-close'));
+    }, 4000);
+}
+
+// Close notification function
+function closeNotification(closeButton) {
+    const notification = closeButton.closest('.alert');
+    if (notification) {
+        notification.style.transform = 'translateY(-20px)';
+        notification.style.opacity = '0';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 300);
+    }
+}
+
+// Notifications system variables
+let notificationsPage = 1;
+let notificationsLoading = false;
+let hasMoreNotifications = true;
+
+// Load notifications on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Load notifications after tables are loaded
+    setTimeout(() => {
+        loadNotifications();
+    }, 1000);
+});
+
+// Load notifications function
+function loadNotifications(page = 1, append = false) {
+    if (notificationsLoading) return;
+    
+    notificationsLoading = true;
+    const container = document.getElementById('notifications-container');
+    
+    if (!append) {
+        container.innerHTML = `
+            <div class="d-flex justify-content-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading notifications...</span>
+                </div>
+            </div>
+        `;
+    }
+    
+    fetch(`/admin-panel/api/notifications/?page=${page}&per_page=10`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                container.innerHTML = `<div class="alert alert-danger m-3">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            renderNotifications(data.notifications, append);
+            hasMoreNotifications = data.pagination.has_next;
+            notificationsPage = page;
+            
+            // Update unread count badge if exists
+            updateUnreadBadge(data.unread_count);
+        })
+        .catch(error => {
+            console.error('Error loading notifications:', error);
+            container.innerHTML = '<div class="alert alert-danger m-3">Error loading notifications.</div>';
+        })
+        .finally(() => {
+            notificationsLoading = false;
+        });
+}
+
+// Render notifications
+function renderNotifications(notifications, append = false) {
+    const container = document.getElementById('notifications-container');
+    
+    if (notifications.length === 0 && !append) {
+        container.innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-3">No notifications yet</p>
+                <small class="text-muted">New system activities will appear here</small>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '';
+    if (!append) {
+        html = '<div class="list-group list-group-flush">';
+    }
+    
+    notifications.forEach(notification => {
+        html += generateNotificationHtml(notification);
+    });
+    
+    if (!append) {
+        html += '</div>';
+        container.innerHTML = html;
+    } else {
+        const listGroup = container.querySelector('.list-group');
+        if (listGroup) {
+            listGroup.insertAdjacentHTML('beforeend', notifications.map(n => generateNotificationHtml(n)).join(''));
+        }
+    }
+}
+
+// Generate notification HTML
+function generateNotificationHtml(notification) {
+    const isUnread = !notification.is_read;
+    const priorityBadge = notification.priority !== 'medium' ? 
+        `<span class="badge ${notification.priority_class} ms-2">${notification.priority.toUpperCase()}</span>` : '';
+    
+    return `
+        <div class="list-group-item list-group-item-action ${isUnread ? 'border-start border-primary border-3' : ''}" 
+             onclick="toggleNotificationDetails('${notification.id}')" 
+             style="cursor: pointer; ${isUnread ? 'background-color: rgba(13, 110, 253, 0.05);' : ''}">
+            <div class="d-flex w-100 justify-content-between align-items-start">
+                <div class="d-flex align-items-start">
+                    <i class="${notification.icon} me-3 mt-1" style="font-size: 1.2rem; color: ${getPriorityColor(notification.priority)};"></i>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1 fw-bold">
+                            ${notification.title}
+                            ${priorityBadge}
+                            ${isUnread ? '<span class="vue-black-badge badge-primary ms-2">NEW</span>' : ''}
+                        </h6>
+                        <p class="mb-1 text-muted small">${notification.message}</p>
+                        <div class="notification-details" id="notification-details-${notification.id}" style="display: none;">
+                            <div class="mt-2 p-2 bg-light rounded">
+                                <small><strong>Type:</strong> ${notification.type_display}</small><br>
+                                ${notification.related_user ? `<small><strong>User:</strong> ${notification.related_user.code} (${notification.related_user.username})</small><br>` : ''}
+                                ${notification.related_task_id ? `<small><strong>Task:</strong> ${notification.related_task_id}</small><br>` : ''}
+                                <small><strong>Time:</strong> ${notification.created_at}</small>
+                                ${Object.keys(notification.additional_data).length > 0 ? `<br><small><strong>Details:</strong> ${JSON.stringify(notification.additional_data)}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex flex-column align-items-end">
+                    <small class="text-muted">${notification.time_ago}</small>
+                    ${isUnread ? `<button class="btn btn-sm btn-outline-primary mt-1" onclick="markNotificationAsRead(event, '${notification.id}')"><i class="bi bi-check"></i></button>` : ''}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Get priority color
+function getPriorityColor(priority) {
+    const colors = {
+        'low': '#6c757d',
+        'medium': '#0dcaf0',
+        'high': '#ffc107',
+        'urgent': '#dc3545'
+    };
+    return colors[priority] || colors.medium;
+}
+
+// Toggle notification details
+function toggleNotificationDetails(notificationId) {
+    const details = document.getElementById(`notification-details-${notificationId}`);
+    if (details) {
+        details.style.display = details.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+// Mark notification as read
+function markNotificationAsRead(event, notificationId) {
+    event.stopPropagation();
+    
+    fetch('/admin-panel/api/mark-notification-read/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            notification_id: notificationId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            refreshNotifications();
+            showNotification('success', 'Notification marked as read');
+        } else {
+            showNotification('error', data.error || 'Error marking notification as read');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', 'An error occurred');
+    });
+}
+
+// Mark all notifications as read
+function markAllAsRead() {
+    if (!confirm('Mark all notifications as read?')) {
+        return;
+    }
+    
+    fetch('/admin-panel/api/mark-notification-read/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            notification_id: 'all'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            refreshNotifications();
+            showNotification('success', data.message);
+        } else {
+            showNotification('error', data.error || 'Error marking notifications as read');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', 'An error occurred');
+    });
+}
+
+// Refresh notifications
+function refreshNotifications() {
+    notificationsPage = 1;
+    hasMoreNotifications = true;
+    loadNotifications(1, false);
+}
+
+// Load more notifications
+function loadMoreNotifications() {
+    if (hasMoreNotifications && !notificationsLoading) {
+        loadNotifications(notificationsPage + 1, true);
+    }
+}
+
+// Enhanced assignment status rendering with clickable codes
+function renderAssignmentStatus(item) {
+    if (!item.assigned_professionals || item.assigned_professionals.length === 0) {
+        return '<span class="vue-black-badge badge-warning">Unassigned</span>';
+    }
+    
+    let html = '';
+    item.assigned_professionals.forEach((prof, index) => {
+        if (index > 0) html += ', ';
+        
+        // Check if it's a subprofessional (contains 'under' keyword)
+        if (prof.includes('under')) {
+            const parts = prof.split(' under ');
+            const subProfCode = parts[0].trim();
+            const mainProfCode = parts[1].trim();
+            html += `<a href="/dashboard/professional/" class="btn btn-link btn-sm p-0 text-decoration-none" title="Go to Subprofessional Dashboard">`;
+            html += `<i class="bi bi-person-badge"></i> ${subProfCode}</a>`;
+            html += ` <small class="text-muted">(under ${mainProfCode})</small>`;
+        } else {
+            // Main professional
+            const profCode = prof.split(' (')[0].trim();
+            html += `<a href="/dashboard/professional/" class="btn btn-link btn-sm p-0 text-decoration-none" title="Go to Professional Dashboard">`;
+            html += `<i class="bi bi-briefcase"></i> ${profCode}</a>`;
+        }
+    });
+    
+    return html;
+}
+
+// Search functionality for tables
+function initializeSearch() {
+    const clientsSearch = document.getElementById('clients-search');
+    const professionalsSearch = document.getElementById('professionals-search');
+    
+    if (clientsSearch) {
+        clientsSearch.addEventListener('input', debounce((e) => {
+            filterTable('clients', e.target.value);
+        }, 300));
+    }
+    
+    if (professionalsSearch) {
+        professionalsSearch.addEventListener('input', debounce((e) => {
+            filterTable('professionals', e.target.value);
+        }, 300));
+    }
+}
+
+// Filter table based on search term
+function filterTable(type, searchTerm) {
+    const tableId = type === 'clients' ? 'clients-data-table' : 'professionals-data-table';
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const matches = text.includes(searchTerm.toLowerCase());
+        row.style.display = matches ? '' : 'none';
+    });
+    
+    // Update visible count
+    const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none').length;
+    updateTableCount(type, visibleRows);
+}
+
+// Update table count display
+function updateTableCount(type, count) {
+    const countElement = document.getElementById(`${type}-count`);
+    if (countElement) {
+        countElement.textContent = count;
+    }
+}
+
+// Debounce function for search
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Update unread badge
+function updateUnreadBadge(count) {
+    // This can be used to update a badge in the header or elsewhere
+    // For now, we'll just log it
+    console.log(`Unread notifications: ${count}`);
+}
+
+// Enhanced blacklist function with modal popup (admin only)
+function toggleBlacklist(userId, userType, username, isCurrentlyBlacklisted) {
+    // Check if user is admin (this should be enforced on backend too)
+    const currentUserRole = document.querySelector('meta[name="user-role"]')?.content;
+    console.log('Current user role:', currentUserRole); // Debug logging
+    
+    // More flexible admin check - handle potential case issues or whitespace
+    const isAdmin = currentUserRole && currentUserRole.toLowerCase().trim() === 'admin';
+    
+    if (!isAdmin) {
+        console.log('User role check failed. Expected: admin, Got:', currentUserRole);
+        showNotification('error', 'Only administrators can perform blacklist actions.');
+        return;
+    }
+    
+    const action = isCurrentlyBlacklisted ? 'unblacklist' : 'blacklist';
+    const actionText = isCurrentlyBlacklisted ? 'Remove from Blacklist' : 'Add to Blacklist';
+    const warningText = isCurrentlyBlacklisted ? 
+        'This will restore the user\'s access to the platform.' : 
+        'This will restrict the user\'s access to the platform.';
+    
+    // Show modal popup instead of browser alert
+    showBlacklistModal(userId, userType, username, action, actionText, warningText);
+}
+
+// Show blacklist confirmation modal
+function showBlacklistModal(userId, userType, username, action, actionText, warningText) {
+    const modalHtml = `
+        <div class="modal fade" id="blacklistModal" tabindex="-1" aria-labelledby="blacklistModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-${action === 'blacklist' ? 'danger' : 'warning'} text-white">
+                        <h5 class="modal-title" id="blacklistModalLabel">
+                            <i class="bi bi-${action === 'blacklist' ? 'lock' : 'unlock'}"></i> ${actionText}
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-center mb-3">
+                            <i class="bi bi-${action === 'blacklist' ? 'exclamation-triangle' : 'info-circle'} text-${action === 'blacklist' ? 'danger' : 'warning'}" style="font-size: 3rem;"></i>
+                        </div>
+                        <h6 class="text-center mb-3">Are you sure you want to ${action} user <strong>${username}</strong>?</h6>
+                        <p class="text-muted text-center">${warningText}</p>
+                        ${action === 'blacklist' ? `
+                            <div class="mb-3">
+                                <label for="blacklistReason" class="form-label">Reason for blacklisting:</label>
+                                <textarea class="form-control" id="blacklistReason" rows="3" placeholder="Enter reason for blacklisting this user..."></textarea>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-vue-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-${action === 'blacklist' ? 'danger' : 'warning'}" onclick="executeBlacklistAction(${userId}, '${userType}', '${username}', '${action}')">
+                            <i class="bi bi-${action === 'blacklist' ? 'lock' : 'unlock'}"></i> ${actionText}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal if any
+    const existingModal = document.getElementById('blacklistModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('blacklistModal'));
+    modal.show();
+    
+    // Remove modal from DOM when hidden
+    document.getElementById('blacklistModal').addEventListener('hidden.bs.modal', function () {
+        this.remove();
+    });
+}
+
+// Execute blacklist action
+function executeBlacklistAction(userId, userType, username, action) {
+    const reason = action === 'blacklist' ? document.getElementById('blacklistReason')?.value || '' : '';
+    
+    fetch('/admin-panel/api/toggle-blacklist/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+        },
+        body: JSON.stringify({
+            user_id: userId,
+            user_type: userType,
+            blacklist: action === 'blacklist',
+            reason: reason
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('blacklistModal'));
+            modal.hide();
+            
+            // Show success notification
+            showNotification('success', data.message);
+            
+            // Refresh the appropriate table
+            refreshTable('clients');
+            refreshTable('professionals');
+        } else {
+            showNotification('error', data.error || 'Unknown error occurred');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', 'An error occurred while updating the user status.');
+    });
+}
+
+// Handle quick verification from pending section
+document.querySelectorAll('.verify-user').forEach(button => {
+    button.addEventListener('click', function() {
+        const userId = this.dataset.userId;
+        const username = this.dataset.username;
+        verifyUser(userId, username);
+    });
+});
+</script>
+
+{% csrf_token %}
+{% endblock %}
